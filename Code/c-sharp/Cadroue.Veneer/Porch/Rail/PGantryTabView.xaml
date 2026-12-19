@@ -1,0 +1,190 @@
+<UserControl x:Class="Cadroue.Veneer.PGantryTabView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:deportment="clr-namespace:Cadroue.Deportment;assembly=Cadroue.Deportment"
+             xmlns:veneer="clr-namespace:Cadroue.Veneer"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=deportment:QGantryTab}"
+             Focusable="False"
+             FocusVisualStyle="{x:Null}">
+    <UserControl.Resources>
+        <Style x:Key="PGantryIconStyle" TargetType="Image" BasedOn="{StaticResource PGantryFigureStyle}">
+            <Setter Property="Width" Value="{DynamicResource PGantryIconWidth}" />
+            <Setter Property="Height" Value="26" />
+            <Setter Property="Margin" Value="0,0,10,0" />
+        </Style>
+        <Style x:Key="PGantryLabelStyle" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{DynamicResource PToolFont}" />
+            <Setter Property="FontSize" Value="13.5" />
+            <Setter Property="Foreground" Value="{DynamicResource PPigmentCaptionInk}" />
+            <Setter Property="Margin" Value="0,0,0,2" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+            <Setter Property="Visibility" Value="Visible" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding QGantryTabSelection}" Value="True">
+                    <Setter Property="Foreground" Value="{DynamicResource PGantryChosenBrush}" />
+                    <Setter Property="FontWeight" Value="SemiBold" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding QGantryTabEditing}" Value="True">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="PGantryNameStyle" TargetType="TextBox">
+            <Setter Property="Visibility" Value="{Binding QGantryTabEditing, Converter={StaticResource PProgramVisibilityConverter}}" />
+            <Setter Property="FontFamily" Value="{DynamicResource PToolFont}" />
+            <Setter Property="FontSize" Value="13.5" />
+            <Setter Property="Padding" Value="3,0" />
+            <Setter Property="Background" Value="{DynamicResource PPigmentSurface}" />
+            <Setter Property="Foreground" Value="{DynamicResource PPigmentDarkInk}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource PPigmentFocus}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="SelectionBrush" Value="{DynamicResource PPigmentFocus}" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        </Style>
+        <Style x:Key="PGantryCloseStyle" TargetType="Button">
+            <Setter Property="Width" Value="{DynamicResource PGantryRemovalWidth}" />
+            <Setter Property="Height" Value="{DynamicResource PGantryRemovalWidth}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="Transparent">
+                            <Canvas Width="20" Height="20">
+                                <Line X1="6.5" Y1="6.5" X2="13.5" Y2="13.5"
+                                      Stroke="{DynamicResource PGantryGlyph}" StrokeThickness="1.15" />
+                                <Line X1="13.5" Y1="6.5" X2="6.5" Y2="13.5"
+                                      Stroke="{DynamicResource PGantryGlyph}" StrokeThickness="1.15" />
+                            </Canvas>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="PGantryFrameStyle" TargetType="Border">
+            <Setter Property="Height" Value="44" />
+            <Setter Property="Padding" Value="10,0,7,0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="9,0,0,9" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="SnapsToDevicePixels" Value="True" />
+            <Setter Property="Focusable" Value="True" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding DataContext.QGantryRail, RelativeSource={RelativeSource AncestorType=veneer:PGantryView}}" Value="True">
+                    <Setter Property="Height" Value="42" />
+                    <Setter Property="MinWidth" Value="142" />
+                    <Setter Property="Padding" Value="11,0,8,0" />
+                    <Setter Property="CornerRadius" Value="9,9,0,0" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding QGantryTabHighlight}" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource PPigmentHoverBrush}" />
+                    <Setter Property="BorderBrush" Value="{DynamicResource PPigmentHoverLine}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding QGantryTabSelection}" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource PPigmentSurface}" />
+                    <Setter Property="BorderBrush" Value="{DynamicResource PPigmentEdgeLine}" />
+                    <Setter Property="BorderThickness" Value="1,1,0,1" />
+                </DataTrigger>
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding DataContext.QGantryRail, RelativeSource={RelativeSource AncestorType=veneer:PGantryView}}" Value="True" />
+                        <Condition Binding="{Binding QGantryTabSelection}" Value="True" />
+                    </MultiDataTrigger.Conditions>
+                    <Setter Property="BorderThickness" Value="1,1,1,0" />
+                </MultiDataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="PGantryTallLine" TargetType="Border">
+            <Setter Property="Height" Value="1" />
+            <Setter Property="Background" Value="{DynamicResource PPigmentEdgeLine}" />
+            <Setter Property="VerticalAlignment" Value="Bottom" />
+            <Setter Property="Margin" Value="10,0,10,0" />
+            <Setter Property="IsHitTestVisible" Value="False" />
+            <Setter Property="Visibility" Value="{Binding QGantryTabDivider, Converter={StaticResource PProgramVisibilityConverter}}" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding DataContext.QGantryRail, RelativeSource={RelativeSource AncestorType=veneer:PGantryView}}" Value="True">
+                    <Setter Property="Width" Value="1" />
+                    <Setter Property="Height" Value="16" />
+                    <Setter Property="HorizontalAlignment" Value="Right" />
+                    <Setter Property="VerticalAlignment" Value="Center" />
+                    <Setter Property="Margin" Value="0,0,1,0" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+    <Grid AutomationProperties.Name="{Binding QGantryTabCaption}">
+        <Grid.Style>
+            <Style TargetType="Grid">
+                <Setter Property="Margin" Value="8,0,0,0" />
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding DataContext.QGantryRail, RelativeSource={RelativeSource AncestorType=veneer:PGantryView}}" Value="True">
+                        <Setter Property="Margin" Value="0,12,0,0" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </Grid.Style>
+        <Border x:Name="PGantryFrame"
+                Style="{StaticResource PGantryFrameStyle}"
+                Tag="{Binding DataContext, RelativeSource={RelativeSource AncestorType=veneer:PGantryView}}"
+                Opacity="{Binding QGantryTabFade}"
+                MouseEnter="PGantryEnterHandle"
+                MouseLeave="PGantryExitHandle"
+                MouseLeftButtonDown="PGantryPressHandle"
+                AutomationProperties.Name="{Binding QGantryTabCaption}"
+                AutomationProperties.ItemStatus="{Binding QGantryTabStatus}">
+            <Border.InputBindings>
+                <KeyBinding Gesture="F2"
+                            Command="{Binding DataContext.QGantryRenameAction, RelativeSource={RelativeSource AncestorType=veneer:PGantryView}}"
+                            CommandParameter="{Binding QGantryTabId}" />
+                <KeyBinding Gesture="Delete"
+                            Command="{Binding DataContext.QGantryRemoveAction, RelativeSource={RelativeSource AncestorType=veneer:PGantryView}}"
+                            CommandParameter="{Binding QGantryTabId}" />
+                <KeyBinding Gesture="Enter"
+                            Command="{Binding DataContext.QGantrySelectAction, RelativeSource={RelativeSource AncestorType=veneer:PGantryView}}"
+                            CommandParameter="{Binding QGantryTabId}" />
+                <KeyBinding Gesture="Space"
+                            Command="{Binding DataContext.QGantrySelectAction, RelativeSource={RelativeSource AncestorType=veneer:PGantryView}}"
+                            CommandParameter="{Binding QGantryTabId}" />
+            </Border.InputBindings>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Image Grid.Column="0" Style="{StaticResource PGantryIconStyle}"
+                       Tag="{Binding QGantryTabIcon}" />
+                <TextBlock Grid.Column="1" Style="{StaticResource PGantryLabelStyle}"
+                           Text="{Binding QGantryTabCaption}" MouseLeftButtonDown="PGantryLabelHandle" />
+                <TextBox x:Name="PGantryNameBox" Grid.Column="1" Style="{StaticResource PGantryNameStyle}"
+                         Text="{Binding QGantryTabDraft, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                         IsVisibleChanged="PGantryFocusHandle" LostKeyboardFocus="PGantryBlurHandle"
+                         AutomationProperties.Name="{Binding DataContext.QGantryRenameLabel, RelativeSource={RelativeSource AncestorType=veneer:PGantryView}}">
+                    <TextBox.InputBindings>
+                        <KeyBinding Gesture="Enter"
+                                    Command="{Binding DataContext.QGantryCommitAction, RelativeSource={RelativeSource AncestorType=veneer:PGantryView}}" />
+                        <KeyBinding Gesture="Escape"
+                                    Command="{Binding DataContext.QGantryCancelAction, RelativeSource={RelativeSource AncestorType=veneer:PGantryView}}" />
+                    </TextBox.InputBindings>
+                </TextBox>
+                <Button Grid.Column="2" Style="{StaticResource PGantryCloseStyle}"
+                        AutomationProperties.Name="{Binding QGantryTabRemoval}"
+                        Command="{Binding DataContext.QGantryCloseAction, RelativeSource={RelativeSource AncestorType=veneer:PGantryView}}"
+                        CommandParameter="{Binding QGantryTabId}" />
+            </Grid>
+        </Border>
+        <Border Style="{StaticResource PGantryTallLine}" />
+    </Grid>
+</UserControl>

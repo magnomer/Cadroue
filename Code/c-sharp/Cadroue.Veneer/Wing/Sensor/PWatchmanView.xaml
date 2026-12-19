@@ -1,0 +1,156 @@
+<UserControl x:Class="Cadroue.Veneer.PWatchmanView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:deportment="clr-namespace:Cadroue.Deportment;assembly=Cadroue.Deportment"
+             xmlns:veneer="clr-namespace:Cadroue.Veneer"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=deportment:QWatchmanEntrance}"
+             SnapsToDevicePixels="True">
+    <UserControl.Resources>
+        <DataTemplate DataType="{x:Type deportment:QWatchmanField}">
+            <Grid Margin="0,0,0,8" MinHeight="28">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="72" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{Binding QWatchmanFieldCaption}" VerticalAlignment="Center" MinWidth="68"
+                           Margin="0,0,8,0" Foreground="{DynamicResource PPigmentMutedInk}" />
+                <Slider Grid.Column="1" VerticalAlignment="Center" Margin="0,0,8,0"
+                        Minimum="{Binding QWatchmanFieldMinimum}"
+                        Maximum="{Binding QWatchmanFieldMaximum}"
+                        Value="{Binding QWatchmanFieldValue, Mode=TwoWay}"
+                        AutomationProperties.Name="{Binding QWatchmanFieldCaption}">
+                    <UIElement.InputBindings>
+                        <MouseBinding Gesture="LeftDoubleClick"
+                                      Command="{Binding DataContext.QWatchmanResetAction, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                      CommandParameter="{Binding QWatchmanFieldName}" />
+                    </UIElement.InputBindings>
+                </Slider>
+                <TextBox Grid.Column="2" VerticalContentAlignment="Center"
+                         Text="{Binding QWatchmanFieldInput, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                         AutomationProperties.Name="{Binding QWatchmanFieldCaption}" />
+            </Grid>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Expander Header="{Binding QWatchmanTitle}" Foreground="{DynamicResource PPigmentInk}">
+        <Expander.Style>
+            <Style TargetType="Expander" BasedOn="{StaticResource PTailorPanelShell}">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding QWatchmanCollapseState}" Value="True">
+                        <Setter Property="IsExpanded" Value="False" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </Expander.Style>
+        <Expander.Resources>
+            <DataTemplate x:Key="PTailorHideSlot">
+                <Button Style="{DynamicResource PTailorHideButton}"
+                        Command="{Binding QWatchmanHideAction}"
+                        ToolTip="{Binding QWatchmanHideCaption}"
+                        AutomationProperties.Name="{Binding QWatchmanHideCaption}" />
+            </DataTemplate>
+            <DataTemplate x:Key="PTailorShowSlot">
+                <Button Style="{DynamicResource PTailorShowButton}"
+                        Command="{Binding QWatchmanShowAction}"
+                        ToolTip="{Binding QWatchmanShowCaption}"
+                        AutomationProperties.Name="{Binding QWatchmanShowCaption}" />
+            </DataTemplate>
+        </Expander.Resources>
+        <DockPanel LastChildFill="True">
+                    <Border DockPanel.Dock="Bottom"
+                            Padding="12,6,12,8"
+                            BorderBrush="{DynamicResource PPigmentLine}"
+                            BorderThickness="0,1,0,0"
+                            Background="{DynamicResource PPigmentSurface}"
+                            Visibility="{Binding QWatchmanStagePresence, Converter={StaticResource PProgramVisibilityConverter}}">
+                        <StackPanel>
+                            <ProgressBar Value="{Binding QWatchmanProgress, Mode=OneWay}"
+                                         Style="{StaticResource PLookoutBar}"
+                                         Visibility="{Binding QWatchmanRunning, Converter={StaticResource PProgramVisibilityConverter}}" />
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <CheckBox Content="{Binding QWatchmanPersistenceCaption}"
+                                          IsChecked="{Binding QWatchmanPersistence, Mode=OneWay}"
+                                          IsEnabled="{Binding QWatchmanBodyAccess}"
+                                          Command="{Binding QWatchmanPersistenceAction}"
+                                          FontSize="12"
+                                          FontFamily="{DynamicResource PToolFont}"
+                                          Foreground="{DynamicResource PPigmentMutedInk}"
+                                          VerticalAlignment="Center"
+                                          VerticalContentAlignment="Center" />
+                                <Button Grid.Column="1"
+                                        Content="{Binding QWatchmanRunCaption}"
+                                        IsEnabled="{Binding QWatchmanRunAccess}"
+                                        Command="{Binding QWatchmanRunAction}"
+                                        Style="{DynamicResource PTailorWhiteButton}"
+                                        Height="28"
+                                        MinWidth="90"
+                                        FontSize="12"
+                                        FontFamily="{DynamicResource PToolFont}"
+                                        VerticalAlignment="Center" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel Margin="12,8,12,8" IsEnabled="{Binding QWatchmanBodyAccess}">
+                            <TextBlock Text="{Binding QWatchmanNotice}" TextWrapping="Wrap"
+                                       Foreground="{DynamicResource PPigmentMutedInk}"
+                                       FontFamily="{DynamicResource PToolFont}">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding QWatchmanStagePresence}" Value="True">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                            <CheckBox Margin="0,0,0,8"
+                                      Content="{Binding QWatchmanEnableCaption}"
+                                      IsChecked="{Binding QWatchmanActivation, Mode=OneWay}"
+                                      Command="{Binding QWatchmanEnableAction}"
+                                      Visibility="{Binding QWatchmanStagePresence, Converter={StaticResource PProgramVisibilityConverter}}" />
+                            <Grid Margin="0,0,0,8" MinHeight="28">
+                                <Grid.Style>
+                                    <Style TargetType="Grid">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding QWatchmanOptionList.Count}" Value="0">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Grid.Style>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding QWatchmanOptionCaption}" VerticalAlignment="Center" MinWidth="68"
+                                           Margin="0,0,8,0" Foreground="{DynamicResource PPigmentMutedInk}" />
+                                <veneer:PFrontageChooser Grid.Column="1" VerticalContentAlignment="Center"
+                                                         ItemsSource="{Binding QWatchmanOptionList}"
+                                                         SelectedIndex="{Binding QWatchmanOptionIndex, Mode=TwoWay}"
+                                                         AutomationProperties.Name="{Binding QWatchmanOptionCaption}" />
+                            </Grid>
+                            <veneer:PRosetteView DataContext="{Binding QWatchmanRosette}">
+                                <veneer:PRosetteView.Visibility>
+                                    <Binding Path="DataContext.QWatchmanColorPresence"
+                                             RelativeSource="{RelativeSource AncestorType=veneer:PWatchmanView}"
+                                             Converter="{StaticResource PProgramVisibilityConverter}" />
+                                </veneer:PRosetteView.Visibility>
+                            </veneer:PRosetteView>
+                            <ItemsControl Focusable="False" ItemsSource="{Binding QWatchmanFieldList}" />
+                        </StackPanel>
+                    </ScrollViewer>
+        </DockPanel>
+    </Expander>
+</UserControl>

@@ -1,0 +1,175 @@
+<UserControl x:Class="Cadroue.Veneer.PSKilnPictureView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:kiln="clr-namespace:Cadroue.Deportment.Kiln;assembly=Cadroue.Deportment"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=kiln:QKilnEntrance}">
+    <StackPanel Style="{DynamicResource PSCasementPlate}">
+        <HeaderedContentControl Style="{DynamicResource PSCasementFieldRow}"
+                                Header="{Binding QKilnCaption.QKilnPictureMode}">
+            <ListBox Style="{DynamicResource PSCasementSegmentList}"
+                     ItemsSource="{Binding QKilnPictureBand}"
+                     DisplayMemberPath="QKilnOptionLabel"
+                     SelectedValuePath="QKilnOptionKey"
+                     SelectedValue="{Binding QKilnPictureMode, Mode=TwoWay}"
+                     AutomationProperties.Name="{Binding QKilnCaption.QKilnPictureMode}" />
+        </HeaderedContentControl>
+        <StackPanel Visibility="{Binding QKilnState.QKilnPicturePanel, Converter={StaticResource PProgramVisibilityConverter}}">
+            <HeaderedContentControl Style="{DynamicResource PSCasementFieldRow}"
+                                    Header="{Binding QKilnCaption.QKilnPictureCoder}">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <ComboBox Style="{DynamicResource PSCasementCombo}"
+                              HorizontalContentAlignment="Stretch"
+                              ItemsSource="{Binding QKilnPictureList}"
+                              SelectedValuePath="QKilnCoderKey"
+                              SelectedValue="{Binding QKilnPictureCoder, Mode=TwoWay}"
+                              ItemTemplate="{DynamicResource PSKilnCoderTemplate}"
+                              AutomationProperties.Name="{Binding QKilnCaption.QKilnPictureCoder}" />
+                    <Button Style="{DynamicResource PSCasementActionButton}" Width="84" Margin="8,0,0,0"
+                            Content="{Binding QKilnCaption.QKilnVerifyLabel}"
+                            Command="{Binding QKilnVerifyAction}" CommandParameter="0"
+                            IsEnabled="{Binding QKilnPictureStatus.QKilnStatusGuard}" />
+                    <Button Style="{DynamicResource PSCasementActionButton}" MinWidth="64" Margin="6,0,0,0"
+                            ToolTipService.ShowOnDisabled="True"
+                            Content="{Binding QKilnCaption.QKilnResultLabel}"
+                            Command="{Binding QKilnResultAction}" CommandParameter="0"
+                            IsEnabled="{Binding QKilnPictureStatus.QKilnStatusResult}" />
+                    <ProgressBar Minimum="0" Maximum="1" Width="140" Height="8"
+                                 VerticalAlignment="Center" Margin="10,0,0,0"
+                                 IsIndeterminate="{Binding QKilnPictureStatus.QKilnStatusMeter}"
+                                 Style="{StaticResource PLookoutBar}"
+                                 Visibility="{Binding QKilnPictureStatus.QKilnStatusMeter, Converter={StaticResource PProgramVisibilityConverter}}" />
+                </StackPanel>
+            </HeaderedContentControl>
+            <TextBlock Text="{Binding QKilnPictureStatus.QKilnStatusFault}"
+                       Style="{DynamicResource PSCasementNotice}"
+                       Foreground="{DynamicResource PSKilnSoundFault}" />
+            <HeaderedContentControl Style="{DynamicResource PSCasementFieldRow}"
+                                    Header="{Binding QKilnCaption.QKilnPictureControl}">
+                <ComboBox Style="{DynamicResource PSCasementCombo}"
+                          ItemsSource="{Binding QKilnPictureOption}"
+                          SelectedItem="{Binding QKilnPictureRate, Mode=TwoWay}"
+                          AutomationProperties.Name="{Binding QKilnCaption.QKilnPictureControl}" />
+            </HeaderedContentControl>
+            <HeaderedContentControl Style="{DynamicResource PSCasementFieldRow}"
+                                    Header="{Binding QKilnState.QKilnQualityCaption}">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" MinHeight="32">
+                    <Slider Minimum="0" Maximum="{Binding QKilnQualityMaximum}"
+                            Value="{Binding QKilnQualityScale, Mode=TwoWay}"
+                            SmallChange="1" LargeChange="1" TickFrequency="1"
+                            IsSnapToTickEnabled="True" Width="220" VerticalAlignment="Center"
+                            AutomationProperties.Name="{Binding QKilnState.QKilnQualityCaption}" />
+                    <TextBox Style="{DynamicResource PSCasementEntry}" Width="88" Margin="12,0,0,0"
+                             VerticalContentAlignment="Center"
+                             Text="{Binding QKilnPictureQuality, Mode=TwoWay}"
+                             AutomationProperties.Name="{Binding QKilnState.QKilnQualityCaption}" />
+                </StackPanel>
+            </HeaderedContentControl>
+            <TextBlock Text="{Binding QKilnState.QKilnQualityHint}"
+                       Style="{DynamicResource PSCasementNotice}" />
+            <TextBlock Text="{Binding QKilnState.QKilnCoderNotice}"
+                       Style="{DynamicResource PSCasementNotice}" />
+            <HeaderedContentControl Style="{DynamicResource PSCasementFieldRow}"
+                                    Header="{Binding QKilnState.QKilnSpeedCaption}">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" MinHeight="32">
+                    <Slider Minimum="0" Maximum="{Binding QKilnSpeedMaximum}"
+                            Value="{Binding QKilnSpeedScale, Mode=TwoWay}"
+                            SmallChange="1" LargeChange="1" TickFrequency="1"
+                            IsSnapToTickEnabled="True" Width="220" VerticalAlignment="Center"
+                            AutomationProperties.Name="{Binding QKilnState.QKilnSpeedCaption}" />
+                    <TextBlock Text="{Binding QKilnState.QKilnSpeedReadout}"
+                               Style="{DynamicResource PSCasementReadout}" />
+                </StackPanel>
+            </HeaderedContentControl>
+            <HeaderedContentControl Style="{DynamicResource PSCasementFieldRow}"
+                                    Header="{Binding QKilnCaption.QKilnTuneLabel}"
+                                    Visibility="{Binding QKilnState.QKilnTuneState, Converter={StaticResource PProgramVisibilityConverter}}">
+                <ComboBox Style="{DynamicResource PSCasementCombo}"
+                          ItemsSource="{Binding QKilnTuneList}"
+                          DisplayMemberPath="QKilnOptionLabel"
+                          SelectedValuePath="QKilnOptionKey"
+                          SelectedValue="{Binding QKilnTune, Mode=TwoWay}"
+                          AutomationProperties.Name="{Binding QKilnCaption.QKilnTuneLabel}" />
+            </HeaderedContentControl>
+            <HeaderedContentControl Style="{DynamicResource PSCasementFieldRow}"
+                                    Header="{Binding QKilnCaption.QKilnResolutionLabel}">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" MinHeight="32">
+                    <Slider Minimum="0" Maximum="{Binding QKilnTierMaximum}"
+                            Value="{Binding QKilnTierValue, Mode=TwoWay}"
+                            SmallChange="1" LargeChange="1" TickFrequency="1"
+                            IsSnapToTickEnabled="True" Width="220" VerticalAlignment="Center"
+                            AutomationProperties.Name="{Binding QKilnCaption.QKilnResolutionLabel}" />
+                    <TextBlock Text="{Binding QKilnState.QKilnTierReadout}"
+                               Style="{DynamicResource PSCasementReadout}" />
+                </StackPanel>
+            </HeaderedContentControl>
+            <HeaderedContentControl Style="{DynamicResource PSCasementFieldRow}"
+                                    Header="{Binding QKilnState.QKilnWidthCaption}">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" MinHeight="32">
+                    <Slider Minimum="0" Maximum="7680"
+                            Value="{Binding QKilnWidthScale, Mode=TwoWay}"
+                            IsEnabled="{Binding QKilnState.QKilnDimensionState}"
+                            SmallChange="1" LargeChange="16" TickFrequency="1"
+                            IsSnapToTickEnabled="True" Width="220" VerticalAlignment="Center"
+                            AutomationProperties.Name="{Binding QKilnState.QKilnWidthCaption}" />
+                    <TextBox Style="{DynamicResource PSKilnSourceEntry}"
+                             Tag="{Binding QKilnState.QKilnWidthSource}"
+                             Text="{Binding QKilnWidth, Mode=TwoWay}"
+                             AutomationProperties.Name="{Binding QKilnState.QKilnWidthCaption}" />
+                </StackPanel>
+            </HeaderedContentControl>
+            <HeaderedContentControl Style="{DynamicResource PSCasementFieldRow}"
+                                    Header="{Binding QKilnState.QKilnHeightCaption}">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" MinHeight="32">
+                    <Slider Minimum="0" Maximum="7680"
+                            Value="{Binding QKilnHeightScale, Mode=TwoWay}"
+                            IsEnabled="{Binding QKilnState.QKilnDimensionState}"
+                            SmallChange="1" LargeChange="16" TickFrequency="1"
+                            IsSnapToTickEnabled="True" Width="220" VerticalAlignment="Center"
+                            AutomationProperties.Name="{Binding QKilnState.QKilnHeightCaption}" />
+                    <TextBox Style="{DynamicResource PSKilnSourceEntry}"
+                             Tag="{Binding QKilnState.QKilnHeightSource}"
+                             Text="{Binding QKilnHeight, Mode=TwoWay}"
+                             AutomationProperties.Name="{Binding QKilnState.QKilnHeightCaption}" />
+                </StackPanel>
+            </HeaderedContentControl>
+            <TextBlock Text="{Binding QKilnState.QKilnTierHint}"
+                       Style="{DynamicResource PSCasementNotice}" />
+            <HeaderedContentControl Style="{DynamicResource PSCasementFieldRow}"
+                                    Header="{Binding QKilnCaption.QKilnReactiveLabel}">
+                <CheckBox MinHeight="32" VerticalAlignment="Center"
+                          Content="{Binding QKilnCaption.QKilnOrientationLabel}"
+                          IsChecked="{Binding QKilnReactivity, Mode=TwoWay}" />
+            </HeaderedContentControl>
+            <HeaderedContentControl Style="{DynamicResource PSCasementFieldRow}"
+                                    Header="{Binding QKilnCaption.QKilnFramerateLabel}">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" MinHeight="32">
+                    <Slider Minimum="0" Maximum="{Binding QKilnRateMaximum}"
+                            Value="{Binding QKilnRateScale, Mode=TwoWay}"
+                            SmallChange="1" LargeChange="1" TickFrequency="1"
+                            IsSnapToTickEnabled="True" Width="220" VerticalAlignment="Center"
+                            AutomationProperties.Name="{Binding QKilnCaption.QKilnFramerateLabel}" />
+                    <TextBox Style="{DynamicResource PSKilnSourceEntry}"
+                             Tag="{Binding QKilnState.QKilnRateSource}"
+                             Text="{Binding QKilnFramerateValue, Mode=TwoWay}"
+                             AutomationProperties.Name="{Binding QKilnCaption.QKilnFramerateLabel}" />
+                </StackPanel>
+            </HeaderedContentControl>
+            <TextBlock Text="{Binding QKilnState.QKilnRateHint}"
+                       Style="{DynamicResource PSCasementNotice}" />
+            <HeaderedContentControl Style="{DynamicResource PSCasementFieldRow}"
+                                    Header="{Binding QKilnCaption.QKilnPixelLabel}">
+                <ComboBox Style="{DynamicResource PSCasementCombo}"
+                          ItemsSource="{Binding QKilnPixelList}"
+                          DisplayMemberPath="QKilnOptionLabel"
+                          SelectedValuePath="QKilnOptionKey"
+                          SelectedValue="{Binding QKilnPixelLayout, Mode=TwoWay}"
+                          AutomationProperties.Name="{Binding QKilnCaption.QKilnPixelLabel}" />
+            </HeaderedContentControl>
+        </StackPanel>
+        <TextBlock Text="{Binding QKilnState.QKilnPictureNotice}"
+                   Style="{DynamicResource PSCasementNotice}" />
+    </StackPanel>
+</UserControl>

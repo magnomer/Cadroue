@@ -1,0 +1,134 @@
+<UserControl x:Class="Cadroue.Veneer.PWeirView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:deportment="clr-namespace:Cadroue.Deportment;assembly=Cadroue.Deportment"
+             xmlns:veneer="clr-namespace:Cadroue.Veneer"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=deportment:QWeirEntrance}"
+             MinWidth="300"
+             SnapsToDevicePixels="True"
+             FocusVisualStyle="{x:Null}">
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="PWeirMutedBrush" Color="#8A939E" />
+        <DataTemplate DataType="{x:Type deportment:QWeirRule}">
+            <veneer:PWeirRuleView />
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <ContentControl Style="{DynamicResource PTailorPanelFrame}">
+        <DockPanel LastChildFill="True">
+            <Border DockPanel.Dock="Top"
+                    MinHeight="36"
+                    Padding="12,5,6,5"
+                    BorderBrush="{DynamicResource PPigmentLine}"
+                    BorderThickness="0,0,0,1"
+                    Background="{DynamicResource PPigmentSurface}">
+                <TextBlock Text="{Binding QWeirTitleLabel}"
+                           FontFamily="{DynamicResource PToolFont}"
+                           FontSize="12"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource PPigmentHeading}"
+                           VerticalAlignment="Center" />
+            </Border>
+
+            <Border DockPanel.Dock="Bottom"
+                    Padding="10,4,10,6"
+                    BorderBrush="{DynamicResource PPigmentLine}"
+                    BorderThickness="0,1,0,0"
+                    Background="{DynamicResource PPigmentSurface}">
+                <DockPanel LastChildFill="True">
+                    <StackPanel DockPanel.Dock="Left"
+                                Orientation="Horizontal"
+                                HorizontalAlignment="Left">
+                        <Button x:Name="PWeirAddButton"
+                                Width="28"
+                                Height="26"
+                                Margin="0,0,2,0"
+                                Style="{DynamicResource PTailorPanelButton}"
+                                ToolTip="{Binding QWeirAddTip}"
+                                AutomationProperties.Name="{Binding QWeirAddTip}"
+                                Command="{Binding QWeirAddAction}">
+                            <Button.ContextMenu>
+                                <ContextMenu x:Name="PWeirMenu"
+                                             Style="{DynamicResource PMenu}"
+                                             Placement="Top"
+                                             VerticalOffset="-4"
+                                             DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}"
+                                             IsOpen="{Binding QWeirTrayState, Mode=TwoWay}">
+                                    <MenuItem Style="{StaticResource PMenuItem}"
+                                              Header="{Binding QWeirFilenameLabel}"
+                                              Command="{Binding QWeirFilenameAction}" />
+                                    <MenuItem Style="{StaticResource PMenuItem}"
+                                              Header="{Binding QWeirPatternLabel}"
+                                              Command="{Binding QWeirPatternAction}" />
+                                    <MenuItem Style="{StaticResource PMenuItem}"
+                                              Header="{Binding QWeirRemainderLabel}"
+                                              Command="{Binding QWeirRemainderAction}"
+                                              IsEnabled="{Binding QWeirRemainderAccess}" />
+                                </ContextMenu>
+                            </Button.ContextMenu>
+                            <Image Width="20"
+                                   Height="20"
+                                   Stretch="Uniform"
+                                   Source="/Cadroue.Veneer;component/PAsset/PPanel/FunnelAdd.png" />
+                        </Button>
+                        <Button Width="28"
+                                Height="26"
+                                Margin="0,0,2,0"
+                                Style="{DynamicResource PTailorPanelButton}"
+                                ToolTip="{Binding QWeirRemoveTip}"
+                                ToolTipService.ShowOnDisabled="True"
+                                AutomationProperties.Name="{Binding QWeirRemoveTip}"
+                                Command="{Binding QWeirRemoveAction}"
+                                IsEnabled="{Binding QWeirRemoveAccess}">
+                            <Image Width="20"
+                                   Height="20"
+                                   Stretch="Uniform"
+                                   Source="/Cadroue.Veneer;component/PAsset/PPanel/FunnelRemove.png" />
+                        </Button>
+                    </StackPanel>
+                    <TextBlock Margin="8,0,0,0"
+                               VerticalAlignment="Center"
+                               FontFamily="{DynamicResource PToolFont}"
+                               FontSize="11"
+                               Text="{Binding QWeirNoticeWording}"
+                               TextWrapping="Wrap"
+                               Foreground="{DynamicResource PPigmentError}"
+                               Visibility="{Binding QWeirNoticeState, Converter={StaticResource PProgramVisibilityConverter}}" />
+                </DockPanel>
+            </Border>
+
+            <ScrollViewer VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled"
+                          FocusVisualStyle="{DynamicResource PTailorFocusFrame}">
+                <Grid x:Name="PWeirBody">
+                    <TextBlock Text="{Binding QWeirEmptyLabel}"
+                               FontFamily="{DynamicResource PToolFont}"
+                               FontSize="12"
+                               Foreground="{StaticResource PWeirMutedBrush}"
+                               TextWrapping="Wrap"
+                               HorizontalAlignment="Center"
+                               TextAlignment="Center"
+                               Margin="16,24,16,16"
+                               IsHitTestVisible="False"
+                               Visibility="{Binding QWeirEmptyState, Converter={StaticResource PProgramVisibilityConverter}}" />
+                    <ItemsControl x:Name="PWeirRuleList"
+                                  Margin="12"
+                                  Focusable="False"
+                                  ItemsSource="{Binding QWeirRuleList}"
+                                  MouseLeftButtonDown="PWeirPressHandle"
+                                  MouseMove="PWeirMoveHandle"
+                                  MouseLeftButtonUp="PWeirReleaseHandle"
+                                  LostMouseCapture="PWeirCaptureHandle" />
+                    <Canvas IsHitTestVisible="False" ClipToBounds="True">
+                        <Border x:Name="PWeirGhostFrame"
+                                Opacity="{DynamicResource PMirageFadedOpacity}"
+                                Visibility="{Binding QWeirDragState, Converter={StaticResource PProgramVisibilityConverter}}" />
+                    </Canvas>
+                </Grid>
+            </ScrollViewer>
+        </DockPanel>
+    </ContentControl>
+</UserControl>

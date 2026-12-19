@@ -1,0 +1,32 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Image x:Key="PSTroupePickerIcon" x:Shared="False"
+           Width="22" Height="22" Stretch="Uniform"
+           RenderOptions.BitmapScalingMode="HighQuality"
+           Source="/Cadroue.Veneer;component/PAsset/PPanel/Browse.png" />
+
+    <Image x:Key="PSTroupeOpenIcon" x:Shared="False"
+           Width="22" Height="22" Stretch="Uniform"
+           RenderOptions.BitmapScalingMode="HighQuality"
+           Source="/Cadroue.Veneer;component/PAsset/PPanel/Open.png" />
+
+    <Image x:Key="PSTroupeCheckIcon" x:Shared="False"
+           Width="22" Height="22" Stretch="Uniform"
+           RenderOptions.BitmapScalingMode="HighQuality"
+           Source="/Cadroue.Veneer;component/PAsset/PPanel/Diagnosis.png" />
+
+    <Image x:Key="PSTroupeLoadIcon" x:Shared="False"
+           Width="18" Height="18" Stretch="Uniform"
+           RenderOptions.BitmapScalingMode="HighQuality"
+           Source="/Cadroue.Veneer;component/PAsset/PPanel/SSpectrumLoad.png" />
+
+    <Image x:Key="PSTroupeSaveIcon" x:Shared="False"
+           Width="18" Height="18" Stretch="Uniform"
+           RenderOptions.BitmapScalingMode="HighQuality"
+           Source="/Cadroue.Veneer;component/PAsset/PPanel/SSpectrumSave.png" />
+
+    <Image x:Key="PSTroupeRemoveIcon" x:Shared="False"
+           Width="18" Height="18" Stretch="Uniform"
+           RenderOptions.BitmapScalingMode="HighQuality"
+           Source="/Cadroue.Veneer;component/PAsset/PPanel/SSpectrumRemove.png" />
+</ResourceDictionary>

@@ -1,0 +1,39 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:deportment="clr-namespace:Cadroue.Deportment;assembly=Cadroue.Deportment">
+    <SolidColorBrush x:Key="PSDiagnosisReadyBackground" Color="#E8F1E7" />
+    <SolidColorBrush x:Key="PSDiagnosisReadyInk" Color="#2E5B2B" />
+    <SolidColorBrush x:Key="PSDiagnosisReadyBrush" Color="#2EA043" />
+    <DataTemplate x:Key="PSDiagnosisBadgeTemplate" DataType="{x:Type deportment:QRoundsmanBadge}">
+        <Border CornerRadius="3" Padding="8,1,8,1" HorizontalAlignment="Right" VerticalAlignment="Center">
+            <Border.Style>
+                <Style TargetType="Border">
+                    <Setter Property="Background" Value="{DynamicResource PPigmentIdleBrush}" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding QRoundsmanBadgeKind}" Value="{x:Static deportment:QRoundsmanState.QRoundsmanStateReadiness}">
+                            <Setter Property="Background" Value="{DynamicResource PSDiagnosisReadyBackground}" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding QRoundsmanBadgeKind}" Value="{x:Static deportment:QRoundsmanState.QRoundsmanStateAbsence}">
+                            <Setter Property="Background" Value="{DynamicResource PPigmentFaultBrush}" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+            <TextBlock Text="{Binding QRoundsmanBadgeLabel}" FontWeight="SemiBold" FontSize="11">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Foreground" Value="{DynamicResource PPigmentSecondaryBrush}" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding QRoundsmanBadgeKind}" Value="{x:Static deportment:QRoundsmanState.QRoundsmanStateReadiness}">
+                                <Setter Property="Foreground" Value="{DynamicResource PSDiagnosisReadyInk}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding QRoundsmanBadgeKind}" Value="{x:Static deportment:QRoundsmanState.QRoundsmanStateAbsence}">
+                                <Setter Property="Foreground" Value="{DynamicResource PPigmentFaultInk}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+        </Border>
+    </DataTemplate>
+</ResourceDictionary>

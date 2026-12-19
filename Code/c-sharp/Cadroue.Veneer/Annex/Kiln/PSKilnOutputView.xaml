@@ -1,0 +1,303 @@
+<UserControl x:Class="Cadroue.Veneer.PSKilnOutputView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:kiln="clr-namespace:Cadroue.Deportment.Kiln;assembly=Cadroue.Deportment"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=kiln:QKilnEntrance}"
+             Loaded="PSKilnLoadHandle"
+             Unloaded="PSKilnUnloadHandle">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Cadroue.Veneer;component/Annex/Kiln/PSKilnIcon.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <StackPanel Style="{DynamicResource PSCasementPlate}">
+        <HeaderedContentControl Style="{DynamicResource PSCasementFieldRow}"
+                                Header="{Binding QKilnCaption.QKilnNameLabel}">
+            <Border x:Name="PSKilnNameBox"
+                    Focusable="True"
+                    Style="{DynamicResource PSKilnTokenBox}"
+                    AutomationProperties.Name="{Binding QKilnCaption.QKilnNameLabel}"
+                    MouseLeftButtonDown="PSKilnBoxHandle"
+                    PreviewKeyDown="PSKilnKeyHandle"
+                    PreviewTextInput="PSKilnInputHandle">
+                <ScrollViewer x:Name="PSKilnNameView"
+                              HorizontalScrollBarVisibility="Hidden"
+                              VerticalScrollBarVisibility="Disabled"
+                              Focusable="False"
+                              VerticalAlignment="Center">
+                    <ItemsControl ItemsSource="{Binding QKilnPartList}"
+                                  Focusable="False"
+                                  VerticalAlignment="Center">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid VerticalAlignment="Center">
+                                    <Grid.Style>
+                                        <Style TargetType="Grid">
+                                            <Setter Property="Background" Value="Transparent" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding QKilnPartRange}" Value="True">
+                                                    <Setter Property="Background" Value="#CCE0FF" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Grid.Style>
+                                    <ContentControl Focusable="False"
+                                                    Tag="{Binding IsKeyboardFocusWithin, ElementName=PSKilnNameBox}">
+                                        <ContentControl.Style>
+                                            <Style TargetType="ContentControl">
+                                                <Setter Property="Template">
+                                                    <Setter.Value>
+                                                        <ControlTemplate TargetType="ContentControl">
+                                                            <TextBlock Text="{Binding QKilnPartBody}"
+                                                                       Foreground="{DynamicResource PPigmentInk}"
+                                                                       VerticalAlignment="Center" />
+                                                        </ControlTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding QKilnPartKind}"
+                                                                 Value="{x:Static kiln:QKilnPartKind.QKilnPartCaret}">
+                                                        <Setter Property="Template">
+                                                            <Setter.Value>
+                                                                <ControlTemplate TargetType="ContentControl">
+                                                                    <Border Width="1.5" Height="18" Margin="0,0,1,0"
+                                                                            Background="{DynamicResource PPigmentInk}"
+                                                                            VerticalAlignment="Center"
+                                                                            IsHitTestVisible="False">
+                                                                        <Border.Visibility>
+                                                                            <Binding Path="Tag"
+                                                                                     RelativeSource="{RelativeSource TemplatedParent}"
+                                                                                     Converter="{StaticResource PProgramVisibilityConverter}" />
+                                                                        </Border.Visibility>
+                                                                    </Border>
+                                                                </ControlTemplate>
+                                                            </Setter.Value>
+                                                        </Setter>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding QKilnPartKind}"
+                                                                 Value="{x:Static kiln:QKilnPartKind.QKilnPartChip}">
+                                                        <Setter Property="Template">
+                                                            <Setter.Value>
+                                                                <ControlTemplate TargetType="ContentControl">
+                                                                    <Border Style="{StaticResource PSKilnPartBorder}">
+                                                                        <TextBlock Text="{Binding QKilnPartLabel}"
+                                                                                   Foreground="{DynamicResource PPigmentInk}"
+                                                                                   VerticalAlignment="Center" />
+                                                                    </Border>
+                                                                </ControlTemplate>
+                                                            </Setter.Value>
+                                                        </Setter>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding QKilnPartKind}"
+                                                                 Value="{x:Static kiln:QKilnPartKind.QKilnPartBackspace}">
+                                                        <Setter Property="Template">
+                                                            <Setter.Value>
+                                                                <ControlTemplate TargetType="ContentControl">
+                                                                    <Border Style="{StaticResource PSKilnPartBorder}">
+                                                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                                            <ContentControl Content="{StaticResource PSKilnBackspaceIcon}" Focusable="False" />
+                                                                            <TextBlock Text="{Binding QKilnPartCount}"
+                                                                                       Foreground="{DynamicResource PSCasementOperatorInk}"
+                                                                                       Margin="2,0,0,0" VerticalAlignment="Center" />
+                                                                        </StackPanel>
+                                                                    </Border>
+                                                                </ControlTemplate>
+                                                            </Setter.Value>
+                                                        </Setter>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding QKilnPartKind}"
+                                                                 Value="{x:Static kiln:QKilnPartKind.QKilnPartEraser}">
+                                                        <Setter Property="Template">
+                                                            <Setter.Value>
+                                                                <ControlTemplate TargetType="ContentControl">
+                                                                    <Border Style="{StaticResource PSKilnPartBorder}">
+                                                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                                            <ContentControl Content="{StaticResource PSKilnDeleteIcon}" Focusable="False" />
+                                                                            <TextBlock Text="{Binding QKilnPartCount}"
+                                                                                       Foreground="{DynamicResource PSCasementOperatorInk}"
+                                                                                       Margin="2,0,0,0" VerticalAlignment="Center" />
+                                                                        </StackPanel>
+                                                                    </Border>
+                                                                </ControlTemplate>
+                                                            </Setter.Value>
+                                                        </Setter>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ContentControl.Style>
+                                    </ContentControl>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Border Grid.Column="0" Background="Transparent">
+                                            <Border.InputBindings>
+                                                <MouseBinding Gesture="LeftClick"
+                                                              Command="{Binding DataContext.QKilnHeadAction, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                              CommandParameter="{Binding}" />
+                                                <MouseBinding Gesture="LeftDoubleClick"
+                                                              Command="{Binding DataContext.QKilnHeadAction, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                              CommandParameter="{Binding}" />
+                                            </Border.InputBindings>
+                                        </Border>
+                                        <Border Grid.Column="1" Background="Transparent">
+                                            <Border.InputBindings>
+                                                <MouseBinding Gesture="LeftClick"
+                                                              Command="{Binding DataContext.QKilnPartAction, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                              CommandParameter="{Binding}" />
+                                                <MouseBinding Gesture="LeftDoubleClick"
+                                                              Command="{Binding DataContext.QKilnPartAction, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                              CommandParameter="{Binding}" />
+                                            </Border.InputBindings>
+                                        </Border>
+                                    </Grid>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Border>
+        </HeaderedContentControl>
+        <HeaderedContentControl Style="{DynamicResource PSCasementFieldRow}"
+                                Margin="0,8,0,9"
+                                MinHeight="0"
+                                Header="{Binding QKilnCaption.QKilnElementLabel}">
+            <ItemsControl ItemsSource="{Binding QKilnTokenList}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <ContentControl Focusable="False">
+                            <ContentControl.Style>
+                                <Style TargetType="ContentControl">
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="ContentControl">
+                                                <Button Style="{StaticResource PSKilnChipButton}"
+                                                        Content="{Binding QKilnTokenLabel}"
+                                                        Command="{Binding DataContext.QKilnTokenAction, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                        CommandParameter="{Binding}" />
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding QKilnTokenOperator}" Value="True">
+                                            <Setter Property="Template">
+                                                <Setter.Value>
+                                                    <ControlTemplate TargetType="ContentControl">
+                                                        <Border Style="{StaticResource PSKilnOperatorChip}">
+                                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                                <Button Style="{DynamicResource PSKilnOperatorButton}"
+                                                                        Content="{Binding QKilnTokenLabel}"
+                                                                        Command="{Binding DataContext.QKilnTokenAction, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                                        CommandParameter="{Binding}" />
+                                                                <TextBox Text="{Binding QKilnTokenCount, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                                         AutomationProperties.Name="{Binding QKilnTokenPrompt}"
+                                                                         Width="26" MaxLength="3"
+                                                                         TextAlignment="Center" VerticalContentAlignment="Center"
+                                                                         BorderThickness="0" Background="Transparent"
+                                                                         Padding="0" Margin="4,0,0,0" />
+                                                            </StackPanel>
+                                                        </Border>
+                                                    </ControlTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ContentControl.Style>
+                        </ContentControl>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </HeaderedContentControl>
+        <HeaderedContentControl Style="{DynamicResource PSCasementFieldRow}"
+                                Header="{Binding QKilnCaption.QKilnLocationLabel}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <ListBox Style="{DynamicResource PSCasementSegmentList}"
+                         ItemsSource="{Binding QKilnLocationList}"
+                         DisplayMemberPath="QKilnOptionLabel"
+                         SelectedValuePath="QKilnOptionKey"
+                         SelectedValue="{Binding QKilnLocationMode, Mode=TwoWay}"
+                         AutomationProperties.Name="{Binding QKilnCaption.QKilnLocationLabel}" />
+                <TextBlock Grid.Column="1" Text="{Binding QKilnState.QKilnLocationStatus}"
+                           Margin="12,0,0,0" VerticalAlignment="Center"
+                           TextTrimming="CharacterEllipsis"
+                           Foreground="{DynamicResource PPigmentSecondaryBrush}" />
+            </Grid>
+        </HeaderedContentControl>
+        <HeaderedContentControl Style="{DynamicResource PSCasementFieldRow}"
+                                Header="{Binding QKilnState.QKilnFolderCaption}"
+                                Visibility="{Binding QKilnState.QKilnFolderState, Converter={StaticResource PProgramVisibilityConverter}}">
+            <StackPanel Orientation="Horizontal">
+                <TextBox Style="{DynamicResource PSCasementEntry}" Width="220"
+                         VerticalContentAlignment="Center"
+                         Text="{Binding QKilnFolderPath, Mode=TwoWay}"
+                         AutomationProperties.Name="{Binding QKilnState.QKilnFolderCaption}" />
+                <Button Style="{DynamicResource PSCasementIconButton}"
+                        Margin="8,0,0,0"
+                        Command="{Binding QKilnFolderAction}"
+                        Visibility="{Binding QKilnState.QKilnPickerState, Converter={StaticResource PProgramVisibilityConverter}}"
+                        ToolTip="{Binding QKilnCaption.QKilnFolderTip}"
+                        AutomationProperties.Name="{Binding QKilnCaption.QKilnChooseLabel}">
+                    <ContentControl Content="{StaticResource PSKilnOpenIcon}" Focusable="False" />
+                </Button>
+            </StackPanel>
+        </HeaderedContentControl>
+        <HeaderedContentControl Style="{DynamicResource PSCasementFieldRow}"
+                                Header="{Binding QKilnCaption.QKilnContainerLabel}">
+            <ListBox Style="{DynamicResource PSCasementListBox}"
+                     ItemsSource="{Binding QKilnContainerList}"
+                     DisplayMemberPath="QKilnOptionLabel"
+                     SelectedValuePath="QKilnOptionKey"
+                     SelectedValue="{Binding QKilnContainer, Mode=TwoWay}"
+                     AutomationProperties.Name="{Binding QKilnCaption.QKilnContainerLabel}" />
+        </HeaderedContentControl>
+        <HeaderedContentControl Style="{DynamicResource PSCasementFieldRow}"
+                                Header="{Binding QKilnCaption.QKilnExtensionLabel}">
+            <ComboBox Style="{DynamicResource PSCasementCombo}"
+                      ItemsSource="{Binding QKilnExtensionList}"
+                      DisplayMemberPath="QKilnOptionLabel"
+                      SelectedValuePath="QKilnOptionKey"
+                      SelectedValue="{Binding QKilnExtension, Mode=TwoWay}"
+                      AutomationProperties.Name="{Binding QKilnCaption.QKilnExtensionLabel}" />
+        </HeaderedContentControl>
+        <TextBlock Text="{Binding QKilnState.QKilnFormatStatus}"
+                   Style="{DynamicResource PSCasementNotice}" />
+        <HeaderedContentControl Style="{DynamicResource PSCasementFieldRow}"
+                                Header="{Binding QKilnCaption.QKilnCollisionLabel}">
+            <ComboBox Style="{DynamicResource PSCasementCombo}"
+                      ItemsSource="{Binding QKilnCollisionList}"
+                      DisplayMemberPath="QKilnOptionLabel"
+                      SelectedValuePath="QKilnOptionKey"
+                      SelectedValue="{Binding QKilnCollision, Mode=TwoWay}"
+                      AutomationProperties.Name="{Binding QKilnCaption.QKilnCollisionLabel}" />
+        </HeaderedContentControl>
+        <HeaderedContentControl Style="{DynamicResource PSCasementFieldRow}"
+                                Header="{Binding QKilnState.QKilnSuffixCaption}"
+                                Visibility="{Binding QKilnState.QKilnSuffixState, Converter={StaticResource PProgramVisibilityConverter}}">
+            <TextBox Style="{DynamicResource PSCasementEntry}" Width="220"
+                     VerticalContentAlignment="Center"
+                     Text="{Binding QKilnSuffix, Mode=TwoWay}"
+                     AutomationProperties.Name="{Binding QKilnState.QKilnSuffixCaption}" />
+        </HeaderedContentControl>
+    </StackPanel>
+</UserControl>

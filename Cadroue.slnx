@@ -1,0 +1,15 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Code/c-sharp/Cadroue.Deportment.Capsule/Cadroue.Deportment.Capsule.csproj" />
+  <Project Path="Code/c-sharp/Cadroue.Deportment/Cadroue.Deportment.csproj" />
+  <Project Path="Code/c-sharp/Cadroue.Foyer/Cadroue.Foyer.csproj">
+    <BuildDependency Project="Code/c-sharp/Cadroue.Overture/Cadroue.Overture.csproj" />
+  </Project>
+  <Project Path="Code/c-sharp/Cadroue.Overture/Cadroue.Overture.csproj" />
+  <Project Path="Code/c-sharp/Cadroue.Reception/Cadroue.Reception.csproj" />
+  <Project Path="Code/c-sharp/Cadroue.Veneer/Cadroue.Veneer.csproj" />
+</Solution>

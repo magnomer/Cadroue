@@ -1,0 +1,271 @@
+<UserControl x:Class="Cadroue.Veneer.PStarterView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:deportment="clr-namespace:Cadroue.Deportment;assembly=Cadroue.Deportment"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=deportment:QStarterEntrance}">
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="PStarterButtonBrush" Color="#0D1B2F" />
+
+        <Style x:Key="PStarterIconStyle" TargetType="Image">
+            <Setter Property="Stretch" Value="Uniform" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Visibility" Value="Collapsed" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding}" Value="{x:Static deportment:QStarterKind.QStarterKindDivision}">
+                    <Setter Property="Visibility" Value="Visible" />
+                    <Setter Property="Source" Value="{StaticResource PGantrySplitIcon}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding}" Value="{x:Static deportment:QStarterKind.QStarterKindEdit}">
+                    <Setter Property="Visibility" Value="Visible" />
+                    <Setter Property="Source" Value="{StaticResource PGantryEditIcon}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding}" Value="{x:Static deportment:QStarterKind.QStarterKindFix}">
+                    <Setter Property="Visibility" Value="Visible" />
+                    <Setter Property="Source" Value="{StaticResource PGantryFixIcon}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding}" Value="{x:Static deportment:QStarterKind.QStarterKindAudio}">
+                    <Setter Property="Visibility" Value="Visible" />
+                    <Setter Property="Source" Value="{StaticResource PGantryAudioIcon}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding}" Value="{x:Static deportment:QStarterKind.QStarterKindConversion}">
+                    <Setter Property="Visibility" Value="Visible" />
+                    <Setter Property="Source" Value="{StaticResource PGantryConvertIcon}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding}" Value="{x:Static deportment:QStarterKind.QStarterKindMerger}">
+                    <Setter Property="Visibility" Value="Visible" />
+                    <Setter Property="Source" Value="{StaticResource PGantryMergeIcon}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding}" Value="{x:Static deportment:QStarterKind.QStarterKindChannel}">
+                    <Setter Property="Visibility" Value="Visible" />
+                    <Setter Property="Source" Value="{StaticResource PGantryTriageIcon}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding}" Value="{x:Static deportment:QStarterKind.QStarterKindBatch}">
+                    <Setter Property="Visibility" Value="Visible" />
+                    <Setter Property="Source" Value="{StaticResource PGantryBatchIcon}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="PStarterOptionStyle" TargetType="MenuItem" BasedOn="{StaticResource PMenuItem}">
+            <Setter Property="Header" Value="{Binding QStarterOptionLabel}" />
+            <Setter Property="AutomationProperties.Name" Value="{Binding QStarterOptionLabel}" />
+            <Setter Property="IsCheckable" Value="True" />
+            <Setter Property="IsChecked" Value="{Binding QStarterOptionSelection, Mode=OneWay}" />
+            <Setter Property="Icon" Value="{Binding QStarterOptionKind}" />
+            <Setter Property="Command"
+                    Value="{Binding PlacementTarget.DataContext.QStarterTargetAction, RelativeSource={RelativeSource AncestorType=ContextMenu}}" />
+            <Setter Property="CommandParameter" Value="{Binding QStarterOptionIndex}" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding QStarterOptionSelection}" Value="True">
+                    <Setter Property="FontWeight" Value="SemiBold" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding QStarterOptionKind}"
+                             Value="{x:Static deportment:QStarterKind.QStarterKindAbsence}">
+                    <Setter Property="Icon" Value="{x:Null}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <ControlTemplate x:Key="PStarterRelayTemplate" TargetType="Button">
+            <Border x:Name="PStarterRelayFrame" Background="{DynamicResource PPigmentSurface}"
+                    BorderBrush="{DynamicResource PPigmentEdgeLine}" BorderThickness="1"
+                    Padding="11,0,8,0" CornerRadius="9" SnapsToDevicePixels="True">
+                <ContentPresenter VerticalAlignment="Center" />
+            </Border>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter TargetName="PStarterRelayFrame" Property="Background" Value="{DynamicResource PPigmentHoverBrush}" />
+                    <Setter TargetName="PStarterRelayFrame" Property="BorderBrush" Value="{DynamicResource PPigmentHoverLine}" />
+                </Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+    </UserControl.Resources>
+
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right"
+                    Margin="0,0,6,0">
+            <TextBlock VerticalAlignment="Center"
+                       Margin="0,0,0,4"
+                       MaxWidth="375" FontSize="12" TextWrapping="Wrap"
+                       Text="{Binding QStarterNoticeWording}"
+                       Foreground="{DynamicResource PPigmentInk}"
+                       Background="{DynamicResource PPigmentSurface}"
+                       AutomationProperties.LiveSetting="Polite"
+                       Visibility="{Binding QStarterNoticeState, Converter={StaticResource PProgramVisibilityConverter}}" />
+            <Button x:Name="PStarterDetailButton" Margin="8,0,0,4" MinWidth="24" MinHeight="24"
+                    Padding="8,2" VerticalAlignment="Center" FontSize="12" Focusable="True"
+                    Cursor="Hand"
+                    Content="{Binding QStarterDetailLabel}"
+                    Command="{Binding QStarterDetailAction}"
+                    Foreground="{DynamicResource PPigmentInk}"
+                    Background="{DynamicResource PPigmentSurface}"
+                    BorderBrush="{DynamicResource PPigmentEdgeLine}" BorderThickness="1"
+                    AutomationProperties.Name="{Binding QStarterDetailLabel}"
+                    Visibility="{Binding QStarterDetailAccess, Converter={StaticResource PProgramVisibilityConverter}}" />
+            <Popup Placement="Top"
+                   PlacementTarget="{Binding ElementName=PStarterDetailButton}"
+                   IsOpen="{Binding QStarterDetailState, Mode=TwoWay}"
+                   Opened="PStarterTrayHandle"
+                   PreviewKeyDown="PStarterKeyHandle"
+                   StaysOpen="False" AllowsTransparency="True">
+                <Popup.Resources>
+                    <Style TargetType="Button">
+                        <Setter Property="MinWidth" Value="24" />
+                        <Setter Property="MinHeight" Value="24" />
+                        <Setter Property="Padding" Value="8,2" />
+                        <Setter Property="FontSize" Value="12" />
+                        <Setter Property="Focusable" Value="True" />
+                        <Setter Property="Cursor" Value="Hand" />
+                        <Setter Property="Foreground" Value="{DynamicResource PPigmentInk}" />
+                        <Setter Property="Background" Value="{DynamicResource PPigmentSurface}" />
+                        <Setter Property="BorderBrush" Value="{DynamicResource PPigmentEdgeLine}" />
+                        <Setter Property="BorderThickness" Value="1" />
+                    </Style>
+                </Popup.Resources>
+                <Border Background="{DynamicResource PPigmentSurface}"
+                        BorderBrush="{DynamicResource PPigmentEdgeLine}" BorderThickness="1"
+                        CornerRadius="8" Padding="10" MinWidth="340" MaxWidth="540" MaxHeight="360">
+                    <DockPanel>
+                        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+                            <Button DockPanel.Dock="Right"
+                                    Content="{Binding QStarterCloseLabel}"
+                                    Command="{Binding QStarterCloseAction}"
+                                    AutomationProperties.Name="{Binding QStarterCloseLabel}" />
+                            <TextBlock VerticalAlignment="Center"
+                                       FontSize="12" FontWeight="SemiBold" TextWrapping="Wrap"
+                                       Margin="0,0,8,0"
+                                       Text="{Binding QStarterDetailHeader}"
+                                       Foreground="{DynamicResource PPigmentInk}" />
+                        </DockPanel>
+                        <DockPanel DockPanel.Dock="Bottom" Margin="0,6,0,0">
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal"
+                                        VerticalAlignment="Center">
+                                <Button IsEnabled="{Binding QStarterPreviousAccess}" Margin="0,0,4,0"
+                                        Content="{Binding QStarterPreviousLabel}"
+                                        Command="{Binding QStarterPreviousAction}"
+                                        AutomationProperties.Name="{Binding QStarterPreviousLabel}" />
+                                <TextBlock VerticalAlignment="Center"
+                                           FontSize="12" Margin="4,0"
+                                           Text="{Binding QStarterPageWording}"
+                                           Foreground="{DynamicResource PPigmentInk}" />
+                                <Button IsEnabled="{Binding QStarterNextAccess}" Margin="4,0,0,0"
+                                        Content="{Binding QStarterNextLabel}"
+                                        Command="{Binding QStarterNextAction}"
+                                        AutomationProperties.Name="{Binding QStarterNextLabel}" />
+                            </StackPanel>
+                        </DockPanel>
+                        <ListBox x:Name="PStarterDetailList" MaxHeight="220" BorderThickness="0"
+                                 Background="Transparent" FontSize="12"
+                                 ItemsSource="{Binding QStarterDetailList}"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                 Foreground="{DynamicResource PPigmentInk}"
+                                 AutomationProperties.Name="{Binding QStarterDetailCaption}">
+                            <ListBox.Resources>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="TextWrapping" Value="Wrap" />
+                                </Style>
+                            </ListBox.Resources>
+                        </ListBox>
+                    </DockPanel>
+                </Border>
+            </Popup>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+            <Button Width="58" Height="58"
+                    IsEnabled="{Binding QStarterActionAccess}"
+                    ToolTip="{Binding QStarterListLabel}"
+                    Command="{Binding QStarterListAction}"
+                    Style="{DynamicResource PTailorActionButton}">
+                <StackPanel VerticalAlignment="Center">
+                    <Image Width="24" Height="24" Stretch="Uniform" HorizontalAlignment="Center"
+                           Source="/Cadroue.Veneer;component/PAsset/PCompass/ActionAddList.png" />
+                    <TextBlock Margin="0,1,0,0" FontSize="11" HorizontalAlignment="Center"
+                               TextAlignment="Center"
+                               Text="{Binding QStarterListLabel}"
+                               Foreground="{StaticResource PStarterButtonBrush}" />
+                </StackPanel>
+            </Button>
+            <Button Width="58" Height="58" Margin="2,0,0,0"
+                    IsEnabled="{Binding QStarterActionAccess}"
+                    ToolTip="{Binding QStarterAllCaption}"
+                    AutomationProperties.Name="{Binding QStarterAllLabel}"
+                    Command="{Binding QStarterAllAction}"
+                    Style="{DynamicResource PTailorActionButton}">
+                <StackPanel VerticalAlignment="Center">
+                    <Image Width="24" Height="24" Stretch="Uniform" HorizontalAlignment="Center"
+                           Source="/Cadroue.Veneer;component/PAsset/PCompass/ActionAddAll.png" />
+                    <TextBlock Margin="0,1,0,0" FontSize="11" HorizontalAlignment="Center" TextAlignment="Center"
+                               Text="{Binding QStarterAllLabel}"
+                               Foreground="{StaticResource PStarterButtonBrush}" />
+                </StackPanel>
+            </Button>
+            <Button Width="58" Height="58" Margin="2,0,0,0"
+                    IsEnabled="{Binding QStarterActionAccess}"
+                    ToolTip="{Binding QStarterExecuteLabel}"
+                    Command="{Binding QStarterExecuteAction}"
+                    Style="{DynamicResource PTailorActionButton}">
+                <StackPanel VerticalAlignment="Center">
+                    <Image Width="24" Height="24" Stretch="Uniform" HorizontalAlignment="Center"
+                           Source="/Cadroue.Veneer;component/PAsset/PCompass/ActionExecute.png" />
+                    <TextBlock Margin="0,1,0,0" FontSize="11" HorizontalAlignment="Center" TextAlignment="Center"
+                               Text="{Binding QStarterExecuteLabel}"
+                               Foreground="{StaticResource PStarterButtonBrush}" />
+                </StackPanel>
+            </Button>
+            <Border Width="12" />
+            <Button x:Name="PStarterRelayButton" Height="42" MinWidth="142" MaxWidth="190"
+                    VerticalAlignment="Center" Cursor="Hand"
+                    IsEnabled="{Binding QStarterRelayState}"
+                    ToolTip="{Binding QStarterRelayTip}"
+                    AutomationProperties.Name="{Binding QStarterRelayCaption}"
+                    AutomationProperties.ItemStatus="{Binding QStarterRelayLabel}"
+                    Command="{Binding QStarterRelayAction}"
+                    Template="{StaticResource PStarterRelayTemplate}"
+                    Visibility="{Binding QStarterRelayState, Converter={StaticResource PProgramVisibilityConverter}}">
+                <Button.ContextMenu>
+                    <ContextMenu x:Name="PStarterRelayTray"
+                                 Style="{DynamicResource PMenuBelowStyle}"
+                                 DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}"
+                                 IsOpen="{Binding QStarterTrayState, Mode=TwoWay}"
+                                 ItemsSource="{Binding QStarterOptionList}"
+                                 ItemContainerStyle="{StaticResource PStarterOptionStyle}">
+                        <ContextMenu.Resources>
+                            <DataTemplate DataType="{x:Type deportment:QStarterKind}">
+                                <Image Width="20" Height="20" Margin="0,0,6,0"
+                                       Style="{StaticResource PStarterIconStyle}" />
+                            </DataTemplate>
+                        </ContextMenu.Resources>
+                    </ContextMenu>
+                </Button.ContextMenu>
+                <DockPanel LastChildFill="True">
+                    <Image DockPanel.Dock="Left" Width="17" Height="17" Margin="0,0,10,0"
+                           DataContext="{Binding QStarterRelayKind}"
+                           Style="{StaticResource PStarterIconStyle}" />
+                    <Path DockPanel.Dock="Right" Width="9" Height="6"
+                          Stretch="Uniform" VerticalAlignment="Center" Margin="10,0,0,0"
+                          Stroke="{DynamicResource PPigmentInk}" StrokeThickness="1.3"
+                          StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                          Data="M 3 4 L 6 7 L 9 4" />
+                    <TextBlock FontSize="12"
+                               Text="{Binding QStarterRelayLabel}"
+                               Foreground="{DynamicResource PPigmentInk}"
+                               VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                </DockPanel>
+            </Button>
+            <Border Width="6" />
+            <CheckBox FontSize="12"
+                      Content="{Binding QStarterAutoLabel}"
+                      ToolTip="{Binding QStarterAutoTip}"
+                      IsEnabled="{Binding QStarterAutoVisibility}"
+                      IsChecked="{Binding QStarterAutoState, Mode=TwoWay}"
+                      Foreground="{DynamicResource PPigmentInk}" VerticalAlignment="Center"
+                      VerticalContentAlignment="Center" Margin="0,0,6,0"
+                      FocusVisualStyle="{DynamicResource PTailorFocusFrame}"
+                      Style="{StaticResource PTailorCheckmark}"
+                      Visibility="{Binding QStarterAutoVisibility, Converter={StaticResource PProgramVisibilityConverter}}" />
+        </StackPanel>
+    </DockPanel>
+</UserControl>

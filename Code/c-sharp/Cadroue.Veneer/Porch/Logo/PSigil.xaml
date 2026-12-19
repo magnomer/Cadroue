@@ -1,0 +1,84 @@
+<UserControl x:Class="Cadroue.Veneer.PSigilView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:deportment="clr-namespace:Cadroue.Deportment;assembly=Cadroue.Deportment"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=deportment:QSigilEntrance}">
+    <Grid Background="{DynamicResource PPigmentBandBrush}"
+          WindowChrome.IsHitTestVisibleInChrome="True">
+        <Border x:Name="PSigilAnchor" IsHitTestVisible="False" />
+        <Grid
+              Background="Transparent"
+              Cursor="Hand"
+              Focusable="True"
+              FocusVisualStyle="{DynamicResource PTailorFocusFrame}"
+              AutomationProperties.Name="Application menu">
+            <Grid.InputBindings>
+                <MouseBinding MouseAction="LeftClick" Command="{Binding QSigilTrayAction}" />
+                <KeyBinding Gesture="Enter" Command="{Binding QSigilTrayAction}" />
+                <KeyBinding Gesture="Space" Command="{Binding QSigilTrayAction}" />
+                <KeyBinding Gesture="Down" Command="{Binding QSigilTrayAction}" />
+                <KeyBinding Gesture="Apps" Command="{Binding QSigilTrayAction}" />
+                <KeyBinding Gesture="Shift+F10" Command="{Binding QSigilTrayAction}" />
+            </Grid.InputBindings>
+            <Grid.ContextMenu>
+                <ContextMenu PlacementTarget="{x:Reference PSigilAnchor}"
+                             Style="{DynamicResource PMenuBelowStyle}"
+                             DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}"
+                             IsOpen="{Binding QSigilTrayState, Mode=TwoWay}">
+                    <ContextMenu.Resources>
+                        <DataTemplate DataType="{x:Type BitmapImage}">
+                            <Image Width="20" Height="20" Margin="0,0,6,0" Stretch="Uniform" Source="{Binding}" />
+                        </DataTemplate>
+                    </ContextMenu.Resources>
+                    <MenuItem Style="{DynamicResource PMenuItem}"
+                              Header="{Binding QSigilOptionsLabel}"
+                              Command="{Binding QSigilOptionsAction}">
+                        <MenuItem.Icon>
+                            <BitmapImage UriSource="/Cadroue.Veneer;component/PAsset/PMenu/MenuPreferences.png" />
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Style="{DynamicResource PMenuItem}"
+                              Header="{Binding QSigilChordLabel}"
+                              Command="{Binding QSigilChordAction}">
+                        <MenuItem.Icon>
+                            <BitmapImage UriSource="/Cadroue.Veneer;component/PAsset/PMenu/MenuShortcuts.png" />
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Style="{DynamicResource PMenuItem}"
+                              Header="{Binding QSigilJournalLabel}"
+                              Command="{Binding QSigilJournalAction}">
+                        <MenuItem.Icon>
+                            <BitmapImage UriSource="/Cadroue.Veneer;component/PAsset/PMenu/MenuLog.png" />
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Style="{DynamicResource PMenuItem}"
+                              Header="{Binding QSigilAboutLabel}"
+                              Command="{Binding QSigilAboutAction}">
+                        <MenuItem.Icon>
+                            <BitmapImage UriSource="/Cadroue.Veneer;component/PAsset/PMenu/MenuAbout.png" />
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Style="{DynamicResource PMenuItem}"
+                              Header="{Binding QSigilExitLabel}"
+                              Command="{Binding QSigilExitAction}">
+                        <MenuItem.Icon>
+                            <BitmapImage UriSource="/Cadroue.Veneer;component/PAsset/PMenu/MenuExit.png" />
+                        </MenuItem.Icon>
+                    </MenuItem>
+                </ContextMenu>
+        </Grid.ContextMenu>
+        <Image Source="/Cadroue.Veneer;component/PAsset/PProgram/PProgramIcon.png"
+               Width="34"
+               Height="34"
+               Stretch="Uniform"
+               HorizontalAlignment="Center"
+               VerticalAlignment="Top"
+               Margin="0,13,0,0"
+               RenderOptions.BitmapScalingMode="HighQuality"
+               IsHitTestVisible="False" />
+        </Grid>
+    </Grid>
+</UserControl>

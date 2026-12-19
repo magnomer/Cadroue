@@ -1,0 +1,232 @@
+<UserControl x:Class="Cadroue.Veneer.PCoveyView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:deportment="clr-namespace:Cadroue.Deportment;assembly=Cadroue.Deportment"
+             xmlns:veneer="clr-namespace:Cadroue.Veneer"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=deportment:QCoveyEntrance}"
+             Focusable="True"
+             FocusVisualStyle="{DynamicResource PTailorFocusFrame}"
+             SnapsToDevicePixels="True">
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="PCoveySwitchBrush" Color="#CEE1FB" />
+
+        <Style x:Key="PCoveyButtonStyle" TargetType="Button" BasedOn="{StaticResource PTailorSmallButton}">
+            <Setter Property="Margin" Value="0,0,2,0" />
+        </Style>
+
+        <Style x:Key="PCoveyPillStyle" TargetType="Border">
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Background" Value="{DynamicResource PPigmentSurface}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource PPigmentLine}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="SnapsToDevicePixels" Value="True" />
+        </Style>
+
+        <Style x:Key="PCoveySegmentStyle" TargetType="RadioButton">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="FontFamily" Value="{DynamicResource PToolFont}" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="Normal" />
+            <Setter Property="Foreground" Value="{DynamicResource PPigmentSecondaryBrush}" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Padding" Value="12,3" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsChecked" Value="True">
+                    <Setter Property="Background" Value="{StaticResource PCoveySwitchBrush}" />
+                    <Setter Property="Foreground" Value="{DynamicResource PPigmentHeading}" />
+                    <Setter Property="FontWeight" Value="SemiBold" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <DataTemplate x:Key="PCoveyCardTemplate" DataType="{x:Type deportment:QCoveyCard}">
+            <veneer:PCoveyCardView />
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Expander Header="{Binding QCoveyTitleLabel}">
+        <Expander.Style>
+            <Style TargetType="Expander" BasedOn="{StaticResource PTailorPanelShell}">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding QCoveyCollapseState}" Value="True">
+                        <Setter Property="IsExpanded" Value="False" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </Expander.Style>
+        <Expander.Resources>
+            <DataTemplate x:Key="PTailorHideSlot">
+                <Button Style="{DynamicResource PTailorHideButton}"
+                        Command="{Binding QCoveyMinimizeAction}"
+                        ToolTip="{Binding QCoveyCaption.QCoveyMinimizeTip}"
+                        AutomationProperties.Name="{Binding QCoveyCaption.QCoveyMinimizeTip}" />
+            </DataTemplate>
+            <DataTemplate x:Key="PTailorShowSlot">
+                <Button Style="{DynamicResource PTailorShowButton}"
+                        Command="{Binding QCoveyMaximizeAction}"
+                        ToolTip="{Binding QCoveyCaption.QCoveyMaximizeTip}"
+                        AutomationProperties.Name="{Binding QCoveyCaption.QCoveyMaximizeTip}" />
+            </DataTemplate>
+        </Expander.Resources>
+        <DockPanel LastChildFill="True">
+
+                    <Border DockPanel.Dock="Bottom"
+                            Background="{DynamicResource PPigmentSurface}"
+                            BorderBrush="{DynamicResource PPigmentLine}" BorderThickness="0,1,0,0"
+                            Visibility="{Binding QCoveyActionState, Converter={StaticResource PProgramVisibilityConverter}}">
+                        <Grid Margin="10,4,10,6" MinHeight="26">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Border Grid.Column="0" HorizontalAlignment="Left" Style="{StaticResource PCoveyPillStyle}">
+                                <StackPanel Orientation="Horizontal">
+                                    <RadioButton GroupName="PCoveyModeGroup"
+                                                 Style="{StaticResource PCoveySegmentStyle}"
+                                                 IsChecked="{Binding QCoveyManualState, Mode=OneWay}"
+                                                 Command="{Binding QCoveyManualAction}"
+                                                 Content="{Binding QCoveyCaption.QCoveyManualLabel}"
+                                                 ToolTip="{Binding QCoveyCaption.QCoveyManualTip}"
+                                                 AutomationProperties.Name="{Binding QCoveyCaption.QCoveyManualLabel}" />
+                                    <Border Width="1" Background="{DynamicResource PPigmentLine}" />
+                                    <RadioButton GroupName="PCoveyModeGroup"
+                                                 Style="{StaticResource PCoveySegmentStyle}"
+                                                 IsChecked="{Binding QCoveyAutoState, Mode=OneWay}"
+                                                 Command="{Binding QCoveyAutoAction}"
+                                                 Content="{Binding QCoveyCaption.QCoveyAutoLabel}"
+                                                 ToolTip="{Binding QCoveyCaption.QCoveyAutoTip}"
+                                                 AutomationProperties.Name="{Binding QCoveyCaption.QCoveyAutoLabel}" />
+                                </StackPanel>
+                            </Border>
+
+                            <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right"
+                                        VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
+                                            VerticalAlignment="Center"
+                                            Visibility="{Binding QCoveyManualState, Converter={StaticResource PProgramVisibilityConverter}}">
+                                    <Button Style="{StaticResource PCoveyButtonStyle}"
+                                            Command="{Binding QCoveyResolveAction}" CommandParameter="Strict"
+                                            ToolTip="{Binding QCoveyCaption.QCoveyStrictTip}"
+                                            AutomationProperties.Name="{Binding QCoveyCaption.QCoveyStrictTip}">
+                                        <Image Width="20" Height="20" Stretch="Uniform"
+                                               Source="/Cadroue.Veneer;component/PAsset/PPanel/GroupStrict.png" />
+                                    </Button>
+                                    <Button Style="{StaticResource PCoveyButtonStyle}"
+                                            Command="{Binding QCoveyResolveAction}" CommandParameter="Loose"
+                                            ToolTip="{Binding QCoveyCaption.QCoveyLooseTip}"
+                                            AutomationProperties.Name="{Binding QCoveyCaption.QCoveyLooseTip}">
+                                        <Image Width="20" Height="20" Stretch="Uniform"
+                                               Source="/Cadroue.Veneer;component/PAsset/PPanel/GroupLoose.png" />
+                                    </Button>
+                                    <Button Margin="0" Style="{StaticResource PCoveyButtonStyle}"
+                                            Command="{Binding QCoveySortAction}"
+                                            ToolTip="{Binding QCoveyCaption.QCoveySortTip}"
+                                            AutomationProperties.Name="{Binding QCoveyCaption.QCoveySortTip}">
+                                        <Image Width="20" Height="20" Stretch="Uniform"
+                                               Source="/Cadroue.Veneer;component/PAsset/PPanel/Sort.png" />
+                                    </Button>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center"
+                                            Visibility="{Binding QCoveyAutoState, Converter={StaticResource PProgramVisibilityConverter}}">
+                                    <Border Margin="8,0,0,0" Style="{StaticResource PCoveyPillStyle}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <RadioButton GroupName="PCoveyStrictGroup"
+                                                         Style="{StaticResource PCoveySegmentStyle}"
+                                                         IsChecked="{Binding QCoveyStrictState, Mode=OneWay}"
+                                                         Command="{Binding QCoveyStrictAction}"
+                                                         Content="{Binding QCoveyCaption.QCoveyStrictLabel}"
+                                                         ToolTip="{Binding QCoveyCaption.QCoveyStrictTip}"
+                                                         AutomationProperties.Name="{Binding QCoveyCaption.QCoveyStrictLabel}" />
+                                            <Border Width="1" Background="{DynamicResource PPigmentLine}" />
+                                            <RadioButton GroupName="PCoveyStrictGroup"
+                                                         Style="{StaticResource PCoveySegmentStyle}"
+                                                         IsChecked="{Binding QCoveyLooseState, Mode=OneWay}"
+                                                         Command="{Binding QCoveyLooseAction}"
+                                                         Content="{Binding QCoveyCaption.QCoveyLooseLabel}"
+                                                         ToolTip="{Binding QCoveyCaption.QCoveyLooseTip}"
+                                                         AutomationProperties.Name="{Binding QCoveyCaption.QCoveyLooseLabel}" />
+                                        </StackPanel>
+                                    </Border>
+
+                                    <Border Margin="8,0,0,0" Style="{StaticResource PCoveyPillStyle}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <RadioButton GroupName="PCoveyNamingGroup"
+                                                         Style="{StaticResource PCoveySegmentStyle}"
+                                                         IsChecked="{Binding QCoveyFirstState, Mode=OneWay}"
+                                                         Command="{Binding QCoveyFirstAction}"
+                                                         Content="{Binding QCoveyCaption.QCoveyFirstLabel}"
+                                                         ToolTip="{Binding QCoveyCaption.QCoveyFirstTip}"
+                                                         AutomationProperties.Name="{Binding QCoveyCaption.QCoveyFirstLabel}" />
+                                            <Border Width="1" Background="{DynamicResource PPigmentLine}" />
+                                            <RadioButton GroupName="PCoveyNamingGroup"
+                                                         Style="{StaticResource PCoveySegmentStyle}"
+                                                         IsChecked="{Binding QCoveyRemoveState, Mode=OneWay}"
+                                                         Command="{Binding QCoveyBaseAction}"
+                                                         Content="{Binding QCoveyCaption.QCoveyRemoveLabel}"
+                                                         ToolTip="{Binding QCoveyCaption.QCoveyRemoveTip}"
+                                                         AutomationProperties.Name="{Binding QCoveyCaption.QCoveyRemoveLabel}" />
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <ScrollViewer x:Name="PCoveyScrollView" Background="Transparent" AllowDrop="True"
+                                  VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                  MouseLeftButtonDown="PCoveyPressHandle" MouseMove="PCoveyMoveHandle"
+                                  MouseLeftButtonUp="PCoveyReleaseHandle"
+                                  DragEnter="PCoveyDragHandle" DragOver="PCoveyDragHandle" Drop="PCoveyDropHandle">
+                        <Grid>
+                            <TextBlock Text="{Binding QCoveyNoticeLabel}"
+                                       FontFamily="{DynamicResource PToolFont}" FontSize="12"
+                                       Foreground="{DynamicResource PPigmentSecondaryBrush}" TextWrapping="Wrap"
+                                       HorizontalAlignment="Center" TextAlignment="Center"
+                                       Margin="16,24,16,16" IsHitTestVisible="False">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding QCoveyCardList.Count}" Value="0">
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                            <ItemsControl Focusable="False"
+                                          ItemsSource="{Binding QCoveyCardList}"
+                                          ItemTemplate="{StaticResource PCoveyCardTemplate}">
+                                <ItemsControl.Style>
+                                    <Style TargetType="ItemsControl">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding QCoveyCardList.Count}" Value="0">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </ItemsControl.Style>
+                            </ItemsControl>
+                        </Grid>
+                    </ScrollViewer>
+        </DockPanel>
+    </Expander>
+</UserControl>

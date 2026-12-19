@@ -1,0 +1,252 @@
+<UserControl x:Class="Cadroue.Veneer.PWeirRuleView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:deportment="clr-namespace:Cadroue.Deportment;assembly=Cadroue.Deportment"
+             xmlns:veneer="clr-namespace:Cadroue.Veneer"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=deportment:QWeirRule}"
+             Focusable="False">
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="PWeirMutedBrush" Color="#8A939E" />
+        <SolidColorBrush x:Key="PWeirActiveBrush" Color="#CEE1FB" />
+
+        <Style x:Key="PWeirIconStyle" TargetType="Image">
+            <Setter Property="Width" Value="14" />
+            <Setter Property="Height" Value="14" />
+            <Setter Property="Stretch" Value="Uniform" />
+            <Setter Property="Margin" Value="0,0,6,0" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Visibility" Value="Collapsed" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding QWeirTargetIcon}" Value="Split">
+                    <Setter Property="Visibility" Value="Visible" />
+                    <Setter Property="Source" Value="{StaticResource PGantrySplitIcon}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding QWeirTargetIcon}" Value="Edit">
+                    <Setter Property="Visibility" Value="Visible" />
+                    <Setter Property="Source" Value="{StaticResource PGantryEditIcon}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding QWeirTargetIcon}" Value="Fix">
+                    <Setter Property="Visibility" Value="Visible" />
+                    <Setter Property="Source" Value="{StaticResource PGantryFixIcon}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding QWeirTargetIcon}" Value="Audio">
+                    <Setter Property="Visibility" Value="Visible" />
+                    <Setter Property="Source" Value="{StaticResource PGantryAudioIcon}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding QWeirTargetIcon}" Value="Convert">
+                    <Setter Property="Visibility" Value="Visible" />
+                    <Setter Property="Source" Value="{StaticResource PGantryConvertIcon}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding QWeirTargetIcon}" Value="Merge">
+                    <Setter Property="Visibility" Value="Visible" />
+                    <Setter Property="Source" Value="{StaticResource PGantryMergeIcon}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding QWeirTargetIcon}" Value="Funnel">
+                    <Setter Property="Visibility" Value="Visible" />
+                    <Setter Property="Source" Value="{StaticResource PGantryTriageIcon}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding QWeirTargetIcon}" Value="Worklist">
+                    <Setter Property="Visibility" Value="Visible" />
+                    <Setter Property="Source" Value="{StaticResource PGantryBatchIcon}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="PWeirHeaderButton" TargetType="Button" BasedOn="{StaticResource PTailorButtonBase}">
+            <Setter Property="Width" Value="20" />
+            <Setter Property="Height" Value="20" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+
+        <DataTemplate DataType="{x:Type deportment:QWeirClause}">
+            <veneer:PWeirConditionView />
+        </DataTemplate>
+
+        <DataTemplate x:Key="PWeirTargetTemplate" DataType="{x:Type deportment:QWeirTarget}">
+            <StackPanel Orientation="Horizontal">
+                <Image Style="{StaticResource PWeirIconStyle}" />
+                <TextBlock Text="{Binding QWeirTargetTitle}"
+                           FontFamily="{DynamicResource PToolFont}"
+                           FontSize="12"
+                           Foreground="{DynamicResource PPigmentHeading}"
+                           VerticalAlignment="Center" />
+            </StackPanel>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Border x:Name="PWeirRuleFrame"
+            Margin="0,0,0,10"
+            Background="{DynamicResource PPigmentSurface}"
+            BorderBrush="{DynamicResource PPigmentLine}"
+            BorderThickness="1"
+            CornerRadius="8"
+            SnapsToDevicePixels="True"
+            Tag="{Binding DataContext, RelativeSource={RelativeSource AncestorType=veneer:PWeirView}}"
+            PreviewMouseLeftButtonDown="PWeirSelectHandle"
+            GotKeyboardFocus="PWeirFocusHandle">
+        <Border.Style>
+            <Style TargetType="Border">
+                <Setter Property="Opacity" Value="1" />
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding QWeirDragState}" Value="True">
+                        <Setter Property="Opacity" Value="{DynamicResource PMirageFadedOpacity}" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </Border.Style>
+
+        <DockPanel LastChildFill="True">
+            <Border DockPanel.Dock="Top"
+                    Padding="10,4,6,4"
+                    BorderBrush="{DynamicResource PPigmentLine}"
+                    MouseLeftButtonDown="PWeirPressHandle">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Setter Property="Background" Value="Transparent" />
+                        <Setter Property="BorderThickness" Value="0,0,0,1" />
+                        <Setter Property="CornerRadius" Value="7,7,0,0" />
+                        <Setter Property="Cursor" Value="Hand" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding QWeirSelectionState}" Value="True">
+                                <Setter Property="Background" Value="{StaticResource PWeirActiveBrush}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding QWeirFoldState}" Value="True">
+                                <Setter Property="BorderThickness" Value="0" />
+                                <Setter Property="CornerRadius" Value="7" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding QWeirRemainderState}" Value="True">
+                                <Setter Property="Cursor" Value="Arrow" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+
+                <DockPanel LastChildFill="True">
+                    <Button DockPanel.Dock="Right"
+                            Style="{StaticResource PWeirHeaderButton}"
+                            Content="×"
+                            FontSize="15"
+                            Foreground="{StaticResource PWeirMutedBrush}"
+                            Command="{Binding QWeirRemoveAction}"
+                            ToolTip="{Binding QWeirRemoveTip}"
+                            AutomationProperties.Name="{Binding QWeirRemoveTip}" />
+                    <Button DockPanel.Dock="Right"
+                            Style="{StaticResource PWeirHeaderButton}"
+                            Command="{Binding QWeirFoldAction}"
+                            ToolTip="{Binding QWeirFoldTip}"
+                            AutomationProperties.Name="{Binding QWeirFoldTip}">
+                        <Canvas Width="12"
+                                Height="12"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center">
+                            <Line X1="1.5"
+                                  Y1="9"
+                                  X2="10.5"
+                                  Y2="9"
+                                  Stroke="{StaticResource PWeirMutedBrush}"
+                                  StrokeThickness="1.25"
+                                  StrokeStartLineCap="Square"
+                                  StrokeEndLineCap="Square">
+                                <Line.Style>
+                                    <Style TargetType="Line">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding QWeirFoldState}" Value="True">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Line.Style>
+                            </Line>
+                            <Rectangle Canvas.Left="1.5"
+                                       Canvas.Top="1.5"
+                                       Width="9"
+                                       Height="9"
+                                       Stroke="{StaticResource PWeirMutedBrush}"
+                                       StrokeThickness="1.2"
+                                       Fill="Transparent"
+                                       Visibility="{Binding QWeirFoldState, Converter={StaticResource PProgramVisibilityConverter}}" />
+                        </Canvas>
+                    </Button>
+                    <Border DockPanel.Dock="Left"
+                            MinWidth="18"
+                            Height="18"
+                            CornerRadius="9"
+                            Background="{DynamicResource PPigmentPrimaryBrush}"
+                            Padding="6,0,6,0"
+                            VerticalAlignment="Center"
+                            Margin="0,0,8,0">
+                        <TextBlock Text="{Binding QWeirRuleOrder}"
+                                   FontFamily="{DynamicResource PToolFont}"
+                                   FontSize="12"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource PPigmentSurface}"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   TextAlignment="Center" />
+                    </Border>
+                    <TextBlock Text="{Binding QWeirRuleTitle}"
+                               FontFamily="{DynamicResource PToolFont}"
+                               FontSize="12"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource PPigmentHeading}"
+                               VerticalAlignment="Center" />
+                </DockPanel>
+            </Border>
+
+            <StackPanel Margin="10,8,10,10"
+                        Visibility="{Binding QWeirBodyState, Converter={StaticResource PProgramVisibilityConverter}}">
+                <StackPanel Visibility="{Binding QWeirPatternState, Converter={StaticResource PProgramVisibilityConverter}}">
+                    <TextBox Height="30"
+                             FontFamily="{DynamicResource PToolFont}"
+                             FontSize="12"
+                             Margin="0,0,0,8"
+                             Text="{Binding QWeirRulePattern, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                             AutomationProperties.Name="{Binding QWeirRuleTitle}" />
+                    <CheckBox Content="{Binding QWeirWholeLabel}"
+                              IsChecked="{Binding QWeirWholeState, Mode=TwoWay}"
+                              FontFamily="{DynamicResource PToolFont}"
+                              FontSize="12"
+                              Foreground="{DynamicResource PPigmentHeading}"
+                              Margin="2,0,0,0" />
+                </StackPanel>
+
+                <ItemsControl Focusable="False"
+                              ItemsSource="{Binding QWeirClauseList}"
+                              Visibility="{Binding QWeirFilenameState, Converter={StaticResource PProgramVisibilityConverter}}" />
+
+                <Grid Margin="0,8,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="{Binding QWeirRelayLabel}"
+                               FontFamily="{DynamicResource PToolFont}"
+                               FontSize="12"
+                               Foreground="{DynamicResource PPigmentHeading}"
+                               VerticalAlignment="Center"
+                               Margin="2,0,8,0" />
+                    <ComboBox Grid.Column="1"
+                              Height="30"
+                              MinHeight="30"
+                              MinWidth="120"
+                              HorizontalAlignment="Stretch"
+                              VerticalContentAlignment="Center"
+                              FontFamily="{DynamicResource PToolFont}"
+                              FontSize="12"
+                              FocusVisualStyle="{x:Null}"
+                              ItemsSource="{Binding QWeirTargetList}"
+                              SelectedItem="{Binding QWeirRuleTarget, Mode=TwoWay}"
+                              ItemTemplate="{StaticResource PWeirTargetTemplate}"
+                              AutomationProperties.Name="{Binding QWeirRelayLabel}" />
+                </Grid>
+            </StackPanel>
+        </DockPanel>
+    </Border>
+</UserControl>

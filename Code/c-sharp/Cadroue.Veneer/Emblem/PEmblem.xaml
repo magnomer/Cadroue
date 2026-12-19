@@ -1,0 +1,49 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <BitmapImage x:Key="PGantrySplitIcon"
+                 UriSource="/Cadroue.Veneer;component/PAsset/PTab/SplitButton.png" />
+    <BitmapImage x:Key="PGantryEditIcon"
+                 UriSource="/Cadroue.Veneer;component/PAsset/PTab/EditButton.png" />
+    <BitmapImage x:Key="PGantryFixIcon"
+                 UriSource="/Cadroue.Veneer;component/PAsset/PTab/FixButton.png" />
+    <BitmapImage x:Key="PGantryAudioIcon"
+                 UriSource="/Cadroue.Veneer;component/PAsset/PTab/AudioButton.png" />
+    <BitmapImage x:Key="PGantryConvertIcon"
+                 UriSource="/Cadroue.Veneer;component/PAsset/PTab/ConvertButton.png" />
+    <BitmapImage x:Key="PGantryMergeIcon"
+                 UriSource="/Cadroue.Veneer;component/PAsset/PTab/MergeButton.png" />
+    <BitmapImage x:Key="PGantryTriageIcon"
+                 UriSource="/Cadroue.Veneer;component/PAsset/PTab/FunnelButton.png" />
+    <BitmapImage x:Key="PGantryBatchIcon"
+                 UriSource="/Cadroue.Veneer;component/PAsset/PTab/WorklistButton.png" />
+
+    <Style x:Key="PGantryFigureStyle" TargetType="Image">
+        <Setter Property="Stretch" Value="Uniform" />
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="Split">
+                <Setter Property="Source" Value="{StaticResource PGantrySplitIcon}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="Edit">
+                <Setter Property="Source" Value="{StaticResource PGantryEditIcon}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="Fix">
+                <Setter Property="Source" Value="{StaticResource PGantryFixIcon}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="Audio">
+                <Setter Property="Source" Value="{StaticResource PGantryAudioIcon}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="Convert">
+                <Setter Property="Source" Value="{StaticResource PGantryConvertIcon}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="Merge">
+                <Setter Property="Source" Value="{StaticResource PGantryMergeIcon}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="Triage">
+                <Setter Property="Source" Value="{StaticResource PGantryTriageIcon}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="Batch">
+                <Setter Property="Source" Value="{StaticResource PGantryBatchIcon}" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+</ResourceDictionary>

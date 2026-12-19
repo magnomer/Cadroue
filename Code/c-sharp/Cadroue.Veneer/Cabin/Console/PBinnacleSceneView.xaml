@@ -1,0 +1,87 @@
+<UserControl x:Class="Cadroue.Veneer.PBinnacleSceneView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             xmlns:deportment="clr-namespace:Cadroue.Deportment;assembly=Cadroue.Deportment"
+             xmlns:veneer="clr-namespace:Cadroue.Veneer"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=deportment:QBinnacleEntrance}">
+    <UserControl.Resources>
+        <sys:String x:Key="PBinnacleSceneHint">Select or type a scene name</sys:String>
+        <sys:String x:Key="PBinnacleSaveHint">Save the current window layout as a scene</sys:String>
+        <sys:String x:Key="PBinnacleExportHint">Export scene to a file</sys:String>
+        <sys:String x:Key="PBinnacleImportHint">Import scene from a file</sys:String>
+        <Style x:Key="PBinnacleSceneButton" TargetType="Button" BasedOn="{StaticResource PTailorWhiteButton}">
+            <Setter Property="Width" Value="34" />
+            <Setter Property="Height" Value="32" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Margin" Value="0,0,8,0" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="ContentTemplate">
+                <Setter.Value>
+                    <DataTemplate>
+                        <Image Width="18" Height="18" Stretch="Uniform" Source="{Binding}" />
+                    </DataTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+        <veneer:PFrontageChooser Width="180" Height="32" MinHeight="32"
+                                 VerticalAlignment="Center" Margin="0,0,8,0"
+                                 IsEditable="True" IsTextSearchEnabled="False"
+                                 ItemContainerStyle="{DynamicResource PTailorChooserRow}"
+                                 ItemsSource="{Binding QBinnacleSceneList}"
+                                 SelectedItem="{Binding QBinnacleSceneSelection, Mode=TwoWay}"
+                                 Text="{Binding QBinnacleSceneInput, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                 ToolTip="{StaticResource PBinnacleSceneHint}">
+            <veneer:PFrontageChooser.Style>
+                <Style TargetType="veneer:PFrontageChooser" BasedOn="{StaticResource PTailorEditableChooser}">
+                    <Setter Property="FontStyle" Value="Normal" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding QBinnacleSceneAlteration}" Value="True">
+                            <Setter Property="FontStyle" Value="Italic" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </veneer:PFrontageChooser.Style>
+            <veneer:PFrontageChooser.ItemTemplate>
+                <DataTemplate>
+                    <DockPanel LastChildFill="True">
+                        <Button DockPanel.Dock="Right" Width="24" Height="24" Padding="0"
+                                VerticalAlignment="Center" AutomationProperties.Name="Remove"
+                                Style="{DynamicResource PTailorRowButton}"
+                                Command="{Binding DataContext.QBinnacleDeleteAction, RelativeSource={RelativeSource AncestorType=ComboBox}}"
+                                CommandParameter="{Binding}">
+                            <Image Width="8" Height="8" Stretch="Uniform"
+                                   RenderOptions.BitmapScalingMode="HighQuality"
+                                   Source="/Cadroue.Veneer;component/PAsset/PPanel/ExportMinus.png" />
+                        </Button>
+                        <TextBlock Text="{Binding}" FontStyle="Normal" VerticalAlignment="Center"
+                                   TextTrimming="CharacterEllipsis" Margin="0,0,4,0" />
+                    </DockPanel>
+                </DataTemplate>
+            </veneer:PFrontageChooser.ItemTemplate>
+        </veneer:PFrontageChooser>
+        <Button Style="{StaticResource PBinnacleSceneButton}"
+                Command="{Binding QBinnacleSaveAction}"
+                ToolTip="{StaticResource PBinnacleSaveHint}"
+                AutomationProperties.Name="{StaticResource PBinnacleSaveHint}">
+            <BitmapImage UriSource="/Cadroue.Veneer;component/PAsset/PPanel/ConsoleSave.png" />
+        </Button>
+        <Button Style="{StaticResource PBinnacleSceneButton}"
+                Command="{Binding QBinnacleExportAction}"
+                ToolTip="{StaticResource PBinnacleExportHint}"
+                AutomationProperties.Name="{StaticResource PBinnacleExportHint}">
+            <BitmapImage UriSource="/Cadroue.Veneer;component/PAsset/PPanel/ExportExport.png" />
+        </Button>
+        <Button Style="{StaticResource PBinnacleSceneButton}"
+                Command="{Binding QBinnacleImportAction}"
+                ToolTip="{StaticResource PBinnacleImportHint}"
+                AutomationProperties.Name="{StaticResource PBinnacleImportHint}">
+            <BitmapImage UriSource="/Cadroue.Veneer;component/PAsset/PPanel/ExportImport.png" />
+        </Button>
+    </StackPanel>
+</UserControl>

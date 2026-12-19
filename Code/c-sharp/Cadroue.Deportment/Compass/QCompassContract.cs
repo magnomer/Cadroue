@@ -1,0 +1,28 @@
+namespace Cadroue.Deportment;
+
+public sealed record QCompassCaption(
+    string QCompassCaptionPlayback = "",
+    string QCompassCaptionSuspension = "",
+    string QCompassPlaybackHint = "",
+    string QCompassSuspensionHint = "",
+    string QCompassSignalCaption = "",
+    string QCompassSignalHint = "",
+    string QCompassSignalEnablement = "",
+    string QCompassSignalAbsence = "",
+    string QCompassVolumeLabel = "",
+    string QCompassAddLabel = "",
+    string QCompassAddHint = "",
+    string QCompassDeleteLabel = "",
+    string QCompassDeleteHint = "",
+    string QCompassStartLabel = "",
+    string QCompassStartHint = "",
+    string QCompassSplitLabel = "",
+    string QCompassSplitHint = "",
+    string QCompassEndLabel = "",
+    string QCompassEndHint = "",
+    string QCompassPreviousLabel = "",
+    string QCompassPreviousHint = "",
+    string QCompassNearestLabel = "",
+    string QCompassNearestHint = "",
+    string QCompassNextLabel = "",
+    string QCompassNextHint = "");

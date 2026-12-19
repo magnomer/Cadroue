@@ -1,0 +1,132 @@
+<UserControl x:Class="Cadroue.Veneer.PSKilnSoundView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:kiln="clr-namespace:Cadroue.Deportment.Kiln;assembly=Cadroue.Deportment"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=kiln:QKilnEntrance}">
+    <StackPanel Style="{DynamicResource PSCasementPlate}">
+        <HeaderedContentControl Style="{DynamicResource PSCasementFieldRow}"
+                                Header="{Binding QKilnCaption.QKilnStreamLabel}">
+            <ComboBox Style="{DynamicResource PSCasementCombo}"
+                      ItemsSource="{Binding QKilnStreamList}"
+                      DisplayMemberPath="QKilnOptionLabel"
+                      SelectedValuePath="QKilnOptionKey"
+                      SelectedValue="{Binding QKilnSoundStream, Mode=TwoWay}"
+                      AutomationProperties.Name="{Binding QKilnCaption.QKilnStreamLabel}" />
+        </HeaderedContentControl>
+        <HeaderedContentControl Style="{DynamicResource PSCasementFieldRow}"
+                                Header="{Binding QKilnCaption.QKilnSoundMode}">
+            <ListBox Style="{DynamicResource PSCasementSegmentList}"
+                     IsEnabled="{Binding QKilnState.QKilnSoundInclusion}"
+                     ItemsSource="{Binding QKilnSoundBand}"
+                     DisplayMemberPath="QKilnOptionLabel"
+                     SelectedValuePath="QKilnOptionKey"
+                     SelectedValue="{Binding QKilnSoundMode, Mode=TwoWay}"
+                     AutomationProperties.Name="{Binding QKilnCaption.QKilnSoundMode}" />
+        </HeaderedContentControl>
+        <StackPanel IsEnabled="{Binding QKilnState.QKilnSoundInclusion}"
+                    Visibility="{Binding QKilnState.QKilnSoundPanel, Converter={StaticResource PProgramVisibilityConverter}}">
+            <HeaderedContentControl Style="{DynamicResource PSCasementFieldRow}"
+                                    Header="{Binding QKilnCaption.QKilnSoundCoder}">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <ComboBox Style="{DynamicResource PSCasementCombo}"
+                              HorizontalContentAlignment="Stretch"
+                              ItemsSource="{Binding QKilnSoundList}"
+                              SelectedValuePath="QKilnCoderKey"
+                              SelectedValue="{Binding QKilnSoundCoder, Mode=TwoWay}"
+                              ItemTemplate="{DynamicResource PSKilnCoderTemplate}"
+                              AutomationProperties.Name="{Binding QKilnCaption.QKilnSoundCoder}" />
+                    <Button Style="{DynamicResource PSCasementActionButton}" Width="84" Margin="8,0,0,0"
+                            Content="{Binding QKilnCaption.QKilnVerifyLabel}"
+                            Command="{Binding QKilnVerifyAction}" CommandParameter="1"
+                            IsEnabled="{Binding QKilnSoundStatus.QKilnStatusGuard}" />
+                    <Button Style="{DynamicResource PSCasementActionButton}" MinWidth="64" Margin="6,0,0,0"
+                            ToolTipService.ShowOnDisabled="True"
+                            Content="{Binding QKilnCaption.QKilnResultLabel}"
+                            Command="{Binding QKilnResultAction}" CommandParameter="1"
+                            IsEnabled="{Binding QKilnSoundStatus.QKilnStatusResult}" />
+                    <ProgressBar Minimum="0" Maximum="1" Width="140" Height="8"
+                                 VerticalAlignment="Center" Margin="10,0,0,0"
+                                 IsIndeterminate="{Binding QKilnSoundStatus.QKilnStatusMeter}"
+                                 Style="{StaticResource PLookoutBar}"
+                                 Visibility="{Binding QKilnSoundStatus.QKilnStatusMeter, Converter={StaticResource PProgramVisibilityConverter}}" />
+                </StackPanel>
+            </HeaderedContentControl>
+            <TextBlock Text="{Binding QKilnSoundStatus.QKilnStatusFault}"
+                       Style="{DynamicResource PSCasementNotice}"
+                       Foreground="{DynamicResource PSKilnSoundFault}" />
+            <HeaderedContentControl Style="{DynamicResource PSCasementFieldRow}"
+                                    Header="{Binding QKilnCaption.QKilnSoundControl}">
+                <ComboBox Style="{DynamicResource PSCasementCombo}"
+                          ItemsSource="{Binding QKilnSoundOption}"
+                          SelectedItem="{Binding QKilnSoundRate, Mode=TwoWay}"
+                          AutomationProperties.Name="{Binding QKilnCaption.QKilnSoundControl}" />
+            </HeaderedContentControl>
+            <HeaderedContentControl Style="{DynamicResource PSCasementFieldRow}"
+                                    Header="{Binding QKilnState.QKilnBitrateCaption}">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" MinHeight="32">
+                    <Slider Minimum="0" Maximum="{Binding QKilnBitrateMaximum}"
+                            Value="{Binding QKilnBitrateScale, Mode=TwoWay}"
+                            SmallChange="1" LargeChange="16" TickFrequency="1"
+                            IsSnapToTickEnabled="True" Width="220" VerticalAlignment="Center"
+                            AutomationProperties.Name="{Binding QKilnState.QKilnBitrateCaption}" />
+                    <TextBox Style="{DynamicResource PSCasementEntry}" Width="88" Margin="12,0,0,0"
+                             VerticalContentAlignment="Center"
+                             Text="{Binding QKilnSoundQuality, Mode=TwoWay}"
+                             AutomationProperties.Name="{Binding QKilnState.QKilnBitrateCaption}" />
+                </StackPanel>
+            </HeaderedContentControl>
+            <TextBlock Text="{Binding QKilnState.QKilnBitrateHint}"
+                       Style="{DynamicResource PSCasementNotice}" />
+            <TextBlock Text="{Binding QKilnState.QKilnAudioNotice}"
+                       Style="{DynamicResource PSCasementNotice}" />
+            <HeaderedContentControl Style="{DynamicResource PSCasementFieldRow}"
+                                    Header="{Binding QKilnState.QKilnAudioCaption}"
+                                    Visibility="{Binding QKilnState.QKilnAudioSpeed, Converter={StaticResource PProgramVisibilityConverter}}">
+                <ComboBox Style="{DynamicResource PSCasementCombo}"
+                          ItemsSource="{Binding QKilnSpeedList}"
+                          DisplayMemberPath="QKilnOptionLabel"
+                          SelectedValuePath="QKilnOptionKey"
+                          SelectedValue="{Binding QKilnSoundSpeed, Mode=TwoWay}"
+                          AutomationProperties.Name="{Binding QKilnState.QKilnAudioCaption}" />
+            </HeaderedContentControl>
+            <HeaderedContentControl Style="{DynamicResource PSCasementFieldRow}"
+                                    Header="{Binding QKilnCaption.QKilnSampleLabel}">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" MinHeight="32">
+                    <Slider Minimum="0" Maximum="{Binding QKilnSampleMaximum}"
+                            Value="{Binding QKilnSampleScale, Mode=TwoWay}"
+                            SmallChange="1" LargeChange="1" TickFrequency="1"
+                            IsSnapToTickEnabled="True" Width="220" VerticalAlignment="Center"
+                            AutomationProperties.Name="{Binding QKilnCaption.QKilnSampleLabel}" />
+                    <TextBox Style="{DynamicResource PSKilnSourceEntry}"
+                             Tag="{Binding QKilnState.QKilnSampleSource}"
+                             Text="{Binding QKilnSampleRate, Mode=TwoWay}"
+                             AutomationProperties.Name="{Binding QKilnCaption.QKilnSampleLabel}" />
+                </StackPanel>
+            </HeaderedContentControl>
+            <TextBlock Text="{Binding QKilnState.QKilnSampleHint}"
+                       Style="{DynamicResource PSCasementNotice}" />
+            <HeaderedContentControl Style="{DynamicResource PSCasementFieldRow}"
+                                    Header="{Binding QKilnCaption.QKilnChannelLabel}">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" MinHeight="32">
+                    <Slider Minimum="0" Maximum="{Binding QKilnChannelMaximum}"
+                            Value="{Binding QKilnChannelScale, Mode=TwoWay}"
+                            SmallChange="1" LargeChange="1" TickFrequency="1"
+                            TickPlacement="BottomRight"
+                            IsSnapToTickEnabled="True" Width="220" VerticalAlignment="Center"
+                            AutomationProperties.Name="{Binding QKilnCaption.QKilnChannelLabel}" />
+                    <TextBox Style="{DynamicResource PSCasementEntry}" Width="88" Margin="12,0,0,0"
+                             VerticalContentAlignment="Center" IsReadOnly="True"
+                             Text="{Binding QKilnState.QKilnChannelReadout, Mode=OneWay}"
+                             AutomationProperties.Name="{Binding QKilnCaption.QKilnChannelLabel}" />
+                </StackPanel>
+            </HeaderedContentControl>
+            <TextBlock Text="{Binding QKilnState.QKilnChannelHint}"
+                       Style="{DynamicResource PSCasementNotice}" />
+        </StackPanel>
+        <TextBlock Text="{Binding QKilnState.QKilnSoundNotice}"
+                   Style="{DynamicResource PSCasementNotice}" />
+    </StackPanel>
+</UserControl>

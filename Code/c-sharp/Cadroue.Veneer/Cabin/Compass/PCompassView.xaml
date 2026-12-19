@@ -1,0 +1,233 @@
+<UserControl x:Class="Cadroue.Veneer.PCompassView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             xmlns:deportment="clr-namespace:Cadroue.Deportment;assembly=Cadroue.Deportment"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=deportment:QCompassEntrance}">
+    <UserControl.Resources>
+        <sys:Double x:Key="PTailorButtonFade">1</sys:Double>
+        <SolidColorBrush x:Key="PCompassDivider" Color="#DDE3EC" />
+        <SolidColorBrush x:Key="PCompassLabelBrush" Color="#2D3748" />
+        <SolidColorBrush x:Key="PCompassTrackBase" Color="#D9E0EA" />
+        <SolidColorBrush x:Key="PCompassTrackBrush" Color="#2F80ED" />
+        <Style x:Key="PCompassTileButton" TargetType="Button" BasedOn="{StaticResource PTailorTile}">
+            <Setter Property="Width" Value="58" />
+            <Setter Property="ContentTemplate">
+                <Setter.Value>
+                    <DataTemplate>
+                        <StackPanel VerticalAlignment="Center">
+                            <Image Width="24" Height="24" Stretch="Uniform" HorizontalAlignment="Center"
+                                   Source="{Binding Tag, RelativeSource={RelativeSource AncestorType=Button}}" />
+                            <Border Height="1" />
+                            <TextBlock Text="{Binding}" FontSize="11"
+                                       HorizontalAlignment="Center" TextAlignment="Center" />
+                        </StackPanel>
+                    </DataTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="PCompassDividerLine" TargetType="Border">
+            <Setter Property="Width" Value="1" />
+            <Setter Property="Margin" Value="1,14,1,12" />
+            <Setter Property="Background" Value="{StaticResource PCompassDivider}" />
+        </Style>
+    </UserControl.Resources>
+
+    <Border MinHeight="72" SnapsToDevicePixels="True">
+        <WrapPanel x:Name="PCompassLinePanel" VerticalAlignment="Center" LayoutUpdated="PCompassSizeHandle">
+            <StackPanel x:Name="PCompassZoomGroup" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button Style="{StaticResource PCompassTileButton}"
+                        Command="{Binding Tag.QVernierInAction, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                        ToolTip="{Binding Tag.QVernierCaption.QVernierInHint, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                        AutomationProperties.Name="{Binding Tag.QVernierCaption.QVernierInCaption, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                        Content="{Binding Tag.QVernierCaption.QVernierInCaption, RelativeSource={RelativeSource AncestorType=UserControl}}">
+                    <Button.Tag>
+                        <BitmapImage UriSource="/Cadroue.Veneer;component/PAsset/PCompass/CompassZoomIncrease.png" />
+                    </Button.Tag>
+                </Button>
+                <Button Style="{StaticResource PCompassTileButton}"
+                        Command="{Binding Tag.QVernierOutAction, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                        ToolTip="{Binding Tag.QVernierCaption.QVernierOutHint, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                        AutomationProperties.Name="{Binding Tag.QVernierCaption.QVernierOutCaption, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                        Content="{Binding Tag.QVernierCaption.QVernierOutCaption, RelativeSource={RelativeSource AncestorType=UserControl}}">
+                    <Button.Tag>
+                        <BitmapImage UriSource="/Cadroue.Veneer;component/PAsset/PCompass/CompassZoomDecrease.png" />
+                    </Button.Tag>
+                </Button>
+            </StackPanel>
+
+            <StackPanel x:Name="PCompassPlayGroup" Orientation="Horizontal" VerticalAlignment="Center">
+                <Border Style="{StaticResource PCompassDividerLine}" Opacity="{Binding QCompassPlayDivider}" />
+                <Button Command="{Binding QCompassPlayAction}"
+                        ToolTip="{Binding QCompassPlayHint}"
+                        AutomationProperties.Name="{Binding QCompassPlayLabel}"
+                        AutomationProperties.ItemStatus="{Binding QCompassPlayStatus}"
+                        Content="{Binding QCompassPlayLabel}">
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource PCompassTileButton}">
+                            <Setter Property="Tag">
+                                <Setter.Value>
+                                    <BitmapImage UriSource="/Cadroue.Veneer;component/PAsset/PCompass/CompassPlay.png" />
+                                </Setter.Value>
+                            </Setter>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding QCompassPlaying}" Value="True">
+                                    <Setter Property="Tag">
+                                        <Setter.Value>
+                                            <BitmapImage UriSource="/Cadroue.Veneer;component/PAsset/PCompass/CompassPause.png" />
+                                        </Setter.Value>
+                                    </Setter>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+            </StackPanel>
+
+            <StackPanel x:Name="PCompassSectionGroup" Orientation="Horizontal" VerticalAlignment="Center"
+                        Visibility="{Binding QCompassSectionState, Converter={StaticResource PProgramVisibilityConverter}}">
+                <Border Style="{StaticResource PCompassDividerLine}" Opacity="{Binding QCompassSectionDivider}" />
+                <Button Style="{StaticResource PCompassTileButton}"
+                        Command="{Binding Parent.DataContext.QDeckingFlow.QFlowAddAction, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                        IsEnabled="{Binding Parent.DataContext.QDeckingFlow.QFlowSectionAccess, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                        ToolTip="{Binding QCompassCaption.QCompassAddHint}"
+                        AutomationProperties.Name="{Binding QCompassCaption.QCompassAddLabel}"
+                        Content="{Binding QCompassCaption.QCompassAddLabel}">
+                    <Button.Tag>
+                        <BitmapImage UriSource="/Cadroue.Veneer;component/PAsset/PCompass/CompassSectionAdd.png" />
+                    </Button.Tag>
+                </Button>
+                <Button Style="{StaticResource PCompassTileButton}"
+                        Command="{Binding Parent.DataContext.QDeckingFlow.QFlowRemoveAction, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                        IsEnabled="{Binding Parent.DataContext.QDeckingFlow.QFlowSectionAccess, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                        ToolTip="{Binding QCompassCaption.QCompassDeleteHint}"
+                        AutomationProperties.Name="{Binding QCompassCaption.QCompassDeleteLabel}"
+                        Content="{Binding QCompassCaption.QCompassDeleteLabel}">
+                    <Button.Tag>
+                        <BitmapImage UriSource="/Cadroue.Veneer;component/PAsset/PCompass/CompassRemove.png" />
+                    </Button.Tag>
+                </Button>
+            </StackPanel>
+
+            <StackPanel x:Name="PCompassRangeGroup" Orientation="Horizontal" VerticalAlignment="Center"
+                        Visibility="{Binding QCompassSectionState, Converter={StaticResource PProgramVisibilityConverter}}">
+                <Border Style="{StaticResource PCompassDividerLine}" Opacity="{Binding QCompassRangeDivider}" />
+                <Button Style="{StaticResource PCompassTileButton}"
+                        Command="{Binding Parent.DataContext.QDeckingFlow.QFlowStartAction, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                        IsEnabled="{Binding Parent.DataContext.QDeckingFlow.QFlowSectionAccess, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                        ToolTip="{Binding QCompassCaption.QCompassStartHint}"
+                        AutomationProperties.Name="{Binding QCompassCaption.QCompassStartLabel}"
+                        Content="{Binding QCompassCaption.QCompassStartLabel}">
+                    <Button.Tag>
+                        <BitmapImage UriSource="/Cadroue.Veneer;component/PAsset/PCompass/CompassStart.png" />
+                    </Button.Tag>
+                </Button>
+                <Button Style="{StaticResource PCompassTileButton}"
+                        Command="{Binding Parent.DataContext.QDeckingFlow.QFlowDivideAction, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                        IsEnabled="{Binding Parent.DataContext.QDeckingFlow.QFlowSectionAccess, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                        ToolTip="{Binding QCompassCaption.QCompassSplitHint}"
+                        AutomationProperties.Name="{Binding QCompassCaption.QCompassSplitLabel}"
+                        Content="{Binding QCompassCaption.QCompassSplitLabel}">
+                    <Button.Tag>
+                        <BitmapImage UriSource="/Cadroue.Veneer;component/PAsset/PCompass/CompassSplit.png" />
+                    </Button.Tag>
+                </Button>
+                <Button Style="{StaticResource PCompassTileButton}"
+                        Command="{Binding Parent.DataContext.QDeckingFlow.QFlowEndAction, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                        IsEnabled="{Binding Parent.DataContext.QDeckingFlow.QFlowSectionAccess, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                        ToolTip="{Binding QCompassCaption.QCompassEndHint}"
+                        AutomationProperties.Name="{Binding QCompassCaption.QCompassEndLabel}"
+                        Content="{Binding QCompassCaption.QCompassEndLabel}">
+                    <Button.Tag>
+                        <BitmapImage UriSource="/Cadroue.Veneer;component/PAsset/PCompass/CompassEnd.png" />
+                    </Button.Tag>
+                </Button>
+            </StackPanel>
+
+            <StackPanel x:Name="PCompassAnchorGroup" Orientation="Horizontal" VerticalAlignment="Center">
+                <Border Style="{StaticResource PCompassDividerLine}" Opacity="{Binding QCompassAnchorDivider}" />
+                <Button Style="{StaticResource PCompassTileButton}"
+                        Command="{Binding QCompassPreviousAction}"
+                        ToolTip="{Binding QCompassCaption.QCompassPreviousHint}"
+                        AutomationProperties.Name="{Binding QCompassCaption.QCompassPreviousLabel}"
+                        Content="{Binding QCompassCaption.QCompassPreviousLabel}">
+                    <Button.Tag>
+                        <BitmapImage UriSource="/Cadroue.Veneer;component/PAsset/PCompass/CompassKeyframePrevious.png" />
+                    </Button.Tag>
+                </Button>
+                <Button Style="{StaticResource PCompassTileButton}"
+                        Command="{Binding QCompassNearestAction}"
+                        ToolTip="{Binding QCompassCaption.QCompassNearestHint}"
+                        AutomationProperties.Name="{Binding QCompassCaption.QCompassNearestLabel}"
+                        Content="{Binding QCompassCaption.QCompassNearestLabel}">
+                    <Button.Tag>
+                        <BitmapImage UriSource="/Cadroue.Veneer;component/PAsset/PCompass/CompassKeyframeNear.png" />
+                    </Button.Tag>
+                </Button>
+                <Button Style="{StaticResource PCompassTileButton}"
+                        Command="{Binding QCompassNextAction}"
+                        ToolTip="{Binding QCompassCaption.QCompassNextHint}"
+                        AutomationProperties.Name="{Binding QCompassCaption.QCompassNextLabel}"
+                        Content="{Binding QCompassCaption.QCompassNextLabel}">
+                    <Button.Tag>
+                        <BitmapImage UriSource="/Cadroue.Veneer;component/PAsset/PCompass/CompassKeyframeNext.png" />
+                    </Button.Tag>
+                </Button>
+            </StackPanel>
+
+            <StackPanel x:Name="PCompassVolumeGroup" Orientation="Horizontal" VerticalAlignment="Center">
+                <Border Style="{StaticResource PCompassDividerLine}" Opacity="{Binding QCompassVolumeDivider}" />
+                <Border Height="58" Padding="8,0,0,0">
+                    <Grid Width="268" Margin="10,0,0,0" VerticalAlignment="Center">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Image Grid.Column="0" Width="22" Height="22" Stretch="Uniform" VerticalAlignment="Center"
+                               Source="/Cadroue.Veneer;component/PAsset/PCompass/CompassVolume.png" />
+                        <TextBlock Grid.Column="1"
+                                   Text="{Binding QCompassCaption.QCompassVolumeLabel}"
+                                   FontSize="11" Foreground="{StaticResource PCompassLabelBrush}"
+                                   VerticalAlignment="Center" Margin="8,0,10,0" />
+                        <Grid Grid.Column="2" Width="132" Height="22"
+                              VerticalAlignment="Center">
+                            <Border Height="4" CornerRadius="2"
+                                    Background="{StaticResource PCompassTrackBase}" VerticalAlignment="Center" />
+                            <Border Height="4" CornerRadius="2"
+                                    Width="{Binding QCompassTrackWidth}"
+                                    Background="{StaticResource PCompassTrackBrush}"
+                                    HorizontalAlignment="Left" VerticalAlignment="Center" />
+                            <Slider Width="132" Minimum="0" Maximum="100"
+                                    Value="{Binding QCompassVolumeValue, Mode=TwoWay}"
+                                    SmallChange="1" TickFrequency="1"
+                                    IsSnapToTickEnabled="True" VerticalAlignment="Center"
+                                    IsMoveToPointEnabled="True" Style="{DynamicResource PCompassSlider}"
+                                    ToolTip="{Binding QCompassCaption.QCompassVolumeLabel}"
+                                    AutomationProperties.Name="{Binding QCompassCaption.QCompassVolumeLabel}"
+                                    AutomationProperties.ItemStatus="{Binding QCompassVolumeStatus}" />
+                        </Grid>
+                        <TextBlock Grid.Column="3" Width="32"
+                                   Text="{Binding QCompassVolumeReadout}"
+                                   FontSize="11" VerticalAlignment="Center" TextAlignment="Right" />
+                    </Grid>
+                </Border>
+                <Button Style="{StaticResource PCompassTileButton}"
+                        Command="{Binding QCompassSignalAction}"
+                        ToolTip="{Binding QCompassSignalHint}"
+                        AutomationProperties.Name="{Binding QCompassCaption.QCompassSignalCaption}"
+                        AutomationProperties.ItemStatus="{Binding QCompassSignalStatus}"
+                        AutomationProperties.HelpText="{Binding QCompassSignalHint}"
+                        Content="{Binding QCompassCaption.QCompassSignalCaption}">
+                    <Button.Tag>
+                        <BitmapImage UriSource="/Cadroue.Veneer;component/PAsset/PCompass/CompassWaveform.png" />
+                    </Button.Tag>
+                </Button>
+            </StackPanel>
+        </WrapPanel>
+    </Border>
+</UserControl>

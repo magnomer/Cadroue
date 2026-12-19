@@ -1,0 +1,91 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <sys:Double x:Key="PTailorShownOpacity">1</sys:Double>
+    <sys:Double x:Key="PTailorFadedOpacity">0.45</sys:Double>
+    <Visibility x:Key="PTailorVisibleState">Visible</Visibility>
+
+    <Style x:Key="PTailorCheckmark" TargetType="CheckBox">
+        <Setter Property="Foreground" Value="{DynamicResource PPigmentInk}" />
+        <Setter Property="Background" Value="{DynamicResource PPigmentSurface}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource PPigmentLine}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusVisualStyle" Value="{DynamicResource PTailorFocusFrame}" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="CheckBox">
+                    <StackPanel x:Name="PTailorCheckmarkFrame"
+                                Orientation="Horizontal"
+                                Background="Transparent"
+                                VerticalAlignment="Center">
+                        <Border x:Name="PTailorCheckmarkBox"
+                                Width="18"
+                                Height="18"
+                                Background="{DynamicResource PPigmentSurface}"
+                                BorderBrush="{DynamicResource PPigmentLine}"
+                                BorderThickness="1"
+                                CornerRadius="5"
+                                VerticalAlignment="Center"
+                                SnapsToDevicePixels="True">
+                            <Grid>
+                                <Path x:Name="PTailorCheckmarkGlyph"
+                                      Data="M 0,4.2 L 3.2,7.4 L 8.6,1.2"
+                                      Stroke="{DynamicResource PPigmentSurface}"
+                                      StrokeThickness="1.9"
+                                      StrokeStartLineCap="Round"
+                                      StrokeEndLineCap="Round"
+                                      StrokeLineJoin="Round"
+                                      HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"
+                                      Opacity="0" />
+                                <Border x:Name="PTailorCheckmarkDash"
+                                        Width="9"
+                                        Height="2"
+                                        Background="{DynamicResource PPigmentSurface}"
+                                        CornerRadius="1"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Visibility="Collapsed" />
+                            </Grid>
+                        </Border>
+                        <ContentPresenter x:Name="PTailorCheckmarkLabel"
+                                          Margin="10,0,0,0"
+                                          VerticalAlignment="Center"
+                                          TextElement.Foreground="{DynamicResource PPigmentInk}" />
+                    </StackPanel>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="PTailorCheckmarkBox" Property="Background" Value="{DynamicResource PPigmentSoftBrush}" />
+                            <Setter TargetName="PTailorCheckmarkBox" Property="BorderBrush" Value="{DynamicResource PPigmentFocus}" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="PTailorCheckmarkBox" Property="Background" Value="{DynamicResource PPigmentFocus}" />
+                            <Setter TargetName="PTailorCheckmarkBox" Property="BorderBrush" Value="{DynamicResource PPigmentFocus}" />
+                            <Setter TargetName="PTailorCheckmarkGlyph" Property="Opacity" Value="{DynamicResource PTailorShownOpacity}" />
+                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsChecked" Value="True" />
+                                <Condition Property="IsMouseOver" Value="True" />
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="PTailorCheckmarkBox" Property="Background" Value="{DynamicResource PPigmentFocusShade}" />
+                            <Setter TargetName="PTailorCheckmarkBox" Property="BorderBrush" Value="{DynamicResource PPigmentFocusShade}" />
+                        </MultiTrigger>
+                        <Trigger Property="IsChecked" Value="{x:Null}">
+                            <Setter TargetName="PTailorCheckmarkBox" Property="Background" Value="{DynamicResource PPigmentFocus}" />
+                            <Setter TargetName="PTailorCheckmarkBox" Property="BorderBrush" Value="{DynamicResource PPigmentFocus}" />
+                            <Setter TargetName="PTailorCheckmarkDash" Property="Visibility" Value="{DynamicResource PTailorVisibleState}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="PTailorCheckmarkFrame" Property="Opacity" Value="{DynamicResource PTailorFadedOpacity}" />
+                            <Setter TargetName="PTailorCheckmarkLabel" Property="TextElement.Foreground" Value="{DynamicResource PPigmentDisabledBrush}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="CheckBox" BasedOn="{StaticResource PTailorCheckmark}" />
+</ResourceDictionary>

@@ -1,0 +1,121 @@
+<Window x:Class="Cadroue.Veneer.PSDiagnosisWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:deportment="clr-namespace:Cadroue.Deportment;assembly=Cadroue.Deportment"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance Type=deportment:QRoundsmanEntrance}"
+        Style="{DynamicResource PSCasementFrame}"
+        Title="{Binding QRoundsmanTitle}"
+        FocusManager.FocusedElement="{Binding ElementName=PSDiagnosisRecheckButton}"
+        Width="560"
+        Height="760"
+        MinWidth="460"
+        MinHeight="520"
+        ShowInTaskbar="True"
+        Background="{DynamicResource PPigmentBandBrush}">
+    <Window.InputBindings>
+        <KeyBinding Gesture="Escape" Command="{Binding QRoundsmanCloseAction}" />
+    </Window.InputBindings>
+    <Grid Background="{DynamicResource PPigmentBandBrush}">
+        <DockPanel Margin="{DynamicResource PSCasementHeadlineMargin}"
+                   Background="{DynamicResource PPigmentSurface}">
+            <StackPanel DockPanel.Dock="Bottom"
+                        Orientation="Horizontal" HorizontalAlignment="Right" Margin="12">
+                <Button Content="{Binding QRoundsmanCloseLabel}"
+                        Command="{Binding QRoundsmanCloseAction}"
+                        Style="{DynamicResource PSCasementFooterButton}" />
+            </StackPanel>
+            <Grid DockPanel.Dock="Top" Margin="18,12,18,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse Width="10" Height="10" VerticalAlignment="Center" Margin="0,0,8,0">
+                        <Ellipse.Style>
+                            <Style TargetType="Ellipse">
+                                <Setter Property="Fill" Value="{DynamicResource PPigmentError}" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding QRoundsmanSummaryState}" Value="{x:Static deportment:QRoundsmanState.QRoundsmanStateProbe}">
+                                        <Setter Property="Fill" Value="{DynamicResource PPigmentIdleBrush}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding QRoundsmanSummaryState}" Value="{x:Static deportment:QRoundsmanState.QRoundsmanStateReadiness}">
+                                        <Setter Property="Fill" Value="{DynamicResource PSDiagnosisReadyBrush}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Ellipse.Style>
+                    </Ellipse>
+                    <TextBlock Text="{Binding QRoundsmanSummaryLabel}" FontWeight="SemiBold"
+                               Foreground="{DynamicResource PPigmentInk}"
+                               VerticalAlignment="Center" />
+                </StackPanel>
+                <Button x:Name="PSDiagnosisRecheckButton" Grid.Column="1" Width="110"
+                        Height="{DynamicResource PSCasementControlHeight}" Margin="0"
+                        HorizontalAlignment="Right"
+                        Content="{Binding QRoundsmanRecheckLabel}"
+                        Command="{Binding QRoundsmanRecheckAction}"
+                        Style="{DynamicResource PSCasementActionButton}" />
+            </Grid>
+            <ScrollViewer VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled" Margin="18,0,18,8">
+                <StackPanel Margin="0,2,0,0">
+                    <StackPanel Margin="0,0,0,18">
+                        <TextBlock Text="{Binding QRoundsmanPackageCaption}"
+                                   Style="{DynamicResource PSCasementPlateTitle}" />
+                        <Grid Margin="0,0,0,6" MinHeight="{DynamicResource PSCasementChipHeight}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="170" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding QRoundsmanReleaseLabel}"
+                                           Style="{DynamicResource PSCasementFieldLabel}"
+                                           TextWrapping="Wrap" Margin="0,0,10,0" />
+                                <TextBlock Text="{Binding QRoundsmanReleaseValue}" Grid.Column="1"
+                                           Foreground="{DynamicResource PPigmentSecondaryBrush}"
+                                           TextWrapping="Wrap" VerticalAlignment="Center"
+                                           Margin="0,0,10,0" />
+                                <ContentControl Grid.Column="2"
+                                                Content="{Binding QRoundsmanPackageBadge}"
+                                                ContentTemplate="{DynamicResource PSDiagnosisBadgeTemplate}"
+                                                HorizontalAlignment="Right"
+                                                VerticalAlignment="Center" />
+                            </Grid>
+                            <Grid Margin="0,0,0,6" MinHeight="{DynamicResource PSCasementChipHeight}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="170" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding QRoundsmanLocationLabel}"
+                                           Style="{DynamicResource PSCasementFieldLabel}"
+                                           TextWrapping="Wrap" Margin="0,0,10,0" />
+                                <TextBlock Text="{Binding QRoundsmanLocationValue}" Grid.Column="1"
+                                           Foreground="{DynamicResource PPigmentSecondaryBrush}"
+                                           TextWrapping="Wrap" VerticalAlignment="Center"
+                                           Margin="0,0,10,0" />
+                            </Grid>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,0,18">
+                        <TextBlock Text="{Binding QRoundsmanVideoCaption}"
+                                   Style="{DynamicResource PSCasementPlateTitle}" />
+                        <ItemsControl ItemsSource="{Binding QRoundsmanVideoList}"
+                                      ItemTemplate="{DynamicResource PSDiagnosisFeatureRow}" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,0,18">
+                        <TextBlock Text="{Binding QRoundsmanAudioCaption}"
+                                   Style="{DynamicResource PSCasementPlateTitle}" />
+                        <ItemsControl ItemsSource="{Binding QRoundsmanAudioList}"
+                                      ItemTemplate="{DynamicResource PSDiagnosisFeatureRow}" />
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </DockPanel>
+        <ContentControl Content="{StaticResource PSCasementHeadlineBand}"
+                        Tag="{Binding QRoundsmanCloseAction}"
+                        VerticalAlignment="Top" />
+    </Grid>
+</Window>

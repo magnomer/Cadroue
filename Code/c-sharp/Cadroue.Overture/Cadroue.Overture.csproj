@@ -1,0 +1,81 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Cadroue.Overture</RootNamespace>
+    <ApplicationIcon>..\Cadroue.Veneer\PAsset\PProgram\PProgramIcon.ico</ApplicationIcon>
+    <StagedoorProfile>debug</StagedoorProfile>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <PublishReadyToRun>false</PublishReadyToRun>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <StagedoorProfile>release</StagedoorProfile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Cadroue.Deportment\Cadroue.Deportment.csproj" />
+    <ProjectReference Include="..\Cadroue.Deportment.Capsule\Cadroue.Deportment.Capsule.csproj" />
+    <ProjectReference Include="..\Cadroue.Veneer\Cadroue.Veneer.csproj" />
+    <ProjectReference Include="..\Cadroue.Reception\Cadroue.Reception.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\rust\target\$(StagedoorProfile)\cadroue_stagedoor.dll" Link="cadroue_stagedoor.dll"
+          Visible="false" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest"
+          ExcludeFromSingleFile="true" />
+    <None Include="..\..\..\localization\*.json" Link="localization\%(Filename)%(Extension)"
+          Visible="false" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest"
+          ExcludeFromSingleFile="true" />
+    <None Include="..\..\..\localization\FFmpeg-error\*.json" Link="localization\FFmpeg-error\%(Filename)%(Extension)"
+          Visible="false" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest"
+          ExcludeFromSingleFile="true" />
+    <None Include="..\..\..\THIRD-PARTY-NOTICES.md" Link="THIRD-PARTY-NOTICES.md"
+          Visible="false" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest"
+          ExcludeFromSingleFile="true" />
+    <None Include="..\..\..\LICENSE" Link="LICENSE.txt"
+          Visible="false" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest"
+          ExcludeFromSingleFile="true" />
+    <None Include="..\..\..\presets\**\*.json" Link="presets\%(RecursiveDir)%(Filename)%(Extension)"
+          Visible="false" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest"
+          ExcludeFromSingleFile="true" />
+  </ItemGroup>
+
+  <Target Name="PlaceFlyleafInFallback" BeforeTargets="CopyFilesToOutputDirectory">
+    <ItemGroup>
+      <ReferenceCopyLocalPaths Update="@(ReferenceCopyLocalPaths)"
+                               Condition="$([System.String]::Copy('%(ReferenceCopyLocalPaths.Filename)').StartsWith('Flyleaf'))">
+        <DestinationSubDirectory>flyleaf\</DestinationSubDirectory>
+      </ReferenceCopyLocalPaths>
+    </ItemGroup>
+  </Target>
+
+  <Target Name="ExcludeFlyleafFromSingleFile" BeforeTargets="_ComputeFilesToBundle">
+    <ItemGroup>
+      <ResolvedFileToPublish Update="@(ResolvedFileToPublish)"
+                             Condition="$([System.String]::Copy('%(ResolvedFileToPublish.Filename)').StartsWith('Flyleaf'))">
+        <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+        <RelativePath>flyleaf\%(Filename)%(Extension)</RelativePath>
+      </ResolvedFileToPublish>
+    </ItemGroup>
+  </Target>
+
+  <Target Name="StagedoorLibraryBuild" BeforeTargets="BeforeBuild">
+    <Exec Command="cargo build --manifest-path &quot;$(MSBuildProjectDirectory)\..\..\rust\Cargo.toml&quot; -p cadroue-stagedoor --locked"
+          Condition="'$(StagedoorProfile)' == 'debug'" />
+    <Exec Command="cargo build --manifest-path &quot;$(MSBuildProjectDirectory)\..\..\rust\Cargo.toml&quot; -p cadroue-stagedoor --locked --release"
+          Condition="'$(StagedoorProfile)' == 'release'" />
+  </Target>
+
+</Project>

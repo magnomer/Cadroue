@@ -1,0 +1,121 @@
+<Window x:Class="Cadroue.Veneer.PSKeymapWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:deportment="clr-namespace:Cadroue.Deportment;assembly=Cadroue.Deportment"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance Type=deportment:QKeymapEntrance}"
+        Style="{DynamicResource PSCasementSheetFrame}"
+        WindowStartupLocation="CenterOwner"
+        Title="{Binding QKeymapTitle}"
+        Width="720"
+        Height="640"
+        MinWidth="620"
+        MinHeight="480"
+        PreviewKeyDown="PSKeymapKeyHandle">
+    <Window.Resources>
+        <DataTemplate x:Key="PSKeymapRowTemplate" DataType="{x:Type deportment:QKeymapRow}">
+            <Grid Margin="0,0,0,9">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0"
+                           Text="{Binding QKeymapRowLabel}"
+                           Foreground="{DynamicResource PPigmentInk}"
+                           VerticalAlignment="Center"
+                           TextWrapping="Wrap"
+                           Margin="0,0,12,0" />
+                <Button Grid.Column="1"
+                        Width="168"
+                        Height="{DynamicResource PSCasementControlHeight}"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Focusable="True"
+                        LostKeyboardFocus="PSKeymapBlurHandle"
+                        Content="{Binding QKeymapRowCaption}"
+                        AutomationProperties.Name="{Binding QKeymapRowLabel}"
+                        Command="{Binding DataContext.QKeymapCaptureAction, RelativeSource={RelativeSource AncestorType=TabControl}}"
+                        CommandParameter="{Binding}"
+                        Style="{DynamicResource PSCasementActionButton}" />
+            </Grid>
+        </DataTemplate>
+        <DataTemplate x:Key="PSKeymapSheetTemplate">
+            <StackPanel>
+                <TextBlock Text="{Binding SelectedItem.Header, RelativeSource={RelativeSource AncestorType=TabControl}}"
+                           Style="{DynamicResource PSCasementPlateTitle}" />
+                <ItemsControl ItemsSource="{Binding}"
+                              ItemTemplate="{StaticResource PSKeymapRowTemplate}" />
+                <TextBlock Text="{Binding DataContext.QKeymapNoticeLabel, RelativeSource={RelativeSource AncestorType=TabControl}}"
+                           Style="{DynamicResource PSCasementFieldLabel}"
+                           TextWrapping="Wrap" Margin="0,4,0,0" />
+            </StackPanel>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid Background="{DynamicResource PPigmentBandBrush}">
+        <DockPanel Background="{DynamicResource PPigmentSurface}">
+            <DockPanel DockPanel.Dock="Bottom" Margin="12">
+                <Button DockPanel.Dock="Left"
+                        Style="{DynamicResource PSCasementFooterButton}"
+                        Width="140"
+                        Content="{Binding QKeymapResetLabel}"
+                        Command="{Binding QKeymapResetAction}" />
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Style="{DynamicResource PSCasementFooterButton}"
+                            Content="{Binding QKeymapApplyLabel}"
+                            Command="{Binding QKeymapApplyAction}" />
+                    <Button Style="{DynamicResource PSCasementFooterButton}"
+                            IsDefault="True"
+                            Content="{Binding QKeymapSaveLabel}"
+                            Command="{Binding QKeymapSaveAction}" />
+                    <Button Style="{DynamicResource PSCasementFooterButton}"
+                            IsCancel="True"
+                            Content="{Binding QKeymapCancelLabel}"
+                            Command="{Binding QKeymapCancelAction}" />
+                </StackPanel>
+                <TextBlock Text="{Binding QKeymapStatusMessage}"
+                           Foreground="{DynamicResource PPigmentAlertBrush}"
+                           VerticalAlignment="Center"
+                           TextWrapping="Wrap"
+                           Margin="6,0,12,0"
+                           AutomationProperties.LiveSetting="Polite"
+                           Visibility="{Binding QKeymapStatusState, Converter={StaticResource PProgramVisibilityConverter}}" />
+            </DockPanel>
+            <TabControl Style="{DynamicResource PSCasementSheetControl}"
+                        SelectedIndex="{Binding QKeymapSheetIndex, Mode=TwoWay}"
+                        ContentTemplate="{StaticResource PSKeymapSheetTemplate}">
+                <TabItem MinWidth="112" Header="{Binding QKeymapGlobalLabel}" Tag="{Binding QKeymapGlobalDivider}"
+                         Content="{Binding QKeymapGlobalList}">
+                    <TabItem.Resources>
+                        <BitmapImage x:Key="PSCasementSheetGlyph" UriSource="pack://application:,,,/Cadroue.Veneer;component/PAsset/PTab/SSheetGeneral.png" />
+                    </TabItem.Resources>
+                </TabItem>
+                <TabItem MinWidth="112" Header="{Binding QKeymapTabLabel}" Tag="{Binding QKeymapTabDivider}"
+                         Content="{Binding QKeymapTabList}">
+                    <TabItem.Resources>
+                        <BitmapImage x:Key="PSCasementSheetGlyph" UriSource="pack://application:,,,/Cadroue.Veneer;component/PAsset/PTab/SSheetSystem.png" />
+                    </TabItem.Resources>
+                </TabItem>
+                <TabItem MinWidth="112" Header="{Binding QKeymapPlaybackLabel}" Tag="{Binding QKeymapPlaybackDivider}"
+                         Content="{Binding QKeymapPlaybackList}">
+                    <TabItem.Resources>
+                        <BitmapImage x:Key="PSCasementSheetGlyph" UriSource="pack://application:,,,/Cadroue.Veneer;component/PAsset/PTab/SSheetTimeline.png" />
+                    </TabItem.Resources>
+                </TabItem>
+                <TabItem MinWidth="112" Header="{Binding QKeymapSplitLabel}"
+                         Content="{Binding QKeymapSplitList}">
+                    <TabItem.Resources>
+                        <BitmapImage x:Key="PSCasementSheetGlyph" UriSource="pack://application:,,,/Cadroue.Veneer;component/PAsset/PTab/SplitButton.png" />
+                    </TabItem.Resources>
+                </TabItem>
+            </TabControl>
+        </DockPanel>
+        <StackPanel Style="{DynamicResource PSCasementCaptionBar}">
+            <Button Click="PSKeymapMinimizeHandle" Style="{DynamicResource PSCasementMinimizeButton}" />
+            <Button Click="PSKeymapMaximizeHandle" Style="{DynamicResource PSCasementMaximizeButton}" />
+            <Button Command="{Binding QKeymapCancelAction}" Style="{DynamicResource PSCasementCloseButton}" />
+        </StackPanel>
+    </Grid>
+</Window>

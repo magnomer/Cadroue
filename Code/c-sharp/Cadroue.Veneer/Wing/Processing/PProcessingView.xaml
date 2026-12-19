@@ -1,0 +1,309 @@
+<UserControl x:Class="Cadroue.Veneer.PProcessingView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:deportment="clr-namespace:Cadroue.Deportment;assembly=Cadroue.Deportment"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=deportment:QProcessingEntrance}"
+             SnapsToDevicePixels="True">
+    <UserControl.Resources>
+
+        <Style x:Key="PProcessingRowStyle" TargetType="Button">
+            <Setter Property="Background" Value="{DynamicResource PPigmentSurface}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource PPigmentLine}" />
+            <Setter Property="BorderThickness" Value="0,0,0,1" />
+            <Setter Property="Padding" Value="12,5,12,5" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="FocusVisualStyle" Value="{DynamicResource PTailorFocusFrame}" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Opacity" Value="1" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PProcessingIconStyle" TargetType="Image">
+            <Setter Property="Width" Value="18" />
+            <Setter Property="Height" Value="18" />
+            <Setter Property="Stretch" Value="Uniform" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="0,0,4,0" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding QProcessingRowKey}" Value="crop">
+                    <Setter Property="Source" Value="/Cadroue.Veneer;component/PAsset/PPanel/ProcessingCrop.png" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding QProcessingRowKey}" Value="whitebalance">
+                    <Setter Property="Source" Value="/Cadroue.Veneer;component/PAsset/PPanel/ProcessingWhitebalance.png" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding QProcessingRowKey}" Value="exposure">
+                    <Setter Property="Source" Value="/Cadroue.Veneer;component/PAsset/PPanel/ProcessingExposure.png" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding QProcessingRowKey}" Value="brightness">
+                    <Setter Property="Source" Value="/Cadroue.Veneer;component/PAsset/PPanel/ProcessingBrightness.png" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding QProcessingRowKey}" Value="contrast">
+                    <Setter Property="Source" Value="/Cadroue.Veneer;component/PAsset/PPanel/ProcessingContrast.png" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding QProcessingRowKey}" Value="gamma">
+                    <Setter Property="Source" Value="/Cadroue.Veneer;component/PAsset/PPanel/ProcessingGamma.png" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding QProcessingRowKey}" Value="saturation">
+                    <Setter Property="Source" Value="/Cadroue.Veneer;component/PAsset/PPanel/ProcessingSaturation.png" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding QProcessingRowKey}" Value="curve">
+                    <Setter Property="Source" Value="/Cadroue.Veneer;component/PAsset/PPanel/ProcessingCurve.png" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding QProcessingRowKey}" Value="highpass">
+                    <Setter Property="Source" Value="/Cadroue.Veneer;component/PAsset/PPanel/ProcessingHighPass.png" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding QProcessingRowKey}" Value="lowpass">
+                    <Setter Property="Source" Value="/Cadroue.Veneer;component/PAsset/PPanel/ProcessingLowPass.png" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding QProcessingRowKey}" Value="noise">
+                    <Setter Property="Source" Value="/Cadroue.Veneer;component/PAsset/PPanel/ProcessingNoiseReduction.png" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding QProcessingRowKey}" Value="equalizer">
+                    <Setter Property="Source" Value="/Cadroue.Veneer;component/PAsset/PPanel/ProcessingEqualizer.png" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding QProcessingRowKey}" Value="volume">
+                    <Setter Property="Source" Value="/Cadroue.Veneer;component/PAsset/PPanel/ProcessingVolume.png" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding QProcessingRowKey}" Value="normalize">
+                    <Setter Property="Source" Value="/Cadroue.Veneer;component/PAsset/PPanel/ProcessingNormalize.png" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding QProcessingRowKey}" Value="blank">
+                    <Setter Property="Source" Value="/Cadroue.Veneer;component/PAsset/PPanel/ProcessingBlank.png" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding QProcessingRowKey}" Value="scene">
+                    <Setter Property="Source" Value="/Cadroue.Veneer;component/PAsset/PPanel/ProcessingScene.png" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding QProcessingRowKey}" Value="still">
+                    <Setter Property="Source" Value="/Cadroue.Veneer;component/PAsset/PPanel/ProcessingStill.png" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding QProcessingRowKey}" Value="luminance">
+                    <Setter Property="Source" Value="/Cadroue.Veneer;component/PAsset/PPanel/ProcessingLuminance.png" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding QProcessingRowKey}" Value="silence">
+                    <Setter Property="Source" Value="/Cadroue.Veneer;component/PAsset/PPanel/ProcessingSilence.png" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding QProcessingRowKey}" Value="reducedvolume">
+                    <Setter Property="Source" Value="/Cadroue.Veneer;component/PAsset/PPanel/ProcessingReducedVolume.png" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <DataTemplate DataType="{x:Type deportment:QProcessingRow}">
+            <Button IsEnabled="{Binding QProcessingRowAccess}"
+                    AutomationProperties.Name="{Binding QProcessingRowLabel}"
+                    Command="{Binding DataContext.QProcessingStageAction, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                    CommandParameter="{Binding QProcessingRowKey}">
+                <Button.Style>
+                    <Style TargetType="Button" BasedOn="{StaticResource PProcessingRowStyle}">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding QProcessingRowSelection}" Value="True">
+                                <Setter Property="Background" Value="{DynamicResource PPigmentChosenBrush}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding QProcessingRowAccess}" Value="False">
+                                <Setter Property="Opacity" Value="{DynamicResource PToolDimmedOpacity}" />
+                                <Setter Property="Cursor" Value="Arrow" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+                <StackPanel Orientation="Horizontal">
+                    <Border Width="18"
+                            Height="18"
+                            CornerRadius="9"
+                            Background="{DynamicResource PPigmentShadeBrush}"
+                            Margin="0,0,4,0"
+                            VerticalAlignment="Center">
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding QProcessingRowNumber}" Value="">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                        <TextBlock Text="{Binding QProcessingRowNumber}"
+                                   FontSize="10"
+                                   FontFamily="{DynamicResource PToolFont}"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource PPigmentHeading}"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center" />
+                    </Border>
+                    <Image Style="{StaticResource PProcessingIconStyle}" />
+                    <TextBlock Text="{Binding QProcessingRowLabel}"
+                               FontSize="12"
+                               FontFamily="{DynamicResource PToolFont}"
+                               VerticalAlignment="Center"
+                               TextTrimming="CharacterEllipsis">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="{DynamicResource PPigmentDarkInk}" />
+                                <Setter Property="FontWeight" Value="Normal" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding QProcessingRowActivity}" Value="True">
+                                        <Setter Property="Foreground" Value="{DynamicResource PPigmentPrimaryBrush}" />
+                                        <Setter Property="FontWeight" Value="SemiBold" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </StackPanel>
+            </Button>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Expander Header="{Binding QProcessingTitle}">
+        <Expander.Style>
+            <Style TargetType="Expander" BasedOn="{StaticResource PTailorPanelShell}">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding QProcessingCollapseState}" Value="True">
+                        <Setter Property="IsExpanded" Value="False" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </Expander.Style>
+        <Expander.Resources>
+            <DataTemplate x:Key="PTailorHideSlot">
+                <Button Style="{DynamicResource PTailorHideButton}"
+                        Command="{Binding QProcessingHideAction}"
+                        ToolTip="{Binding QProcessingHideCaption}"
+                        AutomationProperties.Name="{Binding QProcessingHideCaption}" />
+            </DataTemplate>
+            <DataTemplate x:Key="PTailorShowSlot">
+                <Button Style="{DynamicResource PTailorShowButton}"
+                        Command="{Binding QProcessingShowAction}"
+                        ToolTip="{Binding QProcessingShowCaption}"
+                        AutomationProperties.Name="{Binding QProcessingShowCaption}" />
+            </DataTemplate>
+        </Expander.Resources>
+        <DockPanel LastChildFill="True">
+                    <Border DockPanel.Dock="Bottom"
+                            BorderBrush="{DynamicResource PPigmentLine}"
+                            BorderThickness="0,1,0,0"
+                            Background="{DynamicResource PPigmentSurface}"
+                            Visibility="{Binding QProcessingAudioState, Converter={StaticResource PProgramVisibilityConverter}}">
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Setter Property="Opacity" Value="1" />
+                                <Setter Property="IsEnabled" Value="True" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding QProcessingListShade}" Value="True">
+                                        <Setter Property="Opacity" Value="{DynamicResource PToolDimmedOpacity}" />
+                                        <Setter Property="IsEnabled" Value="False" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                        <Grid Margin="10,4,10,6">
+                            <StackPanel Orientation="Horizontal"
+                                        HorizontalAlignment="Left">
+                                <Button Margin="0,0,2,0"
+                                        ToolTip="{Binding QProcessingUpCaption}"
+                                        AutomationProperties.Name="{Binding QProcessingUpCaption}"
+                                        Command="{Binding QProcessingUpAction}"
+                                        Style="{StaticResource PTailorSmallButton}">
+                                    <Image Width="20" Height="20" Stretch="Uniform"
+                                           Source="/Cadroue.Veneer;component/PAsset/PPanel/ProcessingUp.png" />
+                                </Button>
+                                <Button ToolTip="{Binding QProcessingDownCaption}"
+                                        AutomationProperties.Name="{Binding QProcessingDownCaption}"
+                                        Command="{Binding QProcessingDownAction}"
+                                        Style="{StaticResource PTailorSmallButton}">
+                                    <Image Width="20" Height="20" Stretch="Uniform"
+                                           Source="/Cadroue.Veneer;component/PAsset/PPanel/ProcessingDown.png" />
+                                </Button>
+                            </StackPanel>
+                            <Button HorizontalAlignment="Right"
+                                    ToolTip="{Binding QProcessingMonitorCaption}"
+                                    AutomationProperties.Name="{Binding QProcessingMonitorCaption}"
+                                    Command="{Binding QProcessingMonitorAction}"
+                                    Style="{StaticResource PTailorSmallButton}">
+                                <Image Width="20" Height="20" Stretch="Uniform"
+                                       Source="/Cadroue.Veneer;component/PAsset/PPanel/ProcessingViewer.png" />
+                            </Button>
+                        </Grid>
+                    </Border>
+                    <Button DockPanel.Dock="Bottom"
+                            IsEnabled="{Binding QProcessingSkipAccess}"
+                            ToolTip="{Binding QProcessingSkipTip}"
+                            AutomationProperties.Name="{Binding QProcessingSkipLabel}"
+                            Command="{Binding QProcessingSkipAction}"
+                            Visibility="{Binding QProcessingSkipPresence, Converter={StaticResource PProgramVisibilityConverter}}">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource PProcessingRowStyle}">
+                                <Setter Property="BorderThickness" Value="0,1,0,0" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding QProcessingSkipState}" Value="True">
+                                        <Setter Property="Background" Value="{DynamicResource PPigmentChosenBrush}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding QProcessingSkipAccess}" Value="False">
+                                        <Setter Property="Opacity" Value="{DynamicResource PToolDimmedOpacity}" />
+                                        <Setter Property="Cursor" Value="Arrow" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                        <StackPanel Orientation="Horizontal">
+                            <Image Width="18"
+                                   Height="18"
+                                   Stretch="Uniform"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,4,0"
+                                   Source="/Cadroue.Veneer;component/PAsset/PPanel/ProcessingSkip.png" />
+                            <TextBlock Text="{Binding QProcessingSkipLabel}"
+                                       FontSize="12"
+                                       FontFamily="{DynamicResource PToolFont}"
+                                       VerticalAlignment="Center"
+                                       TextTrimming="CharacterEllipsis">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Foreground" Value="{DynamicResource PPigmentDarkInk}" />
+                                        <Setter Property="FontWeight" Value="Normal" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding QProcessingSkipState}" Value="True">
+                                                <Setter Property="Foreground" Value="{DynamicResource PPigmentPrimaryBrush}" />
+                                                <Setter Property="FontWeight" Value="SemiBold" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>
+                    </Button>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled">
+                        <ItemsControl Focusable="False"
+                                      ItemsSource="{Binding QProcessingRowList}">
+                            <ItemsControl.Style>
+                                <Style TargetType="ItemsControl">
+                                    <Setter Property="Opacity" Value="1" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding QProcessingListShade}" Value="True">
+                                            <Setter Property="Opacity" Value="{DynamicResource PToolDimmedOpacity}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ItemsControl.Style>
+                        </ItemsControl>
+                    </ScrollViewer>
+        </DockPanel>
+    </Expander>
+</UserControl>

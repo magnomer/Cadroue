@@ -1,0 +1,256 @@
+<UserControl x:Class="Cadroue.Veneer.PMonocleCropView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:deportment="clr-namespace:Cadroue.Deportment;assembly=Cadroue.Deportment"
+             xmlns:veneer="clr-namespace:Cadroue.Veneer"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=deportment:QMonocleEntrance}">
+    <UserControl.Resources>
+        <Style x:Key="PMonocleCropStyle" TargetType="ToggleButton">
+            <Setter Property="FocusVisualStyle" Value="{DynamicResource PTailorFocusFrame}" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="PMonocleCropLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="Foreground" Value="{DynamicResource PPigmentSecondaryBrush}" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="0,0,0,3" />
+        </Style>
+        <Style x:Key="PMonocleCropBox" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+            <Setter Property="IsEnabled" Value="{Binding QMonocleCrop.QMonocleEdgeAccess}" />
+            <Setter Property="Width" Value="68" />
+            <Setter Property="Height" Value="26" />
+            <Setter Property="TextAlignment" Value="Center" />
+            <Setter Property="Padding" Value="4,0" />
+        </Style>
+    </UserControl.Resources>
+    <StackPanel IsEnabled="{Binding QMonocleCrop.QMonocleStackAccess}">
+        <StackPanel Orientation="Horizontal" Height="34" Margin="0,0,0,8">
+            <TextBlock Text="{Binding QMonocleCrop.QMonocleDrawCaption}"
+                       Width="80"
+                       Foreground="{DynamicResource PPigmentMutedInk}"
+                       VerticalAlignment="Center" />
+            <ToggleButton Width="32"
+                          Height="32"
+                          IsChecked="{Binding QMonocleCrop.QMonocleDrawing, Mode=OneWay}"
+                          IsEnabled="{Binding QMonocleCrop.QMonocleDrawAccess}"
+                          Command="{Binding QMonocleDrawAction}"
+                          ToolTip="{Binding QMonocleCrop.QMonocleDrawTip}"
+                          AutomationProperties.Name="{Binding QMonocleCrop.QMonocleDrawTip}"
+                          Style="{StaticResource PMonocleCropStyle}"
+                          VerticalAlignment="Center">
+                <Border Width="32" Height="32" CornerRadius="8">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Setter Property="Background" Value="Transparent" />
+                            <Setter Property="TextElement.Foreground" Value="{DynamicResource PPigmentMutedInk}" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding QMonocleActivation}" Value="True">
+                                    <Setter Property="Background" Value="#DCE8F7" />
+                                    <Setter Property="TextElement.Foreground" Value="{DynamicResource PPigmentPrimaryBrush}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <Viewbox Width="18" Height="18" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <Canvas Width="256" Height="256">
+                            <Polyline Points="64,24 64,192 232,192"
+                                      Stroke="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType=Border}}"
+                                      StrokeThickness="16"
+                                      StrokeStartLineCap="Round"
+                                      StrokeEndLineCap="Round"
+                                      StrokeLineJoin="Round" />
+                            <Line X1="24" Y1="64" X2="64" Y2="64"
+                                  Stroke="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType=Border}}"
+                                  StrokeThickness="16"
+                                  StrokeStartLineCap="Round"
+                                  StrokeEndLineCap="Round" />
+                            <Polyline Points="96,64 192,64 192,160"
+                                      Stroke="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType=Border}}"
+                                      StrokeThickness="16"
+                                      StrokeStartLineCap="Round"
+                                      StrokeEndLineCap="Round"
+                                      StrokeLineJoin="Round" />
+                            <Line X1="192" Y1="192" X2="192" Y2="232"
+                                  Stroke="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType=Border}}"
+                                  StrokeThickness="16"
+                                  StrokeStartLineCap="Round"
+                                  StrokeEndLineCap="Round" />
+                        </Canvas>
+                    </Viewbox>
+                </Border>
+            </ToggleButton>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Height="34" Margin="0,0,0,8">
+            <TextBlock Text="{Binding QMonocleCrop.QMonocleFlipCaption}"
+                       Width="80"
+                       Foreground="{DynamicResource PPigmentMutedInk}"
+                       VerticalAlignment="Center" />
+            <CheckBox Content="{Binding QMonocleCrop.QMonocleHorizontalCaption}"
+                      IsChecked="{Binding QMonocleCrop.QMonocleHorizontalState, Mode=OneWay}"
+                      IsEnabled="{Binding QMonocleCrop.QMonocleFlipAccess}"
+                      Command="{Binding QMonocleHorizontalAction}"
+                      Foreground="{DynamicResource PPigmentMutedInk}"
+                      VerticalAlignment="Center"
+                      VerticalContentAlignment="Center"
+                      Margin="0,0,14,0" />
+            <CheckBox Content="{Binding QMonocleCrop.QMonocleVerticalCaption}"
+                      IsChecked="{Binding QMonocleCrop.QMonocleVerticalState, Mode=OneWay}"
+                      IsEnabled="{Binding QMonocleCrop.QMonocleFlipAccess}"
+                      Command="{Binding QMonocleVerticalAction}"
+                      Foreground="{DynamicResource PPigmentMutedInk}"
+                      VerticalAlignment="Center"
+                      VerticalContentAlignment="Center"
+                      Margin="0,0,14,0" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Height="34" Margin="0,0,0,8">
+            <TextBlock Text="{Binding QMonocleCrop.QMonocleRotateCaption}"
+                       Width="80"
+                       Foreground="{DynamicResource PPigmentMutedInk}"
+                       VerticalAlignment="Center" />
+            <veneer:PFrontageChooser ItemsSource="{Binding QMonocleCrop.QMonocleRotateList}"
+                                     DisplayMemberPath="QMonocleCaption"
+                                     SelectedIndex="{Binding QMonocleCrop.QMonocleRotateIndex, Mode=TwoWay}"
+                                     IsEnabled="{Binding QMonocleCrop.QMonocleRotateAccess}"
+                                     AutomationProperties.Name="{Binding QMonocleCrop.QMonocleRotateCaption}"
+                                     Height="26" Width="140" HorizontalAlignment="Left" />
+        </StackPanel>
+        <Grid Margin="0,14,0,4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <StackPanel Grid.Row="0" Grid.Column="1" HorizontalAlignment="Center" Margin="0,3">
+                <TextBlock Text="{Binding QMonocleCrop.QMonocleTopCaption}" Style="{StaticResource PMonocleCropLabel}" />
+                <TextBox Text="{Binding QMonocleCrop.QMonocleTopInput, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                         AutomationProperties.Name="{Binding QMonocleCrop.QMonocleTopCaption}"
+                         Style="{StaticResource PMonocleCropBox}" />
+            </StackPanel>
+            <StackPanel Grid.Row="1" Grid.Column="0" HorizontalAlignment="Center" Margin="0,3">
+                <TextBlock Text="{Binding QMonocleCrop.QMonocleLeftCaption}" Style="{StaticResource PMonocleCropLabel}" />
+                <TextBox Text="{Binding QMonocleCrop.QMonocleLeftInput, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                         AutomationProperties.Name="{Binding QMonocleCrop.QMonocleLeftCaption}"
+                         Style="{StaticResource PMonocleCropBox}" />
+            </StackPanel>
+            <Border Grid.Row="1"
+                    Grid.Column="1"
+                    MinWidth="84"
+                    Height="26"
+                    Padding="7,0"
+                    Background="#FFFFFF"
+                    BorderBrush="{DynamicResource PPigmentLine}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Bottom"
+                    Margin="3">
+                <TextBlock Text="{Binding QMonocleCrop.QMonocleResolution}"
+                           ToolTip="{Binding QMonocleCrop.QMonocleResolutionTip}"
+                           AutomationProperties.Name="{Binding QMonocleCrop.QMonocleResolutionTip}"
+                           FontSize="11" Foreground="{DynamicResource PPigmentSecondaryBrush}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <StackPanel Grid.Row="1" Grid.Column="2" HorizontalAlignment="Center" Margin="0,3">
+                <TextBlock Text="{Binding QMonocleCrop.QMonocleRightCaption}" Style="{StaticResource PMonocleCropLabel}" />
+                <TextBox Text="{Binding QMonocleCrop.QMonocleRightInput, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                         AutomationProperties.Name="{Binding QMonocleCrop.QMonocleRightCaption}"
+                         Style="{StaticResource PMonocleCropBox}" />
+            </StackPanel>
+            <StackPanel Grid.Row="2" Grid.Column="1" HorizontalAlignment="Center" Margin="0,3">
+                <TextBlock Text="{Binding QMonocleCrop.QMonocleBottomCaption}" Style="{StaticResource PMonocleCropLabel}" />
+                <TextBox Text="{Binding QMonocleCrop.QMonocleBottomInput, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                         AutomationProperties.Name="{Binding QMonocleCrop.QMonocleBottomCaption}"
+                         Style="{StaticResource PMonocleCropBox}" />
+            </StackPanel>
+            <Button Content="{Binding QMonocleCrop.QMonocleResetCaption}"
+                    ToolTip="{Binding QMonocleCrop.QMonocleResetTip}"
+                    IsEnabled="{Binding QMonocleCrop.QMonocleResetAccess}"
+                    Command="{Binding QMonocleResetAction}"
+                    Style="{DynamicResource PTailorWhiteButton}"
+                    Grid.Row="2" Grid.Column="2"
+                    Height="26" MinWidth="64" Padding="8,0" FontSize="11"
+                    HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="3" />
+        </Grid>
+        <StackPanel Margin="0,14,0,0">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="{Binding QMonocleCrop.QMonocleRatioCaption}"
+                           Width="80"
+                           Foreground="{DynamicResource PPigmentMutedInk}"
+                           VerticalAlignment="Center" />
+                <veneer:PFrontageChooser ItemsSource="{Binding QMonocleCrop.QMonocleRatioList}"
+                                         DisplayMemberPath="QMonocleCaption"
+                                         SelectedIndex="{Binding QMonocleCrop.QMonocleRatioIndex, Mode=TwoWay}"
+                                         IsEnabled="{Binding QMonocleCrop.QMonocleEdgeAccess}"
+                                         AutomationProperties.Name="{Binding QMonocleCrop.QMonocleRatioCaption}"
+                                         Height="26" Width="140" HorizontalAlignment="Left" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal"
+                        Margin="80,6,0,0"
+                        IsKeyboardFocusWithinChanged="PMonocleFocusHandle">
+                <StackPanel.Style>
+                    <Style TargetType="StackPanel">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding QMonocleCrop.QMonocleRatioIndex}" Value="0">
+                                <Setter Property="Visibility" Value="Visible" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </StackPanel.Style>
+                <TextBox Text="{Binding QMonocleCrop.QMonocleRatioWidth, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                         Style="{StaticResource PMonocleCropBox}" />
+                <TextBlock Text="×"
+                           Foreground="{DynamicResource PPigmentSecondaryBrush}"
+                           VerticalAlignment="Center" Margin="7,0" />
+                <TextBox Text="{Binding QMonocleCrop.QMonocleRatioHeight, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                         Style="{StaticResource PMonocleCropBox}" />
+            </StackPanel>
+            <CheckBox Content="{Binding QMonocleCrop.QMonocleFixedCaption}"
+                      IsChecked="{Binding QMonocleCrop.QMonocleFixedState, Mode=OneWay}"
+                      IsEnabled="{Binding QMonocleCrop.QMonocleEdgeAccess}"
+                      Command="{Binding QMonocleFixedAction}"
+                      Foreground="{DynamicResource PPigmentMutedInk}"
+                      VerticalContentAlignment="Center"
+                      Margin="80,8,0,0" />
+            <CheckBox Content="{Binding QMonocleCrop.QMonocleLenientCaption}"
+                      ToolTip="{Binding QMonocleCrop.QMonocleLenientTip}"
+                      IsChecked="{Binding QMonocleCrop.QMonocleLenientState, Mode=OneWay}"
+                      IsEnabled="{Binding QMonocleCrop.QMonocleLenientAccess}"
+                      Command="{Binding QMonocleLenientAction}"
+                      Foreground="{DynamicResource PPigmentMutedInk}"
+                      VerticalContentAlignment="Center"
+                      Margin="80,4,0,0" />
+            <TextBlock Text="{Binding QMonocleCrop.QMonocleRatioNotice}"
+                       FontSize="11" Foreground="#B5521B"
+                       TextWrapping="Wrap" Margin="80,6,0,0">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding QMonocleCrop.QMonocleRatioNotice}" Value="">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

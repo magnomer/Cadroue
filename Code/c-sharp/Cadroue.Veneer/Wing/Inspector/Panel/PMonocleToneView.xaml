@@ -1,0 +1,85 @@
+<UserControl x:Class="Cadroue.Veneer.PMonocleToneView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:deportment="clr-namespace:Cadroue.Deportment;assembly=Cadroue.Deportment"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=deportment:QMonocleEntrance}">
+    <UserControl.Resources>
+        <DataTemplate DataType="{x:Type deportment:QMonocleField}">
+            <Grid Height="{StaticResource PToolRowHeight}" Margin="0,0,0,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0"
+                           Text="{Binding QMonocleCaption}"
+                           Width="{StaticResource PToolLabelWidth}"
+                           Foreground="{DynamicResource PPigmentMutedInk}"
+                           VerticalAlignment="Center" />
+                <Slider Grid.Column="1"
+                        IsMoveToPointEnabled="True"
+                        Minimum="{Binding QMonocleMinimum}"
+                        Maximum="{Binding QMonocleMaximum}"
+                        SmallChange="{Binding QMonocleIncrement}"
+                        Value="{Binding QMonocleValue, Mode=TwoWay}"
+                        AutomationProperties.Name="{Binding QMonocleCaption}"
+                        VerticalAlignment="Center">
+                    <UIElement.InputBindings>
+                        <MouseBinding Gesture="LeftDoubleClick"
+                                      Command="{Binding DataContext.QMonocleOriginAction, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                      CommandParameter="{Binding QMonocleSlot}" />
+                        <KeyBinding Gesture="Delete"
+                                    Command="{Binding DataContext.QMonocleOriginAction, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                    CommandParameter="{Binding QMonocleSlot}" />
+                    </UIElement.InputBindings>
+                </Slider>
+                <TextBlock Grid.Column="2"
+                           Text="{Binding QMonocleUnit}"
+                           FontSize="11"
+                           Foreground="{DynamicResource PPigmentSecondaryBrush}"
+                           VerticalAlignment="Center"
+                           Margin="8,0,8,0" />
+                <TextBox Grid.Column="3"
+                         Text="{Binding QMonocleInput, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                         AutomationProperties.Name="{Binding QMonocleCaption}"
+                         Width="68" Height="{StaticResource PToolFieldHeight}"
+                         TextAlignment="Center" Padding="4,0,4,0" VerticalAlignment="Center" />
+            </Grid>
+        </DataTemplate>
+    </UserControl.Resources>
+    <StackPanel>
+        <TextBlock Text="{Binding QMonocleTone.QMonocleSkipNotice}"
+                   Foreground="{DynamicResource PPigmentSecondaryBrush}"
+                   TextWrapping="Wrap" Margin="0,4,0,0"
+                   Visibility="{Binding QMonocleTone.QMonocleSkipPresence, Converter={StaticResource PProgramVisibilityConverter}}" />
+        <ItemsControl Focusable="False"
+                      ItemsSource="{Binding QMonocleTone.QMonocleFieldList}"
+                      IsEnabled="{Binding QMonocleTone.QMonocleFieldAccess}" />
+        <TextBlock Text="{Binding QMonocleTone.QMonocleNotice}"
+                   Foreground="{DynamicResource PPigmentSecondaryBrush}"
+                   TextWrapping="Wrap" Margin="0,2,0,8">
+            <TextBlock.Style>
+                <Style TargetType="TextBlock">
+                    <Setter Property="Visibility" Value="Visible" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding QMonocleTone.QMonocleNotice}" Value="">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </TextBlock.Style>
+        </TextBlock>
+        <Button Content="{Binding QMonocleTone.QMonocleResetCaption}"
+                ToolTip="{Binding QMonocleTone.QMonocleResetTip}"
+                IsEnabled="{Binding QMonocleTone.QMonocleResetAccess}"
+                Command="{Binding QMonocleResetAction}"
+                Height="28" MinWidth="64" Padding="8,0,8,0" FontSize="11"
+                HorizontalAlignment="Right"
+                Style="{StaticResource PTailorWhiteButton}"
+                Visibility="{Binding QMonocleTone.QMonocleResetPresence, Converter={StaticResource PProgramVisibilityConverter}}" />
+    </StackPanel>
+</UserControl>

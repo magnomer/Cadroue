@@ -1,0 +1,231 @@
+<UserControl x:Class="Cadroue.Veneer.PPresetView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:deportment="clr-namespace:Cadroue.Deportment;assembly=Cadroue.Deportment"
+             xmlns:veneer="clr-namespace:Cadroue.Veneer"
+             mc:Ignorable="d" d:DataContext="{d:DesignInstance Type=deportment:QPresetEntrance}"
+             FocusVisualStyle="{DynamicResource PTailorFocusFrame}" SnapsToDevicePixels="True">
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="PPresetSurface" Color="#FFF7F9FC" />
+        <SolidColorBrush x:Key="PPresetHeadSurface" Color="#FFF3F5F8" />
+        <SolidColorBrush x:Key="PPresetTitleBrush" Color="#FF26364A" />
+        <SolidColorBrush x:Key="PPresetAccent" Color="#FF4A90D9" />
+        <SolidColorBrush x:Key="PPresetSelectionSurface" Color="#FFEEF4FB" />
+        <SolidColorBrush x:Key="PPresetBadgeSurface" Color="#FFE8EEF6" />
+        <SolidColorBrush x:Key="PPresetBadgeLine" Color="#FFC8D4E2" />
+        <SolidColorBrush x:Key="PPresetBadgeBrush" Color="#FF4A5E75" />
+        <Style x:Key="PPresetCaptionStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource PPigmentSecondaryBrush}" /><Setter Property="FontSize" Value="11" /><Setter Property="VerticalAlignment" Value="Top" /></Style>
+        <Style x:Key="PPresetValueStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource PPigmentInk}" /><Setter Property="FontSize" Value="11" /><Setter Property="TextWrapping" Value="Wrap" /></Style>
+        <DataTemplate DataType="{x:Type deportment:QPresetGroup}">
+            <Border Padding="12,5,8,5" Background="{DynamicResource PPigmentSurface}"
+                    BorderBrush="{DynamicResource PPigmentLine}" BorderThickness="0,0,0,1">
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                    <TextBlock Text="{Binding QPresetGroupLabel}" FontSize="11" FontWeight="SemiBold"
+                               Foreground="{DynamicResource PPigmentSecondaryBrush}" VerticalAlignment="Center" />
+                    <Button Grid.Column="1" Width="22" Height="20" Style="{DynamicResource PTailorPanelButton}"
+                            ToolTip="{Binding QPresetGroupTip}" AutomationProperties.Name="{Binding QPresetGroupTip}"
+                            Command="{Binding DataContext.QPresetGroupAction, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                            CommandParameter="{Binding QPresetGroupKey}">
+                        <Image Width="16" Height="16" Stretch="Uniform">
+                            <Image.Style>
+                                <Style TargetType="Image">
+                                    <Setter Property="Source" Value="/Cadroue.Veneer;component/PAsset/PPanel/ExportCollapse.png" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding QPresetGroupCollapse}" Value="True">
+                                            <Setter Property="Source" Value="/Cadroue.Veneer;component/PAsset/PPanel/ExportExpand.png" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Image.Style>
+                        </Image>
+                    </Button>
+                </Grid>
+            </Border>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type deportment:QPresetRow}">
+            <veneer:PPresetRowView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type deportment:QPresetTrack}">
+            <CheckBox Style="{x:Null}" MinHeight="24" Margin="0,1" HorizontalAlignment="Stretch"
+                      Foreground="{DynamicResource PPigmentInk}" VerticalContentAlignment="Center"
+                      ToolTipService.ShowOnDisabled="True" FocusVisualStyle="{DynamicResource PTailorFocusFrame}"
+                      IsChecked="{Binding QPresetTrackSelection, Mode=OneWay}"
+                      IsEnabled="{Binding QPresetTrackAvailability}" ToolTip="{Binding QPresetTrackTip}"
+                      AutomationProperties.Name="{Binding QPresetTrackLabel}"
+                      AutomationProperties.HelpText="{Binding QPresetTrackTip, TargetNullValue=''}"
+                      Command="{Binding DataContext.QPresetTrackAction, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                      CommandParameter="{Binding}">
+                <TextBlock Text="{Binding QPresetTrackLabel}" TextWrapping="Wrap" FontSize="12">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Foreground" Value="{DynamicResource PPigmentInk}" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding QPresetTrackAvailability}" Value="False">
+                                    <Setter Property="Foreground" Value="{DynamicResource PPigmentDisabledBrush}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </CheckBox>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <ContentControl Style="{DynamicResource PTailorPanelFrame}"
+                    Background="{StaticResource PPresetSurface}"
+                    IsEnabled="{Binding QPresetAccess}"
+                    MouseLeftButtonDown="PPresetPanelHandle">
+        <Grid>
+                <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                <Border Grid.Row="0" Padding="12,10" BorderBrush="{DynamicResource PPigmentLine}"
+                        BorderThickness="0,0,0,1" Background="{StaticResource PPresetHeadSurface}"
+                        CornerRadius="9,9,0,0">
+                    <StackPanel>
+                        <TextBlock Text="{Binding QPresetTitle}" TextWrapping="Wrap" FontSize="12"
+                                   FontWeight="SemiBold" Foreground="{StaticResource PPresetTitleBrush}"
+                                   VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding QPresetNotice}" Margin="0,4,0,0" TextWrapping="Wrap" FontSize="12"
+                                   Foreground="{StaticResource PPresetTitleBrush}">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding QPresetNotice}" Value="">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+                <Grid Grid.Row="1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" /><RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" /><RowDefinition Height="Auto" MaxHeight="160" />
+                    </Grid.RowDefinitions>
+                    <ScrollViewer Grid.Row="0" Background="{DynamicResource PPigmentSurface}" ClipToBounds="True"
+                                  VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled"
+                                  FocusVisualStyle="{DynamicResource PTailorFocusFrame}">
+                        <ItemsControl x:Name="PPresetCardList" Focusable="False" ItemsSource="{Binding QPresetEntryList}"
+                                      MouseLeftButtonDown="PPresetPressHandle"
+                                      MouseMove="PPresetMoveHandle" MouseLeftButtonUp="PPresetReleaseHandle"
+                                      LostMouseCapture="PPresetCaptureHandle" />
+                    </ScrollViewer>
+                    <Grid Grid.Row="1" Margin="10,4,10,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Orientation="Horizontal">
+                            <Button Width="28" Height="26" Margin="0,0,2,0" IsEnabled="{Binding QPresetCreateAccess}"
+                                    ToolTip="{Binding QPresetCreateCaption}" ToolTipService.ShowOnDisabled="True"
+                                    AutomationProperties.Name="{Binding QPresetCreateCaption}"
+                                    Command="{Binding QPresetCreateAction}" Style="{DynamicResource PTailorPanelButton}">
+                                <Image Width="20" Height="20" Stretch="Uniform" Source="/Cadroue.Veneer;component/PAsset/PPanel/ExportPlus.png" />
+                            </Button>
+                            <Button Width="28" Height="26" Margin="0,0,2,0" IsEnabled="{Binding QPresetDeleteAccess}"
+                                    ToolTip="{Binding QPresetDeleteCaption}" ToolTipService.ShowOnDisabled="True"
+                                    AutomationProperties.Name="{Binding QPresetDeleteCaption}"
+                                    Command="{Binding QPresetDeleteAction}" Style="{DynamicResource PTailorPanelButton}">
+                                <Image Width="20" Height="20" Stretch="Uniform" Source="/Cadroue.Veneer;component/PAsset/PPanel/ExportMinus.png" />
+                            </Button>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button Width="28" Height="26" Margin="0,0,2,0" IsEnabled="{Binding QPresetConfigureAccess}"
+                                    ToolTip="{Binding QPresetConfigureCaption}" ToolTipService.ShowOnDisabled="True"
+                                    AutomationProperties.Name="{Binding QPresetConfigureCaption}"
+                                    Command="{Binding QPresetConfigureAction}" Style="{DynamicResource PTailorPanelButton}">
+                                <Image Width="20" Height="20" Stretch="Uniform" Source="/Cadroue.Veneer;component/PAsset/PPanel/ExportSetting.png" />
+                            </Button>
+                            <Button Width="28" Height="26" Margin="0,0,2,0" IsEnabled="{Binding QPresetExportAccess}"
+                                    ToolTip="{Binding QPresetExportCaption}" ToolTipService.ShowOnDisabled="True"
+                                    AutomationProperties.Name="{Binding QPresetExportCaption}"
+                                    Command="{Binding QPresetExportAction}" Style="{DynamicResource PTailorPanelButton}">
+                                <Image Width="20" Height="20" Stretch="Uniform" Source="/Cadroue.Veneer;component/PAsset/PPanel/ExportExport.png" />
+                            </Button>
+                            <Button Width="28" Height="26" Margin="0,0,2,0" IsEnabled="{Binding QPresetImportAccess}"
+                                    ToolTip="{Binding QPresetImportCaption}" ToolTipService.ShowOnDisabled="True"
+                                    AutomationProperties.Name="{Binding QPresetImportCaption}"
+                                    Command="{Binding QPresetImportAction}" Style="{DynamicResource PTailorPanelButton}">
+                                <Image Width="20" Height="20" Stretch="Uniform" Source="/Cadroue.Veneer;component/PAsset/PPanel/ExportImport.png" />
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                    <Border Grid.Row="2" Height="1" Background="{DynamicResource PPigmentLine}" Margin="0,8" />
+                    <ScrollViewer Grid.Row="3" MaxHeight="160" VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled"
+                                  FocusVisualStyle="{DynamicResource PTailorFocusFrame}">
+                        <Border Background="Transparent" Padding="10,4,10,10">
+                            <StackPanel>
+                            <TextBlock Text="{Binding QPresetSummaryCaption}" FontSize="12" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource PPigmentInk}" Margin="0,0,0,6" />
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="74" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <TextBlock Grid.Row="0" Margin="0,0,0,3" Text="{Binding QPresetWrapperCaption}" Style="{StaticResource PPresetCaptionStyle}" />
+                                <TextBlock Grid.Row="0" Grid.Column="1" Margin="0,0,0,3" Text="{Binding QPresetWrapper}" Style="{StaticResource PPresetValueStyle}" />
+                                <TextBlock Grid.Row="1" Margin="0,0,0,3" Text="{Binding QPresetPictureCaption}" Style="{StaticResource PPresetCaptionStyle}" />
+                                <TextBlock Grid.Row="1" Grid.Column="1" Margin="0,0,0,3" Text="{Binding QPresetPicture}" Style="{StaticResource PPresetValueStyle}" />
+                                <TextBlock Grid.Row="2" Margin="0,0,0,3" Text="{Binding QPresetSoundCaption}" Style="{StaticResource PPresetCaptionStyle}" />
+                                <TextBlock Grid.Row="2" Grid.Column="1" Margin="0,0,0,3" Text="{Binding QPresetSound}" Style="{StaticResource PPresetValueStyle}" />
+                                <TextBlock Grid.Row="3" Margin="0,0,0,3" Text="{Binding QPresetDestinationCaption}" Style="{StaticResource PPresetCaptionStyle}" />
+                                <TextBlock Grid.Row="3" Grid.Column="1" Margin="0,0,0,3" Text="{Binding QPresetDestination}" Style="{StaticResource PPresetValueStyle}" />
+                            </Grid>
+                            <Border Margin="0,8,0,0" Padding="0,8,0,0" BorderBrush="{DynamicResource PPigmentLine}" BorderThickness="0,1,0,0"
+                                    Visibility="{Binding QPresetTrackPresence, Converter={StaticResource PProgramVisibilityConverter}}">
+                                <StackPanel>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{Binding QPresetTrackCaption}" FontSize="12" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource PPigmentInk}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                        <Button Grid.Column="1" Margin="6,0,0,0" MinWidth="24" MinHeight="24" Height="Auto" Padding="8,2" FontSize="11"
+                                                Content="{Binding QPresetResetCaption}" ToolTip="{Binding QPresetResetTip}"
+                                                AutomationProperties.Name="{Binding QPresetResetCaption}" IsEnabled="{Binding QPresetResetAccess}"
+                                                Command="{Binding QPresetResetAction}" Style="{DynamicResource PTailorWhiteButton}" ToolTipService.ShowOnDisabled="True" />
+                                    </Grid>
+                                    <TextBlock Text="{Binding QPresetTrackState}" Margin="0,3,0,0" FontSize="11"
+                                               Foreground="{DynamicResource PPigmentSecondaryBrush}" TextWrapping="Wrap" />
+                                    <TextBlock Text="{Binding QPresetTrackNotice}" Margin="0,3,0,0" FontSize="11"
+                                               Foreground="{DynamicResource PPigmentError}" TextWrapping="Wrap">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding QPresetTrackNotice}" Value="">
+                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                    <ScrollViewer Margin="0,4,0,0" MaxHeight="140" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                                  AutomationProperties.Name="{Binding QPresetTrackCaption}" FocusVisualStyle="{DynamicResource PTailorFocusFrame}">
+                                        <ScrollViewer.Style>
+                                            <Style TargetType="ScrollViewer">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding QPresetTrackList.Count}" Value="0">
+                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ScrollViewer.Style>
+                                        <ItemsControl Focusable="False" ItemsSource="{Binding QPresetTrackList}" />
+                                    </ScrollViewer>
+                                    <TextBlock Text="{Binding QPresetTrackHint}" Margin="0,4,0,0" FontSize="11"
+                                               Foreground="{DynamicResource PPigmentSecondaryBrush}" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+                            </StackPanel>
+                        </Border>
+                    </ScrollViewer>
+                </Grid>
+        </Grid>
+    </ContentControl>
+</UserControl>

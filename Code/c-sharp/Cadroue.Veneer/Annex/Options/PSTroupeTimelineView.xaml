@@ -1,0 +1,206 @@
+<UserControl x:Class="Cadroue.Veneer.PSTroupeTimelineView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:deportment="clr-namespace:Cadroue.Deportment;assembly=Cadroue.Deportment"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=deportment:QTroupeEntrance}">
+    <UserControl.Resources>
+        <Style x:Key="PSTroupePaletteItem" TargetType="ListBoxItem">
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="FocusVisualStyle" Value="{DynamicResource PTailorFocusFrame}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" SharedSizeGroup="PSTroupePaletteRow" />
+                            </Grid.RowDefinitions>
+                            <Border x:Name="PSTroupePaletteCard"
+                                    Background="{DynamicResource PPigmentSurface}"
+                                    BorderBrush="{DynamicResource PPigmentLine}"
+                                    BorderThickness="1"
+                                    CornerRadius="10"
+                                    Padding="12,8,14,8"
+                                    Margin="0,0,0,6"
+                                    Cursor="Hand"
+                                    SnapsToDevicePixels="True">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding QTroupePaletteLabel}"
+                                               Width="92"
+                                               Foreground="{DynamicResource PPigmentInk}"
+                                               VerticalAlignment="Center" />
+                                    <ItemsControl ItemsSource="{Binding QTroupePaletteSwatch}"
+                                                  VerticalAlignment="Center"
+                                                  Focusable="False">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <StackPanel Orientation="Horizontal" />
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border Width="20" Height="20"
+                                                        CornerRadius="5"
+                                                        Margin="0,0,5,0"
+                                                        Background="{Binding}" />
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="PSTroupePaletteCard" Property="BorderBrush" Value="{DynamicResource PPigmentFocus}" />
+                                <Setter TargetName="PSTroupePaletteCard" Property="Background" Value="{DynamicResource PPigmentSoftBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="PSTroupePaletteCard" Property="BorderBrush" Value="{DynamicResource PPigmentFocus}" />
+                                <Setter TargetName="PSTroupePaletteCard" Property="BorderThickness" Value="2" />
+                                <Setter TargetName="PSTroupePaletteCard" Property="Background" Value="{DynamicResource PPigmentSoftBrush}" />
+                                <Setter TargetName="PSTroupePaletteCard" Property="Padding" Value="11,7,13,7" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PSTroupePaletteList" TargetType="ListBox">
+            <Setter Property="HorizontalAlignment" Value="Left" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+            <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Disabled" />
+            <Setter Property="ItemContainerStyle" Value="{StaticResource PSTroupePaletteItem}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBox">
+                        <ItemsPresenter />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <StackPanel>
+        <StackPanel Style="{DynamicResource PSCasementPlate}">
+            <TextBlock Text="{Binding QTroupePlate.QTroupeOrderPlate}" Style="{DynamicResource PSCasementPlateTitle}" />
+            <HeaderedContentControl Style="{DynamicResource PSCasementFieldRow}"
+                                    Header="{Binding QTroupeCaption.QTroupeOrderLabel}">
+                <ListBox Style="{DynamicResource PSCasementSegmentList}"
+                         ItemsSource="{Binding QTroupeOrderList}"
+                         DisplayMemberPath="QTroupeOptionLabel"
+                         SelectedValuePath="QTroupeOptionKey"
+                         SelectedValue="{Binding QTroupeTimelineOrder, Mode=TwoWay}" />
+            </HeaderedContentControl>
+        </StackPanel>
+
+        <StackPanel Style="{DynamicResource PSCasementPlate}">
+            <TextBlock Text="{Binding QTroupePlate.QTroupeSpacingPlate}" Style="{DynamicResource PSCasementPlateTitle}" />
+            <HeaderedContentControl Style="{DynamicResource PSCasementFieldRow}"
+                                    Header="{Binding QTroupeNotice.QTroupeMinimumLabel}">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Slider Style="{DynamicResource PSCasementSlider}" Minimum="1" Maximum="50"
+                            TickFrequency="1" IsSnapToTickEnabled="True"
+                            Value="{Binding QTroupeFramePixels, Mode=TwoWay}" />
+                    <TextBlock Text="{Binding QTroupePixelsValue}" Style="{DynamicResource PSCasementReadout}" />
+                </StackPanel>
+            </HeaderedContentControl>
+        </StackPanel>
+
+        <StackPanel Style="{DynamicResource PSCasementPlate}">
+            <TextBlock Text="{Binding QTroupePlate.QTroupeDelayPlate}" Style="{DynamicResource PSCasementPlateTitle}" />
+            <HeaderedContentControl Style="{DynamicResource PSCasementFieldRow}"
+                                    Header="{Binding QTroupeNotice.QTroupeDelayField}">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Slider Style="{DynamicResource PSCasementSlider}" Minimum="0" Maximum="5000"
+                            TickFrequency="100" IsSnapToTickEnabled="True"
+                            Value="{Binding QTroupeFrameDelay, Mode=TwoWay}" />
+                    <TextBlock Text="{Binding QTroupeDelayValue}" Style="{DynamicResource PSCasementReadout}" />
+                </StackPanel>
+            </HeaderedContentControl>
+            <TextBlock Text="{Binding QTroupeNotice.QTroupeDelayNotice}" Style="{DynamicResource PSCasementNotice}" />
+        </StackPanel>
+
+        <StackPanel Style="{DynamicResource PSCasementPlate}">
+            <TextBlock Text="{Binding QTroupePlate.QTroupeOverlapPlate}" Style="{DynamicResource PSCasementPlateTitle}" />
+            <HeaderedContentControl Style="{DynamicResource PSCasementFieldRow}"
+                                    Header="{Binding QTroupeNotice.QTroupeOverlapField}">
+                <CheckBox VerticalAlignment="Center"
+                          Content="{Binding QTroupeCaption.QTroupeOverlapLabel}"
+                          IsChecked="{Binding QTroupeOverlapAllowance, Mode=TwoWay}" />
+            </HeaderedContentControl>
+        </StackPanel>
+
+        <StackPanel Style="{DynamicResource PSCasementPlate}">
+            <TextBlock Text="{Binding QTroupePlate.QTroupeWavePlate}" Style="{DynamicResource PSCasementPlateTitle}" />
+            <HeaderedContentControl Style="{DynamicResource PSCasementFieldRow}"
+                                    Header="{Binding QTroupeNotice.QTroupeWaveField}">
+                <CheckBox VerticalAlignment="Center"
+                          Content="{Binding QTroupeCaption.QTroupeGraphLabel}"
+                          IsChecked="{Binding QTroupeWaveDefault, Mode=TwoWay}" />
+            </HeaderedContentControl>
+            <TextBlock Text="{Binding QTroupeNotice.QTroupeWaveNotice}" Style="{DynamicResource PSCasementNotice}" />
+        </StackPanel>
+
+        <StackPanel Style="{DynamicResource PSCasementPlate}">
+            <TextBlock Text="{Binding QTroupePlate.QTroupePalettePlate}" Style="{DynamicResource PSCasementPlateTitle}" />
+            <Grid Margin="0,0,0,9">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="{DynamicResource PSCasementLabelColumn}" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Top">
+                    <TextBlock Text="{Binding QTroupeCaption.QTroupePaletteLabel}"
+                               Foreground="{DynamicResource PPigmentSecondaryBrush}"
+                               Margin="0,8,0,8" />
+                    <StackPanel Orientation="Horizontal">
+                        <Button Style="{DynamicResource PSCasementIconButton}" Width="44" MinWidth="44" Height="40" Margin="0,0,6,0"
+                                Command="{Binding QTroupeImportAction}"
+                                ToolTip="{Binding QTroupeNotice.QTroupeLoadTip}"
+                                AutomationProperties.Name="{Binding QTroupeNotice.QTroupeLoadTip}"
+                                Content="{DynamicResource PSTroupeLoadIcon}" />
+                        <Button Style="{DynamicResource PSCasementIconButton}" Width="44" MinWidth="44" Height="40" Margin="0,0,6,0"
+                                Command="{Binding QTroupeExportAction}"
+                                ToolTip="{Binding QTroupeNotice.QTroupeSaveTip}"
+                                AutomationProperties.Name="{Binding QTroupeNotice.QTroupeSaveTip}"
+                                Content="{DynamicResource PSTroupeSaveIcon}" />
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Grid.IsSharedSizeScope="True">
+                    <ListBox Style="{StaticResource PSTroupePaletteList}"
+                             ItemsSource="{Binding QTroupePaletteList}"
+                             SelectedValuePath="QTroupePaletteKey"
+                             SelectedValue="{Binding QTroupeSectionPalette, Mode=TwoWay}" />
+                    <ItemsControl ItemsSource="{Binding QTroupePaletteList}" Focusable="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" SharedSizeGroup="PSTroupePaletteRow" />
+                                    </Grid.RowDefinitions>
+                                    <Button Style="{DynamicResource PSCasementMiniButton}"
+                                            Margin="8,0,0,6"
+                                            VerticalAlignment="Center"
+                                            Visibility="{Binding QTroupePaletteRemoval, Converter={StaticResource PProgramVisibilityConverter}}"
+                                            Content="{DynamicResource PSTroupeRemoveIcon}"
+                                            Command="{Binding DataContext.QTroupeRemoveAction, RelativeSource={RelativeSource AncestorType=Window}}"
+                                            CommandParameter="{Binding QTroupePaletteKey}"
+                                            ToolTip="{Binding QTroupePaletteTip}"
+                                            AutomationProperties.Name="{Binding QTroupePaletteTip}"
+                                            AutomationProperties.HelpText="{Binding QTroupePaletteLabel}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

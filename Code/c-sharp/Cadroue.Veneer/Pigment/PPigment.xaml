@@ -1,0 +1,38 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <BooleanToVisibilityConverter x:Key="PProgramVisibilityConverter" />
+    <SolidColorBrush x:Key="PPigmentInk" Color="#1D2A3D" />
+    <SolidColorBrush x:Key="PPigmentSecondaryBrush" Color="#626F83" />
+    <SolidColorBrush x:Key="PPigmentLine" Color="#D9DEE7" />
+    <SolidColorBrush x:Key="PPigmentSurface" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="PPigmentFocus" Color="#4C86F7" />
+    <SolidColorBrush x:Key="PPigmentPrimaryBrush" Color="#2C6CCE" />
+    <SolidColorBrush x:Key="PPigmentError" Color="#D03333" />
+    <SolidColorBrush x:Key="PPigmentDisabledBrush" Color="#9AA5B4" />
+    <SolidColorBrush x:Key="PPigmentSelection" Color="#DCE8F7" />
+    <SolidColorBrush x:Key="PPigmentHeading" Color="#26364A" />
+    <SolidColorBrush x:Key="PPigmentDarkInk" Color="#111827" />
+    <SolidColorBrush x:Key="PPigmentBandBrush" Color="#EAF2FC" />
+    <SolidColorBrush x:Key="PPigmentEdgeLine" Color="#C9D6E5" />
+    <SolidColorBrush x:Key="PPigmentPaleBrush" Color="#F8FAFC" />
+    <SolidColorBrush x:Key="PPigmentSoftBrush" Color="#F7F9FC" />
+    <SolidColorBrush x:Key="PPigmentHoverBrush" Color="#EEF4FC" />
+    <SolidColorBrush x:Key="PPigmentShadeBrush" Color="#E8EEF6" />
+    <SolidColorBrush x:Key="PPigmentAlertBrush" Color="#E81123" />
+    <SolidColorBrush x:Key="PPigmentHoverLine" Color="#D5E0ED" />
+    <SolidColorBrush x:Key="PPigmentSheenBrush" Color="#D3E1F2" />
+    <SolidColorBrush x:Key="PPigmentCaptionInk" Color="#2B3443" />
+    <SolidColorBrush x:Key="PPigmentFocusShade" Color="#2F6BDB" />
+    <SolidColorBrush x:Key="PPigmentMutedInk" Color="#566273" />
+    <SolidColorBrush x:Key="PPigmentMistBrush" Color="#F4F7FB" />
+    <SolidColorBrush x:Key="PPigmentPressBrush" Color="#F0F4FA" />
+    <SolidColorBrush x:Key="PPigmentPlateBrush" Color="#F0F3FA" />
+    <SolidColorBrush x:Key="PPigmentChosenBrush" Color="#EEF4FB" />
+    <SolidColorBrush x:Key="PPigmentIdleBrush" Color="#ECEFF4" />
+    <SolidColorBrush x:Key="PPigmentPlayBrush" Color="#2F9E64" />
+    <SolidColorBrush x:Key="PPigmentTrackBrush" Color="#E4E9F0" />
+    <SolidColorBrush x:Key="PPigmentFaultInk" Color="#8C1D1D" />
+    <SolidColorBrush x:Key="PPigmentConfirmBrush" Color="#B42318" />
+    <SolidColorBrush x:Key="PPigmentFaultBrush" Color="#FBE3E3" />
+    <SolidColorBrush x:Key="PPigmentShellShade" Color="#C2D4EA" />
+</ResourceDictionary>

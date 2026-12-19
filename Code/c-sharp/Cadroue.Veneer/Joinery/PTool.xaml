@@ -1,0 +1,10 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <FontFamily x:Key="PToolFont">Segoe UI</FontFamily>
+    <SolidColorBrush x:Key="PToolAlertBrush" Color="#B5521B" />
+    <sys:Double x:Key="PToolDimmedOpacity">0.4</sys:Double>
+    <sys:Double x:Key="PToolLabelWidth">80</sys:Double>
+    <sys:Double x:Key="PToolFieldHeight">26</sys:Double>
+    <sys:Double x:Key="PToolRowHeight">34</sys:Double>
+</ResourceDictionary>

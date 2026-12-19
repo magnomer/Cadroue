@@ -106,8 +106,7 @@ Steps can be enabled, disabled, reordered, inspected, and saved per file. A norm
 
 #### Convert and export
 
-- Smart, stream-copy, and re-encode modes for video, with independent copy, encode, and exclude choices for audio.
-- Keyframe-aware Smart cuts on Split jobs: compatible middle regions are copied while short boundary bridges are encoded and joined; edits, frame-rate changes, unsupported layouts, and unsuitable keyframe ranges safely fall back to a full encode.
+- Stream-copy and re-encode modes for video, with independent copy, encode, and exclude choices for audio.
 - Built-in container choices for MP4, Matroska, MOV, WebM, AVI, MPEG-TS, FLV, and Ogg, with codec choices constrained to compatible containers.
 - Video size, frame rate, pixel format, rate control, quality, and encoder-specific controls.
 - Output placement beside the source, in a subfolder or sibling folder, or in a custom location.
@@ -171,7 +170,6 @@ Steps can be enabled, disabled, reordered, inspected, and saved per file. A norm
 - Configure timeline strip order, keyframe spacing and scan delay, section overlap, and map/viewfinder placement.
 - Select, import, export, and remove JSON section-colour palettes.
 - Keep `.cad` records beside their media or centrally in the workspace.
-- Set the process priority (low, normal, or high) separately for FFmpeg encoding, keyframe search, and waveform scanning under **Options → Work**.
 - Confirmations and notices use Cadroue's own dialogs instead of the native Windows message box.
 - Inspect workspace use, clear completed work records, clear workspace records, and automatically remove old completed records while preserving scheduled and running work.
 
@@ -179,7 +177,7 @@ Steps can be enabled, disabled, reordered, inspected, and saved per file. A norm
 
 Cadroue separates **preview availability** from **FFmpeg processability**. A file may still be processable even when the preview engine cannot display it, and the interface reports these states separately.
 
-Flyleaf is the default preview engine. A local mpv runtime can be installed and selected under **Options → System**; mpv supports the Edit filter preview and processed/original audio switching. Play and Pause share one button; reaching the end of the media stops playback, and pressing Play again starts from the beginning. A locally built Flyleaf variant can also be installed to add contrast preview to Flyleaf. FFmpeg remains authoritative for exported output, so a preview may differ slightly from the final encode.
+Flyleaf is the default preview engine. mpv supports the Edit filter preview and processed/original audio switching. Play and Pause share one button; reaching the end of the media stops playback, and pressing Play again starts from the beginning. A locally built Flyleaf variant can also be installed to add contrast preview to Flyleaf. FFmpeg remains authoritative for exported output, so a preview may differ slightly from the final encode.
 
 Enabled edit and audio steps are compiled into ordered FFmpeg filter chains. Ordinary combinations are processed in a single FFmpeg export operation rather than being repeatedly rendered through separate intermediate files. Two-pass loudness normalization is the intentional exception because it performs an analysis pass before the final encode.
 
@@ -193,7 +191,6 @@ Every FFmpeg and FFprobe child process runs asynchronously under one owner and i
 
 - Windows 10 version 2004 / build 19041 or later
 - FFmpeg and FFprobe available on `PATH`
-- Alternatively, an FFmpeg folder selected under **Options → System**
 
 Published builds are self-contained and do not require a separately installed .NET runtime. FFmpeg and FFprobe are not bundled.
 
@@ -206,16 +203,15 @@ Published builds are self-contained and do not require a separately installed .N
 ### Getting started
 
 1. Launch Cadroue.
-2. Open **Options → System** and confirm the workspace and FFmpeg configuration.
-3. Create or select a Split, Edit, Fix, Audio, Convert, Merge, Funnel, or Worklist tab.
-4. Drop media files or folders into a tab's Files panel.
-5. Select a file to preview and configure the operation.
-6. Choose export settings or a saved preset where applicable.
-7. Use:
+2. Create or select a Split, Edit, Fix, Audio, Convert, Merge, Funnel, or Worklist tab.
+3. Drop media files or folders into a tab's Files panel.
+4. Select a file to preview and configure the operation.
+5. Choose export settings or a saved preset where applicable.
+6. Use:
    - **Add List** to queue the current work normally;
    - **Add All** to queue eligible loaded files or groups;
    - **Execute** to queue the current work at high priority.
-8. Open a Worklist tab and start processing, or enable automatic resume.
+7. Open a Worklist tab and start processing, or enable automatic resume.
 
 Audio-only files can be opened only in an Audio tab. A Funnel tab routes files but does not process media itself.
 
@@ -224,14 +220,14 @@ Audio-only files can be opened only in an Audio tab. A Funnel tab routes files b
 From the repository root, restore and build the solution with:
 
 ```shell
-dotnet build .\Cadroue.sln --configuration Release
+dotnet build .\Cadroue.slnx --configuration Release
 ```
 
 Run the application or test suite with:
 
 ```shell
 dotnet run --project .\src\Cadroue.UIVeneer\Cadroue.UIVeneer.csproj
-dotnet test .\Cadroue.sln
+.\scripts\Test.ps1
 ```
 
 Create a self-contained Windows publish with:
@@ -259,7 +255,9 @@ localization/
 └─ ko.json
 
 tests/
-├─ Cadroue.Tests/           Unit and integration tests, reaching production through one test facade
+├─ Cadroue.Tests.Interface/ The test facade: relays, fakes, and the test workspace
+├─ Cadroue.Tests.Engine/    Unit and integration tests of the engine, reaching production through the facade
+├─ Cadroue.Tests.Windows/   Deportment tests and their UI relays
 └─ Cadroue.Tests.Convention/ Roslyn-based naming, structure, comment, and UI-layer convention audits
 ```
 
@@ -305,7 +303,7 @@ Cadroue is built with:
 
 Cadroue is licensed under the [Mozilla Public License 2.0](https://www.mozilla.org/MPL/2.0/). The MPL-2.0 permits use, modification, and distribution, including in commercial software, while requiring source files derived from MPL-licensed files to remain available under the same license.
 
-Licenses and attribution for bundled libraries and assets, including Flyleaf and Phosphor Icons, are listed in [Third-Party Notices](THIRD-PARTY-NOTICES.md).
+Licenses and attribution for bundled libraries and assets, including Flyleaf, are listed in [Third-Party Notices](THIRD-PARTY-NOTICES.md).
 
 ---
 
@@ -392,8 +390,7 @@ Fix 탭은 재생 실패를 무조건 재인코딩으로 덮는 기능이 아닙
 
 #### 출력 규격 — Convert와 Export
 
-- 비디오는 스마트·스트림 복사·재인코딩 모드를, 오디오는 별도의 복사·인코딩·제외 선택을 제공합니다.
-- 분할 작업의 스마트 모드는 키프레임에 맞는 중간 구간을 복사하고 짧은 경계 구간만 인코딩해 결합합니다. 편집이나 프레임 레이트 변경이 있거나 스트림·키프레임 조건이 맞지 않으면 전체 구간 인코딩으로 안전하게 전환합니다.
+- 비디오는 스트림 복사·재인코딩 모드를, 오디오는 별도의 복사·인코딩·제외 선택을 제공합니다.
 - MP4, Matroska, MOV, WebM, AVI, MPEG-TS, FLV, Ogg 컨테이너를 기본으로 제공하고, 컨테이너와 호환되는 코덱만 선택할 수 있도록 제한합니다.
 - 해상도, 프레임 레이트, 픽셀 형식, 비트레이트·품질 제어 방식과 인코더별 옵션을 설정할 수 있습니다.
 - 오디오 샘플 레이트와 채널 수를 지정할 수 있으며, 세로·가로 영상 방향에 맞춰 해상도가 반응하도록 설정할 수 있습니다.
@@ -455,13 +452,13 @@ Cadroue에서는 한 탭에서 끝난 결과물을 다른 탭의 입력 파일�
 
 작업 공간에는 대기열 기록과 파일별 `.cad` 기록이 쌓입니다. 옵션 화면에서 사용량을 확인하고, 완료·실패 기록만 골라 정리하거나 작업 공간 기록을 비울 수 있습니다. 오래된 기록을 자동으로 삭제하도록 설정해 두어도 예약되었거나 실행 중인 작업은 정리 대상에서 제외됩니다.
 
-**옵션 → 작업**에서 FFmpeg 인코딩, 키프레임 검색, 파형 분석의 프로세스 우선순위를 각각 낮음·보통·높음으로 지정할 수 있습니다. 확인 창과 알림은 Windows 기본 메시지 상자 대신 Cadroue 전용 대화 상자로 표시됩니다.
+확인 창과 알림은 Windows 기본 메시지 상자 대신 Cadroue 전용 대화 상자로 표시됩니다.
 
 ### 미리보기의 책임 범위
 
 미리보기가 되지 않는 파일이라고 해서 반드시 FFmpeg 처리까지 불가능한 것은 아닙니다. Cadroue는 **화면에서 재생할 수 있는지**와 **FFmpeg로 작업할 수 있는지**를 별개의 상태로 판단해 표시합니다.
 
-기본 미리보기 엔진은 Flyleaf입니다. **옵션 → 시스템**에서 로컬 mpv 런타임을 설치해 두 번째 미리보기 엔진으로 선택할 수 있으며, mpv에서는 편집 필터 미리보기와 처리 전·후 오디오 전환을 지원합니다. 재생과 일시 정지는 하나의 버튼을 공유하며, 미디어 끝에 도달하면 재생이 멈추고 다시 재생하면 처음부터 시작합니다. 로컬 Flyleaf 빌드를 설치하면 Flyleaf에서도 대비 조정 미리보기를 추가로 사용할 수 있습니다. 다만 최종 출력은 항상 FFmpeg의 처리 결과를 기준으로 하므로, 미리보기와 완성 파일 사이에는 약간의 차이가 생길 수 있습니다.
+기본 미리보기 엔진은 Flyleaf입니다. mpv에서는 편집 필터 미리보기와 처리 전·후 오디오 전환을 지원합니다. 재생과 일시 정지는 하나의 버튼을 공유하며, 미디어 끝에 도달하면 재생이 멈추고 다시 재생하면 처음부터 시작합니다. 로컬 Flyleaf 빌드를 설치하면 Flyleaf에서도 대비 조정 미리보기를 추가로 사용할 수 있습니다. 다만 최종 출력은 항상 FFmpeg의 처리 결과를 기준으로 하므로, 미리보기와 완성 파일 사이에는 약간의 차이가 생길 수 있습니다.
 
 활성화된 편집 단계와 오디오 단계는 적용 순서에 맞춰 하나의 FFmpeg 필터 체인으로 구성됩니다. 보통의 조합은 중간 파일을 단계마다 다시 만드는 대신 한 번의 FFmpeg 출력 과정에서 함께 처리합니다. 2패스 라우드니스 정규화만은 먼저 분석한 뒤 최종 출력을 만들어야 하므로 의도적으로 두 번의 패스를 사용합니다.
 
@@ -475,7 +472,6 @@ Cadroue에서는 한 탭에서 끝난 결과물을 다른 탭의 입력 파일�
 
 - Windows 10 버전 2004 / 빌드 19041 이상
 - `PATH`에서 찾을 수 있는 FFmpeg와 FFprobe
-- 또는 **옵션 → 시스템**에서 직접 지정한 FFmpeg 폴더
 
 배포용 빌드는 자체 포함 방식이므로 .NET 런타임을 따로 설치할 필요가 없습니다. FFmpeg와 FFprobe는 Cadroue에 포함되어 있지 않습니다.
 
@@ -488,16 +484,15 @@ Cadroue에서는 한 탭에서 끝난 결과물을 다른 탭의 입력 파일�
 ### 권장 시작 순서
 
 1. Cadroue를 실행합니다.
-2. **옵션 → 시스템**에서 작업 공간과 FFmpeg 위치를 확인합니다.
-3. 필요한 분할, 편집, 복구, 오디오, 변환, 병합, 퍼널 또는 작업 목록 탭을 만들거나 선택합니다.
-4. 파일 패널에 미디어 파일이나 폴더를 끌어 놓습니다.
-5. 파일을 선택해 미리 본 뒤 필요한 작업을 설정합니다.
-6. 필요한 경우 출력 설정이나 저장된 프리셋을 선택합니다.
-7. 작업을 대기열에 넣습니다.
+2. 필요한 분할, 편집, 복구, 오디오, 변환, 병합, 퍼널 또는 작업 목록 탭을 만들거나 선택합니다.
+3. 파일 패널에 미디어 파일이나 폴더를 끌어 놓습니다.
+4. 파일을 선택해 미리 본 뒤 필요한 작업을 설정합니다.
+5. 필요한 경우 출력 설정이나 저장된 프리셋을 선택합니다.
+6. 작업을 대기열에 넣습니다.
    - **목록 추가(Add List)**: 현재 항목을 일반 우선순위로 추가합니다.
    - **모두 추가(Add All)**: 현재 탭에서 조건을 충족하는 파일이나 그룹을 한꺼번에 추가합니다.
    - **실행(Execute)**: 현재 항목을 높은 우선순위로 추가합니다.
-8. 작업 목록 탭에서 처리를 시작하거나 자동 재개를 켭니다.
+7. 작업 목록 탭에서 처리를 시작하거나 자동 재개를 켭니다.
 
 오디오만 들어 있는 파일은 오디오 탭에서만 열 수 있습니다. 퍼널 탭은 파일을 분류해 다른 탭으로 보낼 뿐, 자체적으로 인코딩이나 변환을 실행하지 않습니다.
 
@@ -506,14 +501,14 @@ Cadroue에서는 한 탭에서 끝난 결과물을 다른 탭의 입력 파일�
 저장소 루트에서 다음 명령으로 솔루션을 복원하고 빌드할 수 있습니다.
 
 ```shell
-dotnet build .\Cadroue.sln --configuration Release
+dotnet build .\Cadroue.slnx --configuration Release
 ```
 
 애플리케이션 실행과 테스트에는 다음 명령을 사용합니다.
 
 ```shell
 dotnet run --project .\src\Cadroue.UIVeneer\Cadroue.UIVeneer.csproj
-dotnet test .\Cadroue.sln
+.\scripts\Test.ps1
 ```
 
 자체 포함 Windows 배포본은 다음 명령으로 만들 수 있습니다.
@@ -541,7 +536,9 @@ localization/
 └─ ko.json
 
 tests/
-├─ Cadroue.Tests/           단위 테스트와 통합 테스트, 하나의 테스트 파사드를 통해 제품 코드에 접근
+├─ Cadroue.Tests.Interface/ 테스트 파사드: 릴레이, 가짜 객체, 테스트 작업 공간
+├─ Cadroue.Tests.Engine/    엔진 단위 테스트와 통합 테스트, 파사드를 통해 제품 코드에 접근
+├─ Cadroue.Tests.Windows/   Deportment 테스트와 UI 릴레이
 └─ Cadroue.Tests.Convention/ Roslyn 기반 명명·구조·주석·UI 계층 규칙 감사
 ```
 
@@ -587,4 +584,4 @@ Cadroue는 다음 기술을 사용합니다.
 
 Cadroue는 [Mozilla Public License 2.0](https://www.mozilla.org/MPL/2.0/)에 따라 배포됩니다. MPL-2.0은 상업용 소프트웨어를 포함한 사용, 수정 및 재배포를 허용하며, MPL 라이선스가 적용된 파일에서 파생된 소스 파일은 같은 라이선스로 공개하도록 요구합니다.
 
-Flyleaf와 Phosphor Icons를 포함하여 함께 배포되는 라이브러리 및 에셋의 라이선스와 저작자 표시는 [제3자 고지](THIRD-PARTY-NOTICES.md)에서 확인할 수 있습니다.
+Flyleaf를 포함하여 함께 배포되는 라이브러리 및 에셋의 라이선스와 저작자 표시는 [제3자 고지](THIRD-PARTY-NOTICES.md)에서 확인할 수 있습니다.

@@ -1,104 +1,6 @@
-# Build output
-[Bb]in/
-[Oo]bj/
-[Oo]ut/
-[Dd]ebug/
-[Pp]ublish/
-[Rr]elease/
-x64/
-x86/
-[Ww][Ii][Nn]32/
-[Aa][Rr][Mm]/
-[Aa][Rr][Mm]64/
-build/
-bld/
-artifacts/
-tmp/
-/temp/
-.verify-build/
-/run/
-
-# Published / packaged binaries
-*.appx
-*.appxbundle
-*.msix
-*.msixbundle
-
-# Visual Studio / Rider / VS Code
-.vs/
-.vscode/
-.idea/
-*.user
-*.suo
-*.userosscache
-*.sln.docstates
-*.userprefs
-*.rsuser
-
-# NuGet
-*.nupkg
-*.snupkg
-packages/
-!packages/build/
-project.lock.json
-project.fragment.lock.json
-
-# Test and coverage output
-[Tt]est[Rr]esult*/
-coverage/
-coverage*.json
-coverage*.xml
-*.coverage
-*.coveragexml
-
-# Logs, temporary files, and generated intermediates
-[Ll]og/
-[Ll]ogs/
-*.log
-*.tmp
-*.temp
-*.tmp_proj
-*_wpftmp.csproj
-*.cache
-*.dll
-*.exe
-*.pdb
-*.deps.json
-*.runtimeconfig.json
-*.ilk
-*.meta
-*.obj
-*.iobj
-*.ipdb
-*.pch
-__pycache__/
-*.py[cod]
-
-# OS metadata
-[Dd]esktop.ini
-Thumbs.db
-ehthumbs.db
-$RECYCLE.BIN/
-
-# Ignore all dot-prefixed directories at any depth
-**/.*/
-
-# Project-internal material
-/docs-internal/
-/docs-work/
-/snapshots/
-/import/
-
-# Local maintenance helper scripts
-/scripts
-
-# Temporary gitignore
-/docs/
-/sample/local/
-
-
-# graft's local graph cache — regenerable, not committed (run `graft build`).
-/graft/
+# Allowlist: everything is ignored unless a rule below keeps it, so a file a
+# tool generates stays untracked wherever it appears. A new kind of source or
+# settings file needs its own rule here.
 
 # Ignore root-level files and folders by default.
 /*
@@ -107,15 +9,39 @@ $RECYCLE.BIN/
 !/.gitignore
 !/.gitattributes
 !/.editorconfig
+!/.ignore
+!/.mcp.json
+!/.github/
+!/README.md
+!/LICENSE
+!/THIRD-PARTY-NOTICES.md
+!/NuGet.Config
 !/Directory.Build.props
 !/Directory.Build.comment.md
 !/Cadroue.slnx
-!/Cadroue.comment.md
 !/version.json
 !/version.comment.md
-!/assets/
-!/languages/
+!/Code/
 !/localization/
-!/src/
-!/tests/
-!/themes/
+!/presets/
+
+# Keep the Fix test media alone; local test videos stay untracked.
+!/sample/
+/sample/*
+!/sample/fix/
+
+# Always ignored, wherever they are; these rules come last so none is re-kept.
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+graft/
+[Bb]in/
+[Oo]bj/
+target/
+[Tt]est[Rr]esult*/
+*_wpftmp.csproj
+*.log
+*.tmp
+.vs/
+.vscode/
+*.user
+[Dd]esktop.ini
+Thumbs.db

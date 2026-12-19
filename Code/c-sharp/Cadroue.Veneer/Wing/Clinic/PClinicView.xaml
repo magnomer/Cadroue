@@ -1,0 +1,206 @@
+<UserControl x:Class="Cadroue.Veneer.PClinicView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:deportment="clr-namespace:Cadroue.Deportment;assembly=Cadroue.Deportment"
+             xmlns:veneer="clr-namespace:Cadroue.Veneer"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=deportment:QClinicEntrance}"
+             Style="{DynamicResource PTailorPanel}"
+             FocusVisualStyle="{DynamicResource PTailorFocusFrame}"
+             SnapsToDevicePixels="True">
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="PClinicShadeBrush" Color="#5A6778" />
+        <Style x:Key="PClinicPillStyle" TargetType="Border">
+            <Setter Property="HorizontalAlignment" Value="Left" />
+            <Setter Property="BorderBrush" Value="{DynamicResource PPigmentLine}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Background" Value="{DynamicResource PPigmentSurface}" />
+            <Setter Property="SnapsToDevicePixels" Value="True" />
+        </Style>
+    </UserControl.Resources>
+
+    <Expander Header="{Binding QClinicTitleLabel}">
+        <Expander.Style>
+            <Style TargetType="Expander" BasedOn="{StaticResource PTailorPanelShell}">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding QClinicCollapseState}" Value="True">
+                        <Setter Property="IsExpanded" Value="False" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </Expander.Style>
+        <Expander.Resources>
+            <DataTemplate x:Key="PTailorHideSlot">
+                <Button Style="{DynamicResource PTailorHideButton}"
+                        Command="{Binding QClinicMinimizeAction}"
+                        ToolTip="{Binding QClinicCaption.QClinicMinimizeHint}"
+                        AutomationProperties.Name="{Binding QClinicCaption.QClinicMinimizeHint}" />
+            </DataTemplate>
+            <DataTemplate x:Key="PTailorShowSlot">
+                <Button Style="{DynamicResource PTailorShowButton}"
+                        Command="{Binding QClinicMaximizeAction}"
+                        ToolTip="{Binding QClinicCaption.QClinicMaximizeHint}"
+                        AutomationProperties.Name="{Binding QClinicCaption.QClinicMaximizeHint}" />
+            </DataTemplate>
+        </Expander.Resources>
+        <DockPanel LastChildFill="True"
+                   TextElement.FontFamily="{DynamicResource PToolFont}"
+                   TextElement.FontSize="12">
+
+                    <veneer:PFrontageChooser DockPanel.Dock="Top" Margin="12,6,12,0" FontSize="13"
+                                             ItemsSource="{Binding QClinicStageList}"
+                                             DisplayMemberPath="QClinicStageLabel"
+                                             SelectedIndex="{Binding QClinicStageIndex, Mode=TwoWay}"
+                                             AutomationProperties.Name="{Binding QClinicCaption.QClinicHeaderTitle}" />
+
+                    <Border DockPanel.Dock="Bottom" Padding="12,6,12,8"
+                            BorderBrush="{DynamicResource PPigmentLine}" BorderThickness="0,1,0,0"
+                            Background="{DynamicResource PPigmentSurface}">
+                        <StackPanel>
+                            <ProgressBar Minimum="0" Maximum="1"
+                                         Value="{Binding QClinicScanValue}"
+                                         Visibility="{Binding QClinicScanState, Converter={StaticResource PProgramVisibilityConverter}}"
+                                         Style="{DynamicResource PLookoutBar}" />
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <CheckBox Grid.Column="0"
+                                          HorizontalAlignment="Left"
+                                          Content="{Binding QClinicPersistLabel}"
+                                          ToolTip="{Binding QClinicPersistHint}"
+                                          IsChecked="{Binding QClinicPersistState, Mode=OneWay}"
+                                          IsEnabled="{Binding QClinicActionPermit}"
+                                          Command="{Binding QClinicPersistAction}"
+                                          Foreground="{DynamicResource PPigmentMutedInk}"
+                                          VerticalAlignment="Center" VerticalContentAlignment="Center"
+                                          FocusVisualStyle="{DynamicResource PTailorFocusFrame}"
+                                          Style="{DynamicResource PTailorCheckmark}" />
+                                <Button Grid.Column="1" Height="28" MinWidth="90"
+                                        Content="{Binding QClinicProbeLabel}"
+                                        ToolTip="{Binding QClinicProbeHint}"
+                                        AutomationProperties.Name="{Binding QClinicProbeLabel}"
+                                        IsEnabled="{Binding QClinicProbePermit}"
+                                        Command="{Binding QClinicProbeAction}"
+                                        Visibility="{Binding QClinicProbeState, Converter={StaticResource PProgramVisibilityConverter}}"
+                                        VerticalAlignment="Center"
+                                        Style="{DynamicResource PTailorWhiteButton}" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel Margin="12,10,12,10">
+                            <CheckBox Margin="0,0,0,4" HorizontalAlignment="Left"
+                                      Content="{Binding QClinicApplyLabel}"
+                                      ToolTip="{Binding QClinicApplyHint}"
+                                      AutomationProperties.Name="{Binding QClinicApplyLabel}"
+                                      IsChecked="{Binding QClinicApplyState, Mode=OneWay}"
+                                      IsEnabled="{Binding QClinicActionPermit}"
+                                      Command="{Binding QClinicApplyAction}"
+                                      Foreground="{DynamicResource PPigmentMutedInk}"
+                                      VerticalContentAlignment="Center"
+                                      FocusVisualStyle="{DynamicResource PTailorFocusFrame}"
+                                      Style="{DynamicResource PTailorCheckmark}" />
+
+                            <Border Height="1" Background="{DynamicResource PPigmentLine}" Margin="0,10,0,10" />
+
+                            <TextBlock Text="{Binding QClinicCaption.QClinicEmptyNotice}"
+                                       Visibility="{Binding QClinicAbsenceState, Converter={StaticResource PProgramVisibilityConverter}}"
+                                       Foreground="{DynamicResource PPigmentSecondaryBrush}"
+                                       TextWrapping="Wrap" HorizontalAlignment="Center" TextAlignment="Center"
+                                       Margin="16,24,16,16" />
+
+                            <StackPanel Visibility="{Binding QClinicBodyState, Converter={StaticResource PProgramVisibilityConverter}}">
+                                <TextBlock Text="{Binding QClinicSimpleLabel}"
+                                           Foreground="{DynamicResource PPigmentMutedInk}"
+                                           TextWrapping="Wrap" Margin="0,0,0,8" />
+                                <TextBlock Text="{Binding QClinicTechnicalLabel}"
+                                           FontSize="11"
+                                           Foreground="{DynamicResource PPigmentSecondaryBrush}"
+                                           TextWrapping="Wrap" />
+                            </StackPanel>
+
+                            <StackPanel>
+                                <StackPanel.Style>
+                                    <Style TargetType="StackPanel">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding QClinicResultLabel}" Value="">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </StackPanel.Style>
+                                <Border Height="1" Background="{DynamicResource PPigmentLine}" Margin="0,10,0,10" />
+                                <TextBlock Text="{Binding QClinicCaption.QClinicResultHeader}"
+                                           FontWeight="SemiBold"
+                                           Foreground="{DynamicResource PPigmentHeading}" Margin="0,0,0,6" />
+                                <TextBox Text="{Binding QClinicResultLabel, Mode=OneWay}"
+                                         Foreground="{DynamicResource PPigmentSecondaryBrush}"
+                                         TextWrapping="Wrap" IsReadOnly="True"
+                                         BorderThickness="0" Background="Transparent" Padding="0" />
+                            </StackPanel>
+
+                            <StackPanel Visibility="{Binding QClinicSalvageState, Converter={StaticResource PProgramVisibilityConverter}}">
+                                <TextBlock Text="{Binding QClinicCaption.QClinicModeLabel}"
+                                           FontWeight="SemiBold"
+                                           Foreground="{DynamicResource PPigmentHeading}" Margin="0,12,0,6" />
+                                <Border Style="{StaticResource PClinicPillStyle}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <RadioButton GroupName="PClinicModeGroup"
+                                                     Content="{Binding QClinicCaption.QClinicRejoinLabel}"
+                                                     ToolTip="{Binding QClinicCaption.QClinicRejoinHint}"
+                                                     IsChecked="{Binding QClinicRejoinState, Mode=OneWay}"
+                                                     IsEnabled="{Binding QClinicActionPermit}"
+                                                     Command="{Binding QClinicRejoinAction}"
+                                                     FocusVisualStyle="{DynamicResource PTailorFocusFrame}"
+                                                     Style="{DynamicResource PJoineryLeadRadio}" />
+                                        <RadioButton GroupName="PClinicModeGroup"
+                                                     Content="{Binding QClinicCaption.QClinicSeparateLabel}"
+                                                     ToolTip="{Binding QClinicCaption.QClinicSeparateHint}"
+                                                     IsChecked="{Binding QClinicSeparateState, Mode=OneWay}"
+                                                     IsEnabled="{Binding QClinicActionPermit}"
+                                                     Command="{Binding QClinicSeparateAction}"
+                                                     FocusVisualStyle="{DynamicResource PTailorFocusFrame}"
+                                                     Style="{DynamicResource PJoineryTailRadio}" />
+                                    </StackPanel>
+                                </Border>
+
+                                <TextBlock Text="{Binding QClinicCaption.QClinicBasisLabel}"
+                                           FontWeight="SemiBold"
+                                           Foreground="{DynamicResource PPigmentHeading}" Margin="0,14,0,6" />
+                                <Border Style="{StaticResource PClinicPillStyle}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <RadioButton GroupName="PClinicBasisGroup"
+                                                     Content="{Binding QClinicCaption.QClinicSourceLabel}"
+                                                     ToolTip="{Binding QClinicCaption.QClinicSourceHint}"
+                                                     IsChecked="{Binding QClinicSourceState, Mode=OneWay}"
+                                                     IsEnabled="{Binding QClinicActionPermit}"
+                                                     Command="{Binding QClinicSourceAction}"
+                                                     FocusVisualStyle="{DynamicResource PTailorFocusFrame}"
+                                                     Style="{DynamicResource PJoineryLeadRadio}" />
+                                        <RadioButton GroupName="PClinicBasisGroup"
+                                                     Content="{Binding QClinicCaption.QClinicFixedLabel}"
+                                                     ToolTip="{Binding QClinicCaption.QClinicFixedHint}"
+                                                     IsChecked="{Binding QClinicFixedState, Mode=OneWay}"
+                                                     IsEnabled="{Binding QClinicFixedPermit}"
+                                                     Command="{Binding QClinicFixedAction}"
+                                                     FocusVisualStyle="{DynamicResource PTailorFocusFrame}"
+                                                     Style="{DynamicResource PJoineryTailRadio}" />
+                                    </StackPanel>
+                                </Border>
+
+                                <TextBlock Text="{Binding QClinicSalvageDescription}"
+                                           FontSize="11"
+                                           Foreground="{StaticResource PClinicShadeBrush}"
+                                           TextWrapping="Wrap" Margin="0,8,0,0" />
+                            </StackPanel>
+                        </StackPanel>
+                    </ScrollViewer>
+        </DockPanel>
+    </Expander>
+</UserControl>

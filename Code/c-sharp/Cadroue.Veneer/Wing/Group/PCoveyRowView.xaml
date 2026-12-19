@@ -1,0 +1,41 @@
+<UserControl x:Class="Cadroue.Veneer.PCoveyRowView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:deportment="clr-namespace:Cadroue.Deportment;assembly=Cadroue.Deportment"
+             xmlns:veneer="clr-namespace:Cadroue.Veneer"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=deportment:QCoveyRow}"
+             Focusable="False">
+
+    <Border x:Name="PCoveyRowFrame" Padding="20,4,8,4" Background="Transparent" Cursor="Hand"
+            Tag="{Binding DataContext, RelativeSource={RelativeSource AncestorType=veneer:PCoveyView}}"
+            MouseLeftButtonDown="PCoveyPressHandle">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Width="18" Margin="0,0,8,0"
+                       Text="{Binding QCoveyRowOrdinal}"
+                       FontFamily="{DynamicResource PToolFont}" FontSize="12" FontWeight="SemiBold"
+                       Foreground="{DynamicResource PPigmentSecondaryBrush}"
+                       TextAlignment="Center" VerticalAlignment="Center" />
+            <TextBlock Grid.Column="1" Text="{Binding QCoveyRowName}" ToolTip="{Binding QCoveyRowPath}"
+                       FontFamily="{DynamicResource PToolFont}" FontSize="12"
+                       Foreground="{DynamicResource PPigmentDarkInk}"
+                       VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+            <Button Grid.Column="2" Width="24" Height="24" Margin="6,0,0,0" VerticalAlignment="Center"
+                    Style="{DynamicResource PCoveyButtonStyle}"
+                    Command="{Binding DataContext.QCoveyRemoveAction, RelativeSource={RelativeSource AncestorType=veneer:PCoveyView}}"
+                    CommandParameter="{Binding}"
+                    ToolTip="{Binding DataContext.QCoveyCaption.QCoveyRowTip, RelativeSource={RelativeSource AncestorType=veneer:PCoveyView}}"
+                    AutomationProperties.Name="{Binding QCoveyRowRemoval}">
+                <Image Width="20" Height="20" Stretch="Uniform"
+                       Source="/Cadroue.Veneer;component/PAsset/PPanel/ExportMinus.png" />
+            </Button>
+        </Grid>
+    </Border>
+</UserControl>

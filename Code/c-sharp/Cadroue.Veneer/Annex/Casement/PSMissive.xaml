@@ -1,0 +1,97 @@
+<Window x:Class="Cadroue.Veneer.PSMissiveWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:deportment="clr-namespace:Cadroue.Deportment;assembly=Cadroue.Deportment"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance Type=deportment:QMissiveEntrance}"
+        Title="{Binding QMissiveTitle}"
+        WindowStartupLocation="CenterOwner"
+        Width="420"
+        SizeToContent="Height"
+        ShowInTaskbar="False"
+        RenderOptions.BitmapScalingMode="HighQuality">
+    <Window.Style>
+        <Style TargetType="Window" BasedOn="{StaticResource PSCasementFrame}">
+            <Setter Property="Background" Value="{DynamicResource PSCasementOrangeBrush}" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding QMissiveTone}"
+                             Value="{x:Static deportment:QMissiveTone.QMissiveAlertTone}">
+                    <Setter Property="Background" Value="{DynamicResource PSCasementRedBrush}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Style>
+    <Window.InputBindings>
+        <KeyBinding Gesture="Escape" Command="{Binding QMissiveCancelAction}" />
+    </Window.InputBindings>
+    <Grid>
+        <DockPanel Margin="{DynamicResource PSCasementHeadlineMargin}"
+                   Background="{DynamicResource PPigmentSurface}">
+            <StackPanel DockPanel.Dock="Bottom"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        Margin="12">
+                <Button Content="{Binding QMissiveCancelLabel}"
+                        AutomationProperties.Name="{Binding QMissiveCancelLabel}"
+                        Command="{Binding QMissiveCancelAction}"
+                        Style="{StaticResource PSCasementFooterButton}"
+                        Visibility="{Binding QMissiveCancelState, Converter={StaticResource PProgramVisibilityConverter}}" />
+                <Button Content="{Binding QMissiveConfirmLabel}"
+                        AutomationProperties.Name="{Binding QMissiveConfirmLabel}"
+                        Command="{Binding QMissiveConfirmAction}"
+                        IsDefault="{Binding QMissiveDefaultState}">
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource PSCasementFooterButton}">
+                            <Setter Property="Foreground" Value="{DynamicResource PPigmentConfirmBrush}" />
+                            <Setter Property="BorderBrush" Value="{DynamicResource PPigmentConfirmBrush}" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding QMissiveTone}"
+                                             Value="{x:Static deportment:QMissiveTone.QMissiveAlertTone}">
+                                    <Setter Property="Foreground" Value="{DynamicResource PPigmentAlertBrush}" />
+                                    <Setter Property="BorderBrush" Value="{DynamicResource PPigmentAlertBrush}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+            </StackPanel>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Image Width="28"
+                       Height="28"
+                       Stretch="Uniform"
+                       VerticalAlignment="Center"
+                       Margin="24,24,0,12">
+                    <Image.Style>
+                        <Style TargetType="Image">
+                            <Setter Property="Source"
+                                    Value="/Cadroue.Veneer;component/PAsset/PSDialog/SWarning.png" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding QMissiveTone}"
+                                             Value="{x:Static deportment:QMissiveTone.QMissiveAlertTone}">
+                                    <Setter Property="Source"
+                                            Value="/Cadroue.Veneer;component/PAsset/PSDialog/SAlert.png" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Image.Style>
+                </Image>
+                <TextBlock Grid.Column="1"
+                           FontSize="14"
+                           Foreground="{DynamicResource PPigmentInk}"
+                           TextWrapping="Wrap"
+                           VerticalAlignment="Center"
+                           Margin="16,24,24,12"
+                           Text="{Binding QMissiveBody}" />
+            </Grid>
+        </DockPanel>
+        <ContentControl VerticalAlignment="Top"
+                        Tag="{Binding QMissiveCancelAction}"
+                        Content="{StaticResource PSCasementHeadlineBand}" />
+    </Grid>
+</Window>

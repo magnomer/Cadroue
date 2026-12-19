@@ -1,0 +1,130 @@
+<Window x:Class="Cadroue.Veneer.PSLorgnetteWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:deportment="clr-namespace:Cadroue.Deportment;assembly=Cadroue.Deportment"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance Type=deportment:QLorgnetteEntrance}"
+        Title="{Binding QLorgnetteTitle}"
+        Width="720" Height="480" MinWidth="360" MinHeight="240"
+        Style="{DynamicResource PSCasementPaneFrame}"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource PPigmentBandBrush}">
+    <Window.Resources>
+        <SolidColorBrush x:Key="PSLorgnetteBodyBrush" Color="#000000" />
+        <Style x:Key="PSLorgnetteSegmentButton" TargetType="RadioButton" BasedOn="{StaticResource PJoineryRadio}">
+            <Setter Property="Height" Value="24" />
+            <Setter Property="MinWidth" Value="52" />
+            <Setter Property="Padding" Value="10,0,10,0" />
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="KeyboardNavigation.AcceptsReturn" Value="True" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="4"
+                                BorderThickness="2" BorderBrush="Transparent">
+                            <Grid>
+                                <ContentPresenter Margin="{TemplateBinding Padding}"
+                                                  HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                <Border x:Name="PSLorgnetteSelection" Height="2" Margin="6,0"
+                                        VerticalAlignment="Bottom" Background="{TemplateBinding Foreground}"
+                                        Visibility="Collapsed" />
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter Property="Background" Value="{DynamicResource PPigmentSheenBrush}" />
+                                <Setter TargetName="PSLorgnetteSelection" Property="Visibility" Value="Visible" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="{DynamicResource PPigmentHoverBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="{DynamicResource PPigmentSelection}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Window.InputBindings>
+        <KeyBinding Gesture="Escape" Command="{Binding QLorgnetteCloseAction}" />
+    </Window.InputBindings>
+
+    <Grid Background="{DynamicResource PPigmentBandBrush}">
+        <DockPanel Margin="{DynamicResource PSCasementHeadlineMargin}"
+                   Background="{StaticResource PSLorgnetteBodyBrush}">
+            <Grid DockPanel.Dock="Bottom" MinHeight="48"
+                  Background="{DynamicResource PPigmentBandBrush}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Button Grid.Column="1" Width="36" Height="36"
+                        HorizontalAlignment="Center" VerticalAlignment="Center"
+                        Style="{DynamicResource PTailorPanelButton}"
+                        Command="{Binding QLorgnettePlayAction}"
+                        ToolTip="{Binding QLorgnettePlayTip}"
+                        AutomationProperties.Name="{Binding QLorgnettePlayTip}">
+                    <Grid Width="22" Height="22" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <Viewbox Width="22" Height="22" Stretch="Uniform">
+                            <Viewbox.Style>
+                                <Style TargetType="Viewbox">
+                                    <Setter Property="Visibility" Value="Visible" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding QLorgnettePlaying}" Value="True">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Viewbox.Style>
+                            <Canvas Width="256" Height="256">
+                                <Path Data="M72,39.88V216.12a8,8,0,0,0,12.15,6.69l144.08-88.12a7.82,7.82,0,0,0,0-13.38L84.15,33.19A8,8,0,0,0,72,39.88Z"
+                                      Stroke="{DynamicResource PPigmentPlayBrush}" StrokeThickness="16"
+                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
+                            </Canvas>
+                        </Viewbox>
+                        <Viewbox Width="22" Height="22" Stretch="Uniform" Visibility="{Binding QLorgnettePlaying, Converter={StaticResource PProgramVisibilityConverter}}">
+                            <Canvas Width="256" Height="256">
+                                <Rectangle Canvas.Left="48" Canvas.Top="40" Width="56" Height="176"
+                                           RadiusX="8" RadiusY="8"
+                                           Stroke="{DynamicResource PPigmentInk}" StrokeThickness="16"
+                                           StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
+                                <Rectangle Canvas.Left="152" Canvas.Top="40" Width="56" Height="176"
+                                           RadiusX="8" RadiusY="8"
+                                           Stroke="{DynamicResource PPigmentInk}" StrokeThickness="16"
+                                           StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
+                            </Canvas>
+                        </Viewbox>
+                    </Grid>
+                </Button>
+
+                <Border Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,4,12,4"
+                        BorderBrush="{DynamicResource PPigmentLine}" BorderThickness="1" CornerRadius="6">
+                    <WrapPanel Orientation="Horizontal">
+                        <RadioButton Style="{StaticResource PSLorgnetteSegmentButton}"
+                                     Content="{Binding QLorgnetteOffLabel}"
+                                     IsChecked="{Binding QLorgnetteOffState, Mode=TwoWay}" />
+                        <RadioButton Style="{StaticResource PSLorgnetteSegmentButton}"
+                                     Content="{Binding QLorgnetteOwnerLabel}"
+                                     IsChecked="{Binding QLorgnetteOwnerState, Mode=TwoWay}" />
+                        <RadioButton Style="{StaticResource PSLorgnetteSegmentButton}"
+                                     Content="{Binding QLorgnetteTopLabel}"
+                                     IsChecked="{Binding QLorgnetteTopState, Mode=TwoWay}" />
+                    </WrapPanel>
+                </Border>
+            </Grid>
+
+            <ContentPresenter Content="{Binding QLorgnetteHost}" ClipToBounds="True" />
+        </DockPanel>
+        <ContentControl Content="{StaticResource PSCasementHeadlineBand}"
+                        Tag="{Binding QLorgnetteCloseAction}"
+                        VerticalAlignment="Top" />
+    </Grid>
+</Window>

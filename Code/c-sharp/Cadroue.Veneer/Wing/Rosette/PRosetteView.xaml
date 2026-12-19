@@ -1,0 +1,44 @@
+<UserControl x:Class="Cadroue.Veneer.PRosetteView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:deportment="clr-namespace:Cadroue.Deportment;assembly=Cadroue.Deportment"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=deportment:QRosetteEntrance}">
+    <StackPanel HorizontalAlignment="Center" Margin="0,0,0,8">
+        <Canvas x:Name="PRosetteWheel"
+                Width="120"
+                Height="120"
+                Background="Transparent"
+                Cursor="Cross"
+                Focusable="True"
+                AutomationProperties.Name="{Binding QRosetteWheelCaption}"
+                MouseLeftButtonDown="PRosetteWheelStart"
+                MouseMove="PRosetteWheelMove"
+                MouseLeftButtonUp="PRosetteWheelRelease"
+                LostMouseCapture="PRosetteWheelCancel">
+            <Image Width="120"
+                   Height="120"
+                   Source="{Binding QRosetteWheelImage}"
+                   IsHitTestVisible="False" />
+            <Ellipse Width="11"
+                     Height="11"
+                     StrokeThickness="2"
+                     Fill="Transparent"
+                     Stroke="{DynamicResource PPigmentSurface}"
+                     IsHitTestVisible="False"
+                     Canvas.Left="{Binding QRosetteDotAbscissa}"
+                     Canvas.Top="{Binding QRosetteDotOrdinate}"
+                     Visibility="{Binding QRosetteDotPresence, Converter={StaticResource PProgramVisibilityConverter}}">
+                <Ellipse.Effect>
+                    <DropShadowEffect Color="Black" BlurRadius="2" ShadowDepth="0" Opacity="0.8" />
+                </Ellipse.Effect>
+            </Ellipse>
+        </Canvas>
+        <Slider Minimum="0" Maximum="1" Width="120"
+                Value="{Binding QRosetteBrightness, Mode=TwoWay}"
+                AutomationProperties.Name="{Binding QRosetteBrightnessCaption}"
+                HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,6,0,0" />
+    </StackPanel>
+</UserControl>

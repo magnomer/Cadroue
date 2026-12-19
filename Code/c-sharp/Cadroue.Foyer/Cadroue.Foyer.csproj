@@ -1,0 +1,97 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <PublishAot>true</PublishAot>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>Cadroue.Foyer</AssemblyName>
+    <Product>Cadroue</Product>
+    <RootNamespace>Cadroue.Foyer</RootNamespace>
+    <ApplicationIcon>..\Cadroue.Veneer\PAsset\PProgram\PProgramIcon.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FoyerMedium Include="Cadroue.Overture.exe" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="..\..\..\THIRD-PARTY-NOTICES.md" Link="THIRD-PARTY-NOTICES.md">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </Content>
+    <Content Include="..\..\..\LICENSE" Link="LICENSE.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </Content>
+  </ItemGroup>
+
+  <Target Name="FoyerAppHostName" AfterTargets="_ComputeNETCoreBuildOutputFiles"
+          Condition="'$(AppHostIntermediatePath)' != ''">
+    <ItemGroup>
+      <None Update="$(AppHostIntermediatePath)" Link="$(Product).exe" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="FoyerPublishAppHostName" AfterTargets="ComputeResolvedFilesToPublishList"
+          Condition="'$(PublishSingleFile)' != 'true' and '$(UseAppHost)' == 'true'">
+    <ItemGroup>
+      <ResolvedFileToPublish Update="@(ResolvedFileToPublish)"
+                             Condition="'%(ResolvedFileToPublish.RelativePath)' == '$(AssemblyName).exe'"
+                             RelativePath="$(Product).exe" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="FoyerPublishSingleFileName" AfterTargets="CopyFilesToPublishDirectory"
+          Condition="'$(PublishSingleFile)' == 'true' and Exists('$(PublishDir)$(AssemblyName).exe')">
+    <Move SourceFiles="$(PublishDir)$(AssemblyName).exe"
+          DestinationFiles="$(PublishDir)$(Product).exe"
+          OverwriteReadOnlyFiles="true" />
+  </Target>
+
+  <Target Name="FoyerPublishAotName" AfterTargets="CopyNativeBinary"
+          Condition="'$(PublishAot)' == 'true' and Exists('$(PublishDir)$(AssemblyName).exe')">
+    <Move SourceFiles="$(PublishDir)$(AssemblyName).exe"
+          DestinationFiles="$(PublishDir)$(Product).exe"
+          OverwriteReadOnlyFiles="true" />
+  </Target>
+
+  <Target Name="FoyerRunAppHostName" AfterTargets="ComputeRunArguments"
+          Condition="'$(UseAppHost)' == 'true'">
+    <PropertyGroup>
+      <RunCommand>$(TargetDir)$(Product).exe</RunCommand>
+    </PropertyGroup>
+  </Target>
+
+  <Target Name="FoyerStartPlace" AfterTargets="Build">
+    <MSBuild Projects="..\Cadroue.Overture\Cadroue.Overture.csproj" Targets="Restore"
+             RemoveProperties="PublishSingleFile;PublishAot;IncludeNativeLibrariesForSelfExtract"
+             Properties="FoyerRestore=1;Configuration=$(Configuration);RuntimeIdentifier=$(RuntimeIdentifier);SelfContained=$(SelfContained);PublishDir=$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(OutDir)'))" />
+    <MSBuild Projects="..\Cadroue.Overture\Cadroue.Overture.csproj" Targets="Publish"
+             RemoveProperties="PublishSingleFile;PublishAot;IncludeNativeLibrariesForSelfExtract"
+             Properties="Configuration=$(Configuration);RuntimeIdentifier=$(RuntimeIdentifier);SelfContained=$(SelfContained);PublishDir=$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(OutDir)'))" />
+    <WriteLinesToFile File="$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(OutDir)'))Cadroue.media.txt"
+                      Lines="@(FoyerMedium)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+  </Target>
+
+  <Target Name="FoyerStartPublish" AfterTargets="Publish">
+    <MSBuild Projects="..\Cadroue.Overture\Cadroue.Overture.csproj" Targets="Restore"
+             RemoveProperties="PublishSingleFile;PublishAot;IncludeNativeLibrariesForSelfExtract"
+             Properties="FoyerRestore=1;Configuration=$(Configuration);RuntimeIdentifier=$(RuntimeIdentifier);SelfContained=$(SelfContained);PublishDir=$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(PublishDir)'))" />
+    <MSBuild Projects="..\Cadroue.Overture\Cadroue.Overture.csproj" Targets="Publish"
+             RemoveProperties="PublishSingleFile;PublishAot;IncludeNativeLibrariesForSelfExtract"
+             Properties="Configuration=$(Configuration);RuntimeIdentifier=$(RuntimeIdentifier);SelfContained=$(SelfContained);PublishDir=$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(PublishDir)'))" />
+    <WriteLinesToFile File="$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(PublishDir)'))Cadroue.media.txt"
+                      Lines="@(FoyerMedium)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+  </Target>
+
+</Project>

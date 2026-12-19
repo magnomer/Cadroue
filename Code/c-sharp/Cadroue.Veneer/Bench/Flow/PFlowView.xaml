@@ -1,0 +1,49 @@
+<UserControl x:Class="Cadroue.Veneer.PFlowView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:deportment="clr-namespace:Cadroue.Deportment;assembly=Cadroue.Deportment"
+             xmlns:veneer="clr-namespace:Cadroue.Veneer"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=deportment:QFlowEntrance}">
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="PFlowSurface" Color="#F3F3F3" />
+        <SolidColorBrush x:Key="PFlowLabelBrush" Color="#4A4A4A" />
+        <SolidColorBrush x:Key="PFlowWaveBrush" Color="#8C9BAD" />
+    </UserControl.Resources>
+
+    <DockPanel x:Name="PFlowBand" LastChildFill="True"
+               Height="{Binding QFlowBandHeight}" MinHeight="180"
+               Background="{StaticResource PFlowSurface}">
+        <Thumb x:Name="PFlowDivider" DockPanel.Dock="Top" Height="8" Cursor="SizeNS" Focusable="True"
+               AutomationProperties.Name="{Binding QFlowDividerName}"
+               DragDelta="PFlowDragHandle"
+               KeyDown="PFlowKeyHandle">
+            <Thumb.Template>
+                <ControlTemplate TargetType="Thumb">
+                    <Border Background="{StaticResource PFlowSurface}" />
+                </ControlTemplate>
+            </Thumb.Template>
+        </Thumb>
+        <TextBlock x:Name="PFlowNoticeLabel" DockPanel.Dock="Bottom" Margin="8,0,8,8" MinHeight="16"
+                   Text="{Binding QFlowNoticeWording, NotifyOnTargetUpdated=True}"
+                   TargetUpdated="PFlowNoticeHandle"
+                   FontSize="12" AutomationProperties.LiveSetting="Polite"
+                   Foreground="{StaticResource PFlowLabelBrush}"
+                   HorizontalAlignment="Left" VerticalAlignment="Center"
+                   TextTrimming="CharacterEllipsis">
+            <TextBlock.Style>
+                <Style TargetType="TextBlock">
+                    <Setter Property="Visibility" Value="Visible" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding QFlowNoticeWording}" Value="">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </TextBlock.Style>
+        </TextBlock>
+        <veneer:PVernierView DataContext="{Binding Parent.DataContext.QDeckingVernier, RelativeSource={RelativeSource AncestorType=UserControl}}" />
+    </DockPanel>
+</UserControl>

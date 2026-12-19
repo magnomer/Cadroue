@@ -1,0 +1,17 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+license = "MPL-2.0"
+publish = false
+
+[workspace.dependencies]
+cadroue-domain = { path = "crates/cadroue-domain" }
+cadroue-application = { path = "crates/cadroue-application" }
+cadroue-workbench = { path = "crates/cadroue-workbench" }
+cadroue-conduct = { path = "crates/cadroue-conduct" }
+cadroue-infrastructure = { path = "crates/cadroue-infrastructure" }
+cadroue-infrastructure-windows = { path = "crates/cadroue-infrastructure-windows" }

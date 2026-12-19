@@ -1,0 +1,124 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <sys:Double x:Key="PSCasementIconSize">17</sys:Double>
+    <sys:Double x:Key="PSCasementSheetFont">13</sys:Double>
+    <Thickness x:Key="PSCasementSheetMargin">28,12,144,0</Thickness>
+    <Thickness x:Key="PSCasementOverlapMargin">0,-2,0,0</Thickness>
+
+    <Style x:Key="PSCasementSheetIcon" TargetType="Image">
+        <Setter Property="Width" Value="{DynamicResource PSCasementIconSize}" />
+        <Setter Property="Height" Value="{DynamicResource PSCasementIconSize}" />
+        <Setter Property="Stretch" Value="Uniform" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="0,0,10,0" />
+        <Setter Property="RenderOptions.BitmapScalingMode" Value="HighQuality" />
+    </Style>
+
+    <Style x:Key="PSCasementSheetItem" TargetType="TabItem">
+        <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True" />
+        <Setter Property="Height" Value="42" />
+        <Setter Property="Padding" Value="11,0,8,0" />
+        <Setter Property="FocusVisualStyle" Value="{DynamicResource PTailorFocusFrame}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TabItem">
+                    <Grid ClipToBounds="False">
+                        <Border x:Name="PSCasementSheetFrame"
+                                Height="42"
+                                MinWidth="{TemplateBinding MinWidth}"
+                                Padding="11,0,8,0"
+                                Cursor="Hand"
+                                Background="Transparent"
+                                BorderBrush="Transparent"
+                                BorderThickness="1"
+                                CornerRadius="9,9,0,0">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="9" />
+                                    <RowDefinition Height="22" />
+                                    <RowDefinition Height="11" />
+                                </Grid.RowDefinitions>
+                                <StackPanel x:Name="PSCasementSheetHeader"
+                                            Grid.Row="1"
+                                            Orientation="Horizontal"
+                                            TextElement.Foreground="{DynamicResource PPigmentCaptionInk}"
+                                            TextElement.FontSize="{DynamicResource PSCasementSheetFont}"
+                                            VerticalAlignment="Top"
+                                            HorizontalAlignment="Left"
+                                            Margin="0,1,0,0">
+                                    <Image Style="{DynamicResource PSCasementSheetIcon}"
+                                           Source="{DynamicResource PSCasementSheetGlyph}" />
+                                    <TextBlock Text="{TemplateBinding Header}" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                        <Border x:Name="PSCasementSheetSeparator"
+                                Width="1"
+                                Height="16"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                Margin="0,0,1,0"
+                                Background="{DynamicResource PPigmentEdgeLine}"
+                                IsHitTestVisible="False"
+                                Visibility="Collapsed" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Value="True">
+                            <Setter TargetName="PSCasementSheetSeparator" Property="Visibility" Value="Visible" />
+                        </DataTrigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="PSCasementSheetFrame" Property="Background" Value="{DynamicResource PPigmentHoverBrush}" />
+                            <Setter TargetName="PSCasementSheetFrame" Property="BorderBrush" Value="{DynamicResource PPigmentHoverLine}" />
+                            <Setter TargetName="PSCasementSheetSeparator" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="PSCasementSheetFrame" Property="Background" Value="{DynamicResource PPigmentSurface}" />
+                            <Setter TargetName="PSCasementSheetFrame" Property="BorderBrush" Value="{DynamicResource PPigmentEdgeLine}" />
+                            <Setter TargetName="PSCasementSheetFrame" Property="BorderThickness" Value="1,1,1,0" />
+                            <Setter TargetName="PSCasementSheetHeader" Property="TextElement.Foreground" Value="{DynamicResource PPigmentDarkInk}" />
+                            <Setter TargetName="PSCasementSheetHeader" Property="TextElement.FontWeight" Value="SemiBold" />
+                            <Setter TargetName="PSCasementSheetSeparator" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="PSCasementSheetControl" TargetType="TabControl">
+        <Setter Property="Background" Value="{DynamicResource PPigmentSurface}" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="ItemContainerStyle" Value="{DynamicResource PSCasementSheetItem}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TabControl">
+                    <Grid Background="{DynamicResource PPigmentSelection}" ClipToBounds="False">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="{DynamicResource PSCasementBandRow}" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <Border Grid.Row="0" Background="{DynamicResource PPigmentBandBrush}" />
+                        <TabPanel Grid.Row="0"
+                                  IsItemsHost="True"
+                                  Margin="{DynamicResource PSCasementSheetMargin}"
+                                  Panel.ZIndex="2"
+                                  Background="Transparent"
+                                  ClipToBounds="False" />
+                        <Border Grid.Row="1"
+                                Margin="{DynamicResource PSCasementOverlapMargin}"
+                                Panel.ZIndex="0"
+                                Background="{DynamicResource PPigmentSurface}">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto"
+                                          HorizontalScrollBarVisibility="Disabled"
+                                          Margin="18">
+                                <ContentPresenter ContentSource="SelectedContent" />
+                            </ScrollViewer>
+                        </Border>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

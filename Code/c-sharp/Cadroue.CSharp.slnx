@@ -1,0 +1,10 @@
+<Solution>
+  <Project Path="Cadroue.Deportment/Cadroue.Deportment.csproj" />
+  <Project Path="Cadroue.Veneer/Cadroue.Veneer.csproj" />
+  <Project Path="Cadroue.Reception/Cadroue.Reception.csproj" />
+  <Project Path="Cadroue.Deportment.Capsule/Cadroue.Deportment.Capsule.csproj" />
+  <Project Path="Cadroue.Overture/Cadroue.Overture.csproj" />
+  <Project Path="Cadroue.Foyer/Cadroue.Foyer.csproj">
+    <BuildDependency Project="Cadroue.Overture/Cadroue.Overture.csproj" />
+  </Project>
+</Solution>

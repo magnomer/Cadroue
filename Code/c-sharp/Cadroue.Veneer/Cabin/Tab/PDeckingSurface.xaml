@@ -1,0 +1,127 @@
+<UserControl x:Class="Cadroue.Veneer.PDeckingSurface"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:deportment="clr-namespace:Cadroue.Deportment;assembly=Cadroue.Deportment"
+             xmlns:veneer="clr-namespace:Cadroue.Veneer"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=deportment:QDeckingEntrance}"
+             Loaded="PDeckingLoadHandle"
+             Unloaded="PDeckingUnloadHandle">
+    <UserControl.Resources>
+        <Style x:Key="PDeckingDividerThumb" TargetType="Thumb">
+            <Setter Property="Cursor" Value="SizeWE" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Thumb">
+                        <Border Background="{TemplateBinding Background}" />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid ClipToBounds="True" HorizontalAlignment="Stretch">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition x:Name="PDeckingFileColumn" Width="{Binding QDeckingColumnList[0].QDeckingColumnWidth}" MinWidth="{Binding QDeckingColumnList[0].QDeckingColumnMinimum}" />
+            <ColumnDefinition x:Name="PDeckingFileGutter" Width="{Binding QDeckingColumnList[1].QDeckingColumnWidth}" MinWidth="{Binding QDeckingColumnList[1].QDeckingColumnMinimum}" />
+            <ColumnDefinition x:Name="PDeckingSectionColumn" Width="{Binding QDeckingColumnList[2].QDeckingColumnWidth}" MinWidth="{Binding QDeckingColumnList[2].QDeckingColumnMinimum}" />
+            <ColumnDefinition x:Name="PDeckingSectionGutter" Width="{Binding QDeckingColumnList[3].QDeckingColumnWidth}" MinWidth="{Binding QDeckingColumnList[3].QDeckingColumnMinimum}" />
+            <ColumnDefinition x:Name="PDeckingStageColumn" Width="{Binding QDeckingColumnList[4].QDeckingColumnWidth}" MinWidth="{Binding QDeckingColumnList[4].QDeckingColumnMinimum}" />
+            <ColumnDefinition x:Name="PDeckingStageGutter" Width="{Binding QDeckingColumnList[5].QDeckingColumnWidth}" MinWidth="{Binding QDeckingColumnList[5].QDeckingColumnMinimum}" />
+            <ColumnDefinition x:Name="PDeckingMiddleColumn" Width="{Binding QDeckingColumnList[6].QDeckingColumnWidth}" MinWidth="{Binding QDeckingColumnList[6].QDeckingColumnMinimum}" />
+            <ColumnDefinition x:Name="PDeckingMiddleGutter" Width="{Binding QDeckingColumnList[7].QDeckingColumnWidth}" MinWidth="{Binding QDeckingColumnList[7].QDeckingColumnMinimum}" />
+            <ColumnDefinition x:Name="PDeckingViewerColumn" Width="{Binding QDeckingColumnList[8].QDeckingColumnWidth}" MinWidth="{Binding QDeckingColumnList[8].QDeckingColumnMinimum}" />
+            <ColumnDefinition x:Name="PDeckingViewerGutter" Width="{Binding QDeckingColumnList[9].QDeckingColumnWidth}" MinWidth="{Binding QDeckingColumnList[9].QDeckingColumnMinimum}" />
+            <ColumnDefinition x:Name="PDeckingExportColumn" Width="{Binding QDeckingColumnList[10].QDeckingColumnWidth}" MinWidth="{Binding QDeckingColumnList[10].QDeckingColumnMinimum}" />
+        </Grid.ColumnDefinitions>
+        <veneer:PLadingView Grid.Column="0" DataContext="{Binding QDeckingLading}" />
+        <Thumb Grid.Column="1" Style="{StaticResource PDeckingDividerThumb}"
+               Visibility="{Binding QDeckingFileGutter, Converter={StaticResource PProgramVisibilityConverter}}"
+               DragDelta="PDeckingFileMove" />
+        <veneer:PLadderView Grid.Column="2" DataContext="{Binding QDeckingLadder}">
+            <veneer:PLadderView.Visibility>
+                <Binding Path="DataContext.QDeckingSectionState"
+                         RelativeSource="{RelativeSource AncestorType=veneer:PDeckingSurface}"
+                         Converter="{StaticResource PProgramVisibilityConverter}" />
+            </veneer:PLadderView.Visibility>
+        </veneer:PLadderView>
+        <veneer:PCoveyView Grid.Column="2" DataContext="{Binding QDeckingCovey}">
+            <veneer:PCoveyView.Visibility>
+                <Binding Path="DataContext.QDeckingGroupState"
+                         RelativeSource="{RelativeSource AncestorType=veneer:PDeckingSurface}"
+                         Converter="{StaticResource PProgramVisibilityConverter}" />
+            </veneer:PCoveyView.Visibility>
+        </veneer:PCoveyView>
+        <Thumb Grid.Column="3" Style="{StaticResource PDeckingDividerThumb}"
+               Visibility="{Binding QDeckingSectionGutter, Converter={StaticResource PProgramVisibilityConverter}}"
+               DragDelta="PDeckingSectionMove" />
+        <veneer:PProcessingView Grid.Column="4" DataContext="{Binding QDeckingProcessing}">
+            <veneer:PProcessingView.Visibility>
+                <Binding Path="DataContext.QDeckingStageState"
+                         RelativeSource="{RelativeSource AncestorType=veneer:PDeckingSurface}"
+                         Converter="{StaticResource PProgramVisibilityConverter}" />
+            </veneer:PProcessingView.Visibility>
+        </veneer:PProcessingView>
+        <Thumb Grid.Column="5" Style="{StaticResource PDeckingDividerThumb}"
+               Visibility="{Binding QDeckingStageGutter, Converter={StaticResource PProgramVisibilityConverter}}"
+               DragDelta="PDeckingStageMove" />
+        <veneer:PMonocleView Grid.Column="6" DataContext="{Binding QDeckingMonocle}">
+            <veneer:PMonocleView.Visibility>
+                <Binding Path="DataContext.QDeckingInspectorState"
+                         RelativeSource="{RelativeSource AncestorType=veneer:PDeckingSurface}"
+                         Converter="{StaticResource PProgramVisibilityConverter}" />
+            </veneer:PMonocleView.Visibility>
+        </veneer:PMonocleView>
+        <veneer:PClinicView Grid.Column="6" DataContext="{Binding QDeckingClinic}">
+            <veneer:PClinicView.Visibility>
+                <Binding Path="DataContext.QDeckingFixState"
+                         RelativeSource="{RelativeSource AncestorType=veneer:PDeckingSurface}"
+                         Converter="{StaticResource PProgramVisibilityConverter}" />
+            </veneer:PClinicView.Visibility>
+        </veneer:PClinicView>
+        <veneer:PWatchmanView Grid.Column="6" DataContext="{Binding QDeckingWatchman}">
+            <veneer:PWatchmanView.Visibility>
+                <Binding Path="DataContext.QDeckingDetectorState"
+                         RelativeSource="{RelativeSource AncestorType=veneer:PDeckingSurface}"
+                         Converter="{StaticResource PProgramVisibilityConverter}" />
+            </veneer:PWatchmanView.Visibility>
+        </veneer:PWatchmanView>
+        <veneer:PWeirView Grid.Column="6" DataContext="{Binding QDeckingWeir}">
+            <veneer:PWeirView.Visibility>
+                <Binding Path="DataContext.QDeckingChannelState"
+                         RelativeSource="{RelativeSource AncestorType=veneer:PDeckingSurface}"
+                         Converter="{StaticResource PProgramVisibilityConverter}" />
+            </veneer:PWeirView.Visibility>
+        </veneer:PWeirView>
+        <Thumb Grid.Column="7" Style="{StaticResource PDeckingDividerThumb}"
+               Visibility="{Binding QDeckingMiddleGutter, Converter={StaticResource PProgramVisibilityConverter}}"
+               DragDelta="PDeckingMiddleMove" />
+        <veneer:PVitrineView Grid.Column="8" DataContext="{Binding QDeckingVitrine}"
+                             Tag="{Binding DataContext.QDeckingMonocle, RelativeSource={RelativeSource AncestorType=veneer:PDeckingSurface}}" />
+        <Thumb Grid.Column="9" Style="{StaticResource PDeckingDividerThumb}"
+               Visibility="{Binding QDeckingViewerGutter, Converter={StaticResource PProgramVisibilityConverter}}"
+               DragDelta="PDeckingViewerMove" />
+        <veneer:PPresetView Grid.Column="10" DataContext="{Binding QDeckingPreset}">
+            <veneer:PPresetView.Style>
+                <Style TargetType="veneer:PPresetView">
+                    <Setter Property="Visibility" Value="Visible" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding QPresetCollapseState}" Value="True">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding DataContext.QDeckingExportState, RelativeSource={RelativeSource AncestorType=veneer:PDeckingSurface}}"
+                                     Value="False">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </veneer:PPresetView.Style>
+        </veneer:PPresetView>
+    </Grid>
+</UserControl>

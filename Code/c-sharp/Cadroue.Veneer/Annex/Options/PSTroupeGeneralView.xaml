@@ -1,0 +1,120 @@
+<UserControl x:Class="Cadroue.Veneer.PSTroupeGeneralView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:deportment="clr-namespace:Cadroue.Deportment;assembly=Cadroue.Deportment"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=deportment:QTroupeEntrance}">
+    <StackPanel>
+        <StackPanel Style="{DynamicResource PSCasementPlate}">
+            <TextBlock Text="{Binding QTroupePlate.QTroupeStartupPlate}" Style="{DynamicResource PSCasementPlateTitle}" />
+            <HeaderedContentControl Style="{DynamicResource PSCasementFieldRow}"
+                                    Header="{Binding QTroupeCaption.QTroupeStartupLabel}">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <ListBox Style="{DynamicResource PSCasementSegmentList}"
+                             ItemsSource="{Binding QTroupeStartupList}"
+                             DisplayMemberPath="QTroupeOptionLabel"
+                             SelectedValuePath="QTroupeOptionKey"
+                             SelectedValue="{Binding QTroupeStartupMode, Mode=TwoWay}" />
+                    <Grid Margin="12,0,0,0" VerticalAlignment="Center"
+                          Visibility="{Binding QTroupeTabState, Converter={StaticResource PProgramVisibilityConverter}}">
+                        <ToggleButton x:Name="PSTroupePickerButton"
+                                      Style="{DynamicResource PSCasementPickerButton}"
+                                      AutomationProperties.Name="{Binding QTroupeCaption.QTroupeTabsLabel}">
+                            <TextBlock Text="{Binding QTroupeStartupSummary}"
+                                       TextTrimming="CharacterEllipsis">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Foreground" Value="{DynamicResource PPigmentInk}" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding QTroupePickerState}" Value="True">
+                                                <Setter Property="Foreground" Value="{DynamicResource PPigmentDisabledBrush}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </ToggleButton>
+                        <Popup IsOpen="{Binding IsChecked, ElementName=PSTroupePickerButton, Mode=TwoWay}"
+                               Placement="Bottom"
+                               PlacementTarget="{Binding ElementName=PSTroupePickerButton}"
+                               AllowsTransparency="True"
+                               StaysOpen="False">
+                            <Border Background="{DynamicResource PPigmentSurface}"
+                                    BorderBrush="{DynamicResource PPigmentLine}"
+                                    BorderThickness="1"
+                                    CornerRadius="10"
+                                    Margin="0,6,0,0"
+                                    MinWidth="{Binding ActualWidth, ElementName=PSTroupePickerButton}">
+                                <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="260">
+                                    <ItemsControl ItemsSource="{Binding QTroupeTabList}" Margin="6">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <CheckBox Content="{Binding QTroupeTabLabel}"
+                                                          IsChecked="{Binding QTroupeTabState, Mode=TwoWay}"
+                                                          Margin="8,6,8,6" />
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </ScrollViewer>
+                            </Border>
+                        </Popup>
+                    </Grid>
+                </StackPanel>
+            </HeaderedContentControl>
+            <HeaderedContentControl Style="{DynamicResource PSCasementFieldRow}"
+                                    Header="{Binding QTroupeNotice.QTroupeLastLabel}">
+                <CheckBox VerticalAlignment="Center"
+                          Content="{Binding QTroupeCaption.QTroupeResumeLabel}"
+                          IsChecked="{Binding QTroupeMediaStatus, Mode=TwoWay}" />
+            </HeaderedContentControl>
+        </StackPanel>
+
+        <StackPanel Style="{DynamicResource PSCasementPlate}">
+            <TextBlock Text="{Binding QTroupePlate.QTroupeConfirmPlate}" Style="{DynamicResource PSCasementPlateTitle}" />
+            <HeaderedContentControl Style="{DynamicResource PSCasementFieldRow}"
+                                    Header="{Binding QTroupeNotice.QTroupeActionLabel}">
+                <CheckBox VerticalAlignment="Center"
+                          Content="{Binding QTroupeCaption.QTroupeConfirmationLabel}"
+                          IsChecked="{Binding QTroupeConfirmation, Mode=TwoWay}" />
+            </HeaderedContentControl>
+            <TextBlock Text="{Binding QTroupeNotice.QTroupeConfirmNotice}" Style="{DynamicResource PSCasementNotice}" />
+        </StackPanel>
+
+        <StackPanel Style="{DynamicResource PSCasementPlate}">
+            <TextBlock Text="{Binding QTroupePlate.QTroupeRelayPlate}" Style="{DynamicResource PSCasementPlateTitle}" />
+            <HeaderedContentControl Style="{DynamicResource PSCasementFieldRow}"
+                                    Header="{Binding QTroupeNotice.QTroupeRelayField}">
+                <CheckBox VerticalAlignment="Center"
+                          Content="{Binding QTroupeCaption.QTroupeRelayLabel}"
+                          IsChecked="{Binding QTroupeRelayEmptying, Mode=TwoWay}" />
+            </HeaderedContentControl>
+            <TextBlock Text="{Binding QTroupeNotice.QTroupeRelayNotice}" Style="{DynamicResource PSCasementNotice}" />
+        </StackPanel>
+
+        <StackPanel Style="{DynamicResource PSCasementPlate}">
+            <TextBlock Text="{Binding QTroupePlate.QTroupeLayoutPlate}" Style="{DynamicResource PSCasementPlateTitle}" />
+            <HeaderedContentControl Style="{DynamicResource PSCasementFieldRow}"
+                                    Header="{Binding QTroupeCaption.QTroupeLayoutLabel}">
+                <ListBox Style="{DynamicResource PSCasementSegmentList}"
+                         ItemsSource="{Binding QTroupeLayoutList}"
+                         DisplayMemberPath="QTroupeOptionLabel"
+                         SelectedValuePath="QTroupeOptionKey"
+                         SelectedValue="{Binding QTroupeLayoutMode, Mode=TwoWay}" />
+            </HeaderedContentControl>
+        </StackPanel>
+
+        <StackPanel Style="{DynamicResource PSCasementPlate}">
+            <TextBlock Text="{Binding QTroupePlate.QTroupeLanguagePlate}" Style="{DynamicResource PSCasementPlateTitle}" />
+            <HeaderedContentControl Style="{DynamicResource PSCasementFieldRow}"
+                                    Header="{Binding QTroupeCaption.QTroupeLanguageLabel}">
+                <ComboBox Style="{DynamicResource PSCasementCombo}"
+                          ItemsSource="{Binding QTroupeLanguageList}"
+                          DisplayMemberPath="QTroupeOptionLabel"
+                          SelectedValuePath="QTroupeOptionKey"
+                          SelectedValue="{Binding QTroupeLanguage, Mode=TwoWay}" />
+            </HeaderedContentControl>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

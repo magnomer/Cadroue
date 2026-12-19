@@ -1,0 +1,18 @@
+[package]
+name = "cadroue-stagedoor"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+cadroue-conduct.workspace = true
+cadroue-domain.workspace = true
+cadroue-application.workspace = true
+cadroue-infrastructure.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+cadroue-infrastructure-windows.workspace = true

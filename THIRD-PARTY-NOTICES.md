@@ -4,9 +4,9 @@ Cadroue incorporates or distributes third-party software and assets. Cadroue's
 own source code is licensed under the Mozilla Public License 2.0; that license
 does not replace the licenses listed here.
 
-This inventory reflects the dependency versions resolved for
-`Cadroue.UIShell` at the time this file was generated. A release that changes
-dependencies should regenerate and review this notice.
+This inventory reflects dependency versions resolved for the Cadroue desktop
+application and Rust workspace at the time this file was generated. A release
+that changes dependencies should regenerate and review this notice.
 
 ## LGPL-3.0-or-later components
 
@@ -30,8 +30,6 @@ such modifications. The LGPL-3.0 and GPL-3.0 texts appear below.
 The MIT license text below applies to these components. Their copyright notices
 are preserved as follows:
 
-- Phosphor Icons SVG assets — Copyright (c) 2023 Phosphor Icons  
-  Source: https://github.com/phosphor-icons/core
 - Dragablz 0.0.3.234 — Copyright (c) James Willock, Mulholland Software and Contributors  
   Source: https://github.com/ButchersBoy/Dragablz
 - MaterialDesignColors 5.3.1-ci1146 and MaterialDesignThemes 5.3.1-ci1146 —
@@ -45,6 +43,12 @@ are preserved as follows:
   Source: https://github.com/microsoft/XamlBehaviorsWpf
 - Newtonsoft.Json 13.0.3 — Copyright © James Newton-King 2008  
   Source: https://github.com/JamesNK/Newtonsoft.Json
+- libm 0.2.16 — Copyright (c) 2018 Jorge Aparicio; contains portions derived
+  from musl libc (Copyright © 2005-2020 Rich Felker, et al.), and math code
+  attributed in upstream source to Sun Microsystems, David Schultz, Steven G.
+  Kargl, Bruce D. Evans, Stephen L. Moshier, and Arm Limited.
+  Source: https://github.com/rust-lang/compiler-builtins/tree/libm-v0.2.16/libm
+  License: https://github.com/rust-lang/compiler-builtins/blob/libm-v0.2.16/libm/LICENSE.txt
 - SharpGen.Runtime 2.4.2-beta and SharpGen.Runtime.COM 2.4.2-beta —
   (c) 2010-2017 Alexandre Mutel, 2017-2023 Jeremy Koritzinsky,
   2023-2024 Amer Koleci  
@@ -87,6 +91,55 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+### libm 0.2.16 MIT notice
+
+The `libm` crate as a whole is available for use under the MIT license:
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+This Rust library contains the following copyrights:
+
+    Copyright (c) 2018 Jorge Aparicio
+
+Portions of this software are derived from third-party works licensed under
+terms compatible with the above MIT license:
+
+- musl libc: Copyright © 2005-2020 Rich Felker, et al.
+- CORE-MATH project routines are available under the MIT license on a per-file
+  basis.
+
+The musl libc COPYRIGHT file also includes the following notice relevant to
+math portions of the library:
+
+    Much of the math library code (src/math/* and src/complex/*) is
+    Copyright © 1993, 2004 Sun Microsystems or
+    Copyright © 2003-2011 David Schultz or
+    Copyright © 2003-2009 Steven G. Kargl or
+    Copyright © 2003-2009 Bruce D. Evans or
+    Copyright © 2008 Stephen L. Moshier or
+    Copyright © 2017-2018 Arm Limited
+    and labelled as such in comments in the individual source files. All
+    have been licensed under extremely permissive terms.
+
+Copyright notices are retained in `libm`'s `src/*` files where relevant.
+Source and license: https://github.com/rust-lang/compiler-builtins/tree/libm-v0.2.16/libm
 
 ## BSD-3-Clause component
 

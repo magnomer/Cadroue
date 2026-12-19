@@ -1,0 +1,64 @@
+<UserControl x:Class="Cadroue.Veneer.PSTroupeWorkView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:deportment="clr-namespace:Cadroue.Deportment;assembly=Cadroue.Deportment"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=deportment:QTroupeEntrance}">
+    <StackPanel>
+        <StackPanel Style="{DynamicResource PSCasementPlate}">
+            <TextBlock Text="{Binding QTroupePlate.QTroupeFailurePlate}" Style="{DynamicResource PSCasementPlateTitle}" />
+            <HeaderedContentControl Style="{DynamicResource PSCasementFieldRow}"
+                                    Header="{Binding QTroupeNotice.QTroupeFailureField}">
+                <CheckBox VerticalAlignment="Center"
+                          Content="{Binding QTroupeCaption.QTroupeFailureLabel}"
+                          IsChecked="{Binding QTroupeFailureSuspension, Mode=TwoWay}" />
+            </HeaderedContentControl>
+            <HeaderedContentControl Style="{DynamicResource PSCasementFieldRow}"
+                                    Header="{Binding QTroupeNotice.QTroupeRetryField}">
+                <CheckBox VerticalAlignment="Center"
+                          Content="{Binding QTroupeCaption.QTroupeRetryLabel}"
+                          IsChecked="{Binding QTroupeRetryStatus, Mode=TwoWay}" />
+            </HeaderedContentControl>
+            <HeaderedContentControl Style="{DynamicResource PSCasementFieldRow}"
+                                    Header="{Binding QTroupeCaption.QTroupeLimitLabel}"
+                                    IsEnabled="{Binding QTroupeRetryStatus}">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Slider Style="{DynamicResource PSCasementSlider}" Minimum="0" Maximum="10"
+                            TickFrequency="1" IsSnapToTickEnabled="True"
+                            Value="{Binding QTroupeRetryMaximum, Mode=TwoWay}" />
+                    <TextBlock Text="{Binding QTroupeRetryValue}" Style="{DynamicResource PSCasementReadout}" />
+                </StackPanel>
+            </HeaderedContentControl>
+        </StackPanel>
+
+        <StackPanel Style="{DynamicResource PSCasementPlate}">
+            <TextBlock Text="{Binding QTroupePlate.QTroupePriorityPlate}" Style="{DynamicResource PSCasementPlateTitle}" />
+            <HeaderedContentControl Style="{DynamicResource PSCasementFieldRow}"
+                                    Header="{Binding QTroupeCaption.QTroupeFormatLabel}">
+                <ComboBox Style="{DynamicResource PSCasementCombo}"
+                          ItemsSource="{Binding QTroupePriorityList}"
+                          DisplayMemberPath="QTroupeOptionLabel"
+                          SelectedValuePath="QTroupeOptionKey"
+                          SelectedValue="{Binding QTroupeFormatLevel, Mode=TwoWay}" />
+            </HeaderedContentControl>
+            <HeaderedContentControl Style="{DynamicResource PSCasementFieldRow}"
+                                    Header="{Binding QTroupeCaption.QTroupeFrameLabel}">
+                <ComboBox Style="{DynamicResource PSCasementCombo}"
+                          ItemsSource="{Binding QTroupePriorityList}"
+                          DisplayMemberPath="QTroupeOptionLabel"
+                          SelectedValuePath="QTroupeOptionKey"
+                          SelectedValue="{Binding QTroupeFrameLevel, Mode=TwoWay}" />
+            </HeaderedContentControl>
+            <HeaderedContentControl Style="{DynamicResource PSCasementFieldRow}"
+                                    Header="{Binding QTroupeCaption.QTroupeWaveLabel}">
+                <ComboBox Style="{DynamicResource PSCasementCombo}"
+                          ItemsSource="{Binding QTroupePriorityList}"
+                          DisplayMemberPath="QTroupeOptionLabel"
+                          SelectedValuePath="QTroupeOptionKey"
+                          SelectedValue="{Binding QTroupeWaveLevel, Mode=TwoWay}" />
+            </HeaderedContentControl>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

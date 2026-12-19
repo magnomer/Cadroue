@@ -37,7 +37,7 @@ body:
   attributes:
     label: What were you doing when it happened?
     description: Optional. Briefly describe the operation or sequence that led to the problem.
-    placeholder: 'Example: I opened an HEVC MP4, created two sections, selected Smart export, and started the job.'
+    placeholder: 'Example: I opened an HEVC MP4, created two sections, selected Copy export, and started the job.'
   validations:
     required: false
 - type: dropdown

@@ -1,0 +1,30 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/Cadroue.Veneer;component/Pigment/PPigment.xaml" />
+        <ResourceDictionary Source="/Cadroue.Veneer;component/Tailor/PButton.xaml" />
+        <ResourceDictionary Source="/Cadroue.Veneer;component/Tailor/PCheckbox.xaml" />
+        <ResourceDictionary Source="/Cadroue.Veneer;component/Tailor/PDropdown.xaml" />
+        <ResourceDictionary Source="/Cadroue.Veneer;component/Tailor/PPanel.xaml" />
+        <ResourceDictionary Source="/Cadroue.Veneer;component/Tailor/PScrollbar.xaml" />
+        <ResourceDictionary Source="/Cadroue.Veneer;component/Tailor/PTextbox.xaml" />
+        <ResourceDictionary Source="/Cadroue.Veneer;component/Tailor/PSlider.xaml" />
+        <ResourceDictionary Source="/Cadroue.Veneer;component/Joinery/PTool.xaml" />
+        <ResourceDictionary Source="/Cadroue.Veneer;component/Joinery/PRadio.xaml" />
+        <ResourceDictionary Source="/Cadroue.Veneer;component/Joinery/PMenu.xaml" />
+        <ResourceDictionary Source="/Cadroue.Veneer;component/Emblem/PEmblem.xaml" />
+        <ResourceDictionary Source="/Cadroue.Veneer;component/Mirage/PMirage.xaml" />
+        <ResourceDictionary Source="/Cadroue.Veneer;component/Porch/Toolbar/PToolbar.xaml" />
+        <ResourceDictionary Source="/Cadroue.Veneer;component/Wing/Sensor/PSensorSweep.xaml" />
+        <ResourceDictionary Source="/Cadroue.Veneer;component/Cabin/Roster/PRosterTheme.xaml" />
+        <ResourceDictionary Source="/Cadroue.Veneer;component/Annex/Casement/PSField.xaml" />
+        <ResourceDictionary Source="/Cadroue.Veneer;component/Annex/Casement/PSCasement.xaml" />
+        <ResourceDictionary Source="/Cadroue.Veneer;component/Annex/Casement/PSCasementButton.xaml" />
+        <ResourceDictionary Source="/Cadroue.Veneer;component/Annex/Casement/PSHeadline.xaml" />
+        <ResourceDictionary Source="/Cadroue.Veneer;component/Annex/Casement/PSFooter.xaml" />
+        <ResourceDictionary Source="/Cadroue.Veneer;component/Annex/Casement/PSSubwindow.xaml" />
+        <ResourceDictionary Source="/Cadroue.Veneer;component/Annex/Casement/PSSheet.xaml" />
+        <ResourceDictionary Source="/Cadroue.Veneer;component/Annex/Diagnosis/PSDiagnosisBadge.xaml" />
+        <ResourceDictionary Source="/Cadroue.Veneer;component/Annex/Diagnosis/PSDiagnosisFeature.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>

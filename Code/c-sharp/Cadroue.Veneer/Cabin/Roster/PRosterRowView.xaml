@@ -1,0 +1,136 @@
+<UserControl x:Class="Cadroue.Veneer.PRosterRowView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:deportment="clr-namespace:Cadroue.Deportment;assembly=Cadroue.Deportment"
+             xmlns:veneer="clr-namespace:Cadroue.Veneer"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=deportment:QRosterRow}"
+             Focusable="False">
+    <Button x:Name="PRosterRowButton"
+            Style="{DynamicResource PRosterRowFrame}"
+            ContextMenuOpening="PRosterContextHandle"
+            PreviewMouseLeftButtonDown="PRosterPressHandle"
+            Tag="{Binding DataContext, RelativeSource={RelativeSource AncestorType=veneer:PRosterView}}"
+            ToolTip="{Binding QRosterRowCaption}"
+            AutomationProperties.Name="{Binding QRosterRowCaption}"
+            Command="{Binding DataContext.QRosterSelectAction, RelativeSource={RelativeSource AncestorType=veneer:PRosterView}}"
+            CommandParameter="{Binding QRosterIdentity}">
+        <Button.InputBindings>
+            <MouseBinding Gesture="Shift+LeftClick"
+                          Command="{Binding DataContext.QRosterRangeAction, RelativeSource={RelativeSource AncestorType=veneer:PRosterView}}"
+                          CommandParameter="{Binding QRosterIdentity}" />
+            <MouseBinding Gesture="Ctrl+LeftClick"
+                          Command="{Binding DataContext.QRosterInvertAction, RelativeSource={RelativeSource AncestorType=veneer:PRosterView}}"
+                          CommandParameter="{Binding QRosterIdentity}" />
+            <MouseBinding Gesture="Ctrl+Shift+LeftClick"
+                          Command="{Binding DataContext.QRosterSpanAction, RelativeSource={RelativeSource AncestorType=veneer:PRosterView}}"
+                          CommandParameter="{Binding QRosterIdentity}" />
+        </Button.InputBindings>
+        <Grid MinHeight="29">
+            <Grid.Resources>
+                <Style TargetType="TextBlock">
+                    <Setter Property="FontSize" Value="11" />
+                    <Setter Property="Foreground" Value="{DynamicResource PPigmentSecondaryBrush}" />
+                    <Setter Property="VerticalAlignment" Value="Center" />
+                    <Setter Property="Margin" Value="0,0,10,0" />
+                    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                </Style>
+            </Grid.Resources>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MinWidth="90" />
+                <ColumnDefinition Width="Auto" MinWidth="58" SharedSizeGroup="RosterPriority" />
+                <ColumnDefinition Width="Auto" MinWidth="60" SharedSizeGroup="RosterLength" />
+                <ColumnDefinition Width="Auto" MinWidth="62" SharedSizeGroup="RosterProgress" />
+                <ColumnDefinition Width="Auto" MinWidth="80" SharedSizeGroup="RosterRatio" />
+                <ColumnDefinition Width="Auto" MinWidth="68" SharedSizeGroup="RosterState" />
+                <ColumnDefinition Width="Auto" MinWidth="84" SharedSizeGroup="RosterOwner" />
+            </Grid.ColumnDefinitions>
+
+            <Grid Grid.Column="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Grid Grid.Column="0" Width="18" UseLayoutRounding="True">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Border Grid.Row="0" Width="2"
+                            HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="7,0,0,0">
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Setter Property="Background" Value="{DynamicResource PRosterSpineTrunk}" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding QRosterStageState}" Value="True">
+                                        <Setter Property="Background" Value="{DynamicResource PPigmentSecondaryBrush}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                    </Border>
+                    <Border Grid.Row="1" Width="2"
+                            HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="7,0,0,0">
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Setter Property="Background" Value="{DynamicResource PRosterSpineTrunk}" />
+                                <Setter Property="Visibility" Value="Visible" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding QRosterStageState}" Value="True">
+                                        <Setter Property="Background" Value="{DynamicResource PPigmentSecondaryBrush}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding QRosterStageEnd}" Value="True">
+                                        <Setter Property="Visibility" Value="Hidden" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                    </Border>
+                    <Border Grid.RowSpan="2" Width="8" Height="8" CornerRadius="4"
+                            BorderThickness="2"
+                            HorizontalAlignment="Left" VerticalAlignment="Center" Margin="4,0,0,0">
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Setter Property="Background" Value="{DynamicResource PPigmentSurface}" />
+                                <Setter Property="BorderBrush" Value="{DynamicResource PPigmentFocus}" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding QRosterStageState}" Value="True">
+                                        <Setter Property="Background" Value="{DynamicResource PPigmentInk}" />
+                                        <Setter Property="BorderBrush" Value="{DynamicResource PPigmentInk}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                    </Border>
+                </Grid>
+
+                <TextBlock Grid.Column="1" FontSize="11"
+                           Text="{Binding QRosterStageLabel}"
+                           AutomationProperties.Name="{Binding QRosterStageCaption}"
+                           VerticalAlignment="Center"
+                           Margin="0,0,10,0" TextTrimming="CharacterEllipsis">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Foreground" Value="{DynamicResource PPigmentInk}" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding QRosterRowSelection}" Value="True">
+                                    <Setter Property="Foreground" Value="{DynamicResource PPigmentFocus}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </Grid>
+
+            <TextBlock Grid.Column="1" Text="{Binding QRosterPriorityLabel}" />
+            <TextBlock Grid.Column="2" Text="{Binding QRosterLengthLabel}" />
+            <TextBlock Grid.Column="3" Text="{Binding QRosterMeterLabel}" />
+            <TextBlock Grid.Column="4" Text="{Binding QRosterRatioLabel}" />
+            <TextBlock Grid.Column="5" Text="{Binding QRosterStateLabel}" />
+            <TextBlock Grid.Column="6" Text="{Binding QRosterOwnerLabel}" />
+        </Grid>
+    </Button>
+</UserControl>

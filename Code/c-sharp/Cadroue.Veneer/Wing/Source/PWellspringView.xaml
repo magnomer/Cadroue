@@ -1,0 +1,81 @@
+<UserControl x:Class="Cadroue.Veneer.PWellspringView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:deportment="clr-namespace:Cadroue.Deportment;assembly=Cadroue.Deportment"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=deportment:QWellspringEntrance}"
+             MinHeight="38"
+             SnapsToDevicePixels="True">
+
+    <Grid Margin="16,6,16,4">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="12" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <Border Grid.Column="0"
+                MinHeight="38"
+                Padding="14,0,14,0"
+                VerticalAlignment="Stretch"
+                BorderBrush="{DynamicResource PPigmentLine}"
+                BorderThickness="1"
+                Background="{DynamicResource PPigmentSurface}"
+                CornerRadius="8"
+                SnapsToDevicePixels="True">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Image Grid.Column="0"
+                       Width="20"
+                       Height="20"
+                       Margin="0,0,10,0"
+                       Stretch="Uniform"
+                       Source="/Cadroue.Veneer;component/PAsset/PPanel/Video.png" />
+                <TextBox
+                         Grid.Column="1"
+                         FontSize="12"
+                         VerticalAlignment="Center"
+                         Foreground="{DynamicResource PPigmentDarkInk}"
+                         Background="Transparent"
+                         BorderThickness="0"
+                         Padding="0"
+                         FocusVisualStyle="{DynamicResource PTailorFocusFrame}"
+                         Text="{Binding QWellspringPath, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                    <TextBox.InputBindings>
+                        <KeyBinding Gesture="Enter" Command="{Binding QWellspringCommitAction}" />
+                    </TextBox.InputBindings>
+                </TextBox>
+                <TextBlock
+                           Grid.Column="1"
+                           FontSize="11"
+                           Foreground="{DynamicResource PPigmentSecondaryBrush}"
+                           VerticalAlignment="Center"
+                           IsHitTestVisible="False"
+                           Text="{Binding QWellspringPlaceholder}">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding QWellspringPath}" Value="">
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </Grid>
+        </Border>
+        <Button Grid.Column="2" Style="{DynamicResource PTailorButtonSource}"
+                Command="{Binding QWellspringOpenAction}"
+                AutomationProperties.Name="Browse">
+            <Image Width="18"
+                   Height="18"
+                   Stretch="Uniform"
+                   Source="/Cadroue.Veneer;component/PAsset/PPanel/Folder.png" />
+        </Button>
+    </Grid>
+</UserControl>

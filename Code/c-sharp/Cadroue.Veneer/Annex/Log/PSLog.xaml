@@ -1,0 +1,330 @@
+<Window x:Class="Cadroue.Veneer.PSLogWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:deportment="clr-namespace:Cadroue.Deportment;assembly=Cadroue.Deportment"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance Type=deportment:QLogEntrance}"
+        Style="{DynamicResource PSCasementPaneFrame}"
+        Title="{Binding QLogTitle}"
+        Width="860"
+        Height="560"
+        MinWidth="640"
+        MinHeight="380"
+        ShowInTaskbar="True"
+        FocusManager.FocusedElement="{Binding ElementName=PSLogFeedList}"
+        Loaded="PSLogLoadHandle"
+        Unloaded="PSLogUnloadHandle">
+    <Window.InputBindings>
+        <KeyBinding Gesture="Escape" Command="{Binding QLogEscapeAction}" />
+    </Window.InputBindings>
+    <Window.Resources>
+        <SolidColorBrush x:Key="PSLogInfoBrush" Color="#E7EEF9" />
+        <SolidColorBrush x:Key="PSLogLoadingBrush" Color="#ECF3E9" />
+        <SolidColorBrush x:Key="PSLogLoadingInk" Color="#3A5A2E" />
+        <SolidColorBrush x:Key="PSLogCautionBrush" Color="#FDF3DA" />
+        <SolidColorBrush x:Key="PSLogCautionInk" Color="#8A600A" />
+        <SolidColorBrush x:Key="PSLogInteractionBrush" Color="#E4F4EE" />
+        <SolidColorBrush x:Key="PSLogInteractionInk" Color="#1D664A" />
+        <SolidColorBrush x:Key="PSLogUiBrush" Color="#EDE8F7" />
+        <SolidColorBrush x:Key="PSLogUiInk" Color="#46308A" />
+        <SolidColorBrush x:Key="PSLogWorkBrush" Color="#E3F0FB" />
+        <SolidColorBrush x:Key="PSLogWorkInk" Color="#14527E" />
+        <SolidColorBrush x:Key="PSLogMediaBrush" Color="#FDF0E1" />
+        <SolidColorBrush x:Key="PSLogMediaInk" Color="#8A4B0A" />
+
+        <Style x:Key="PSLogChipStyle" TargetType="Button" BasedOn="{StaticResource PTailorChipButton}">
+            <Setter Property="Height" Value="22" />
+        </Style>
+
+        <Style x:Key="PSLogRowStyle" TargetType="ListBoxItem">
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="PSLogRowFrame" Background="{TemplateBinding Background}"
+                                Padding="8,1,8,1" CornerRadius="5">
+                            <ContentPresenter />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="PSLogRowFrame" Property="Background"
+                                        Value="{DynamicResource PPigmentMistBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <DataTemplate x:Key="PSLogRowTemplate" DataType="{x:Type deportment:QLogRow}">
+            <StackPanel Margin="0,2,0,2">
+                <Grid MinHeight="26">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="84" />
+                        <ColumnDefinition Width="78" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{Binding QLogRowTime}"
+                               Foreground="{DynamicResource PPigmentSecondaryBrush}"
+                               VerticalAlignment="Center" />
+                    <Border Grid.Column="1" CornerRadius="5" Padding="8,2,8,2"
+                            HorizontalAlignment="Left" VerticalAlignment="Center">
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Setter Property="Background" Value="{StaticResource PSLogInfoBrush}" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding QLogRowKind}"
+                                                 Value="{x:Static deportment:QLogKind.QLogKindLoading}">
+                                        <Setter Property="Background" Value="{StaticResource PSLogLoadingBrush}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding QLogRowKind}"
+                                                 Value="{x:Static deportment:QLogKind.QLogKindCaution}">
+                                        <Setter Property="Background" Value="{StaticResource PSLogCautionBrush}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding QLogRowKind}"
+                                                 Value="{x:Static deportment:QLogKind.QLogKindFault}">
+                                        <Setter Property="Background" Value="{DynamicResource PPigmentFaultBrush}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding QLogRowKind}"
+                                                 Value="{x:Static deportment:QLogKind.QLogKindInteraction}">
+                                        <Setter Property="Background" Value="{StaticResource PSLogInteractionBrush}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding QLogRowKind}"
+                                                 Value="{x:Static deportment:QLogKind.QLogKindUi}">
+                                        <Setter Property="Background" Value="{StaticResource PSLogUiBrush}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding QLogRowKind}"
+                                                 Value="{x:Static deportment:QLogKind.QLogKindWork}">
+                                        <Setter Property="Background" Value="{StaticResource PSLogWorkBrush}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding QLogRowKind}"
+                                                 Value="{x:Static deportment:QLogKind.QLogKindMedia}">
+                                        <Setter Property="Background" Value="{StaticResource PSLogMediaBrush}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                        <TextBlock Text="{Binding QLogKindLabel}" FontSize="11" FontWeight="SemiBold">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="{DynamicResource PPigmentCaptionInk}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding QLogRowKind}"
+                                                     Value="{x:Static deportment:QLogKind.QLogKindLoading}">
+                                            <Setter Property="Foreground" Value="{StaticResource PSLogLoadingInk}" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding QLogRowKind}"
+                                                     Value="{x:Static deportment:QLogKind.QLogKindCaution}">
+                                            <Setter Property="Foreground" Value="{StaticResource PSLogCautionInk}" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding QLogRowKind}"
+                                                     Value="{x:Static deportment:QLogKind.QLogKindFault}">
+                                            <Setter Property="Foreground" Value="{DynamicResource PPigmentFaultInk}" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding QLogRowKind}"
+                                                     Value="{x:Static deportment:QLogKind.QLogKindInteraction}">
+                                            <Setter Property="Foreground" Value="{StaticResource PSLogInteractionInk}" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding QLogRowKind}"
+                                                     Value="{x:Static deportment:QLogKind.QLogKindUi}">
+                                            <Setter Property="Foreground" Value="{StaticResource PSLogUiInk}" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding QLogRowKind}"
+                                                     Value="{x:Static deportment:QLogKind.QLogKindWork}">
+                                            <Setter Property="Foreground" Value="{StaticResource PSLogWorkInk}" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding QLogRowKind}"
+                                                     Value="{x:Static deportment:QLogKind.QLogKindMedia}">
+                                            <Setter Property="Foreground" Value="{StaticResource PSLogMediaInk}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Border>
+                    <TextBlock Grid.Column="2" Text="{Binding QLogRowSummary}"
+                               Foreground="{DynamicResource PPigmentInk}"
+                               TextWrapping="Wrap" VerticalAlignment="Center" Margin="4,0,10,0" />
+                    <TextBlock Grid.Column="3" Text="{Binding QLogRowSpan}"
+                               Foreground="{DynamicResource PPigmentSecondaryBrush}"
+                               VerticalAlignment="Center" Margin="0,0,10,0" />
+                    <Button Grid.Column="4" VerticalAlignment="Center"
+                            Content="{Binding QLogChipLabel}"
+                            Command="{Binding DataContext.QLogDetailAction, RelativeSource={RelativeSource AncestorType=ListBox}}"
+                            CommandParameter="{Binding}"
+                            Style="{StaticResource PSLogChipStyle}"
+                            Visibility="{Binding QLogDetailState, Converter={StaticResource PProgramVisibilityConverter}}" />
+                </Grid>
+                <Border Background="{DynamicResource PPigmentMistBrush}"
+                        BorderBrush="{DynamicResource PPigmentLine}"
+                        BorderThickness="1" CornerRadius="6" Margin="162,6,0,8" Padding="12,9,12,9"
+                        Visibility="{Binding QLogExpandState, Converter={StaticResource PProgramVisibilityConverter}}">
+                    <TextBox Text="{Binding QLogRowDetail, Mode=OneWay}" IsReadOnly="True" BorderThickness="0"
+                             Background="Transparent" Foreground="{DynamicResource PPigmentInk}"
+                             FontFamily="Consolas" FontSize="12" TextWrapping="NoWrap"
+                             HorizontalScrollBarVisibility="Auto" />
+                </Border>
+            </StackPanel>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid Background="{DynamicResource PPigmentBandBrush}">
+        <DockPanel Margin="{DynamicResource PSCasementHeadlineMargin}"
+                   Background="{DynamicResource PPigmentSurface}">
+            <DockPanel DockPanel.Dock="Top" Margin="18,14,18,0" LastChildFill="False">
+                <ComboBox DockPanel.Dock="Left" Width="320"
+                          Height="{DynamicResource PSCasementControlHeight}"
+                          MinHeight="{DynamicResource PSCasementControlHeight}"
+                          VerticalAlignment="Center" Margin="0,0,8,0"
+                          ItemsSource="{Binding QLogFileList}"
+                          DisplayMemberPath="QLogFileLabel"
+                          SelectedIndex="{Binding QLogFileIndex, Mode=TwoWay}"
+                          IsDropDownOpen="{Binding QLogDropState, Mode=TwoWay}" />
+                <Button DockPanel.Dock="Left" Width="40"
+                        Height="{DynamicResource PSCasementControlHeight}" Padding="0"
+                        Margin="0,0,8,0" VerticalAlignment="Center"
+                        Command="{Binding QLogOpenAction}"
+                        ToolTip="{Binding QLogOpenLabel}"
+                        AutomationProperties.Name="{Binding QLogOpenLabel}"
+                        Style="{DynamicResource PSCasementActionButton}">
+                    <Image Width="22" Height="22" Stretch="Uniform"
+                           RenderOptions.BitmapScalingMode="HighQuality"
+                           Source="/Cadroue.Veneer;component/PAsset/PPanel/Open.png" />
+                </Button>
+                <Button DockPanel.Dock="Right" MinWidth="84"
+                        Height="{DynamicResource PSCasementControlHeight}" Margin="0,0,8,0"
+                        VerticalAlignment="Center"
+                        Content="{Binding QLogCopyLabel}"
+                        Command="{Binding QLogCopyAction}"
+                        Style="{DynamicResource PSCasementActionButton}" />
+            </DockPanel>
+            <DockPanel DockPanel.Dock="Top" Margin="18,9,18,12" LastChildFill="False">
+                <ToggleButton x:Name="PSLogCategoryButton" DockPanel.Dock="Left" Width="200"
+                                  Height="{DynamicResource PSCasementControlHeight}"
+                                  Margin="0,0,8,0" VerticalAlignment="Center"
+                                  Background="{DynamicResource PPigmentSurface}"
+                                  BorderThickness="1" Cursor="Hand"
+                                  FocusVisualStyle="{DynamicResource PTailorFocusFrame}"
+                                  IsChecked="{Binding QLogSheetState, Mode=TwoWay}">
+                        <ToggleButton.Style>
+                            <Style TargetType="ToggleButton">
+                                <Setter Property="BorderBrush" Value="{DynamicResource PPigmentLine}" />
+                                <Style.Triggers>
+                                    <Trigger Property="IsChecked" Value="True">
+                                        <Setter Property="BorderBrush" Value="{DynamicResource PPigmentFocus}" />
+                                    </Trigger>
+                                    <DataTrigger Binding="{Binding ElementName=PSLogCategorySheet, Path=IsOpen}" Value="True">
+                                        <Setter Property="IsHitTestVisible" Value="False" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ToggleButton.Style>
+                        <ToggleButton.Template>
+                            <ControlTemplate TargetType="ToggleButton">
+                                <Border
+                                        Background="{DynamicResource PPigmentSurface}"
+                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                        BorderThickness="1" CornerRadius="10">
+                                    <DockPanel>
+                                        <Border DockPanel.Dock="Right" Width="26"
+                                                Background="{DynamicResource PPigmentSoftBrush}"
+                                                BorderBrush="{DynamicResource PPigmentLine}"
+                                                BorderThickness="1,0,0,0" CornerRadius="0,10,10,0">
+                                            <Path Data="M 3 4 L 6 7 L 9 4"
+                                                  Stroke="{DynamicResource PPigmentInk}"
+                                                  StrokeThickness="1.3" StrokeStartLineCap="Round"
+                                                  StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                                  HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        </Border>
+                                        <ContentPresenter VerticalAlignment="Center"
+                                                          HorizontalAlignment="Stretch" Margin="14,0,10,0" />
+                                    </DockPanel>
+                                </Border>
+                            </ControlTemplate>
+                        </ToggleButton.Template>
+                        <TextBlock Text="{Binding QLogCategoryCaption}"
+                                   TextTrimming="CharacterEllipsis" VerticalAlignment="Center">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="{DynamicResource PPigmentInk}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding QLogFilterState}" Value="True">
+                                            <Setter Property="Foreground" Value="{DynamicResource PPigmentDisabledBrush}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </ToggleButton>
+                    <Popup x:Name="PSLogCategorySheet" Placement="Bottom"
+                           PlacementTarget="{Binding ElementName=PSLogCategoryButton}"
+                           IsOpen="{Binding QLogSheetState, Mode=TwoWay}"
+                           StaysOpen="False" AllowsTransparency="True">
+                        <Border MinWidth="200"
+                                Background="{DynamicResource PPigmentSurface}"
+                                BorderBrush="{DynamicResource PPigmentLine}"
+                                BorderThickness="1" CornerRadius="10" Margin="0,6,0,0">
+                            <ScrollViewer MaxHeight="260" VerticalScrollBarVisibility="Auto">
+                                <ItemsControl ItemsSource="{Binding QLogCategoryList}" Margin="6">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate DataType="{x:Type deportment:QLogCategory}">
+                                            <CheckBox Content="{Binding QLogCategoryLabel}"
+                                                      IsChecked="{Binding QLogCategoryState, Mode=OneWay}"
+                                                      Command="{Binding DataContext.QLogCategoryAction, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                      CommandParameter="{Binding}"
+                                                      Margin="8,6,8,6" />
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+                        </Border>
+                    </Popup>
+                <CheckBox DockPanel.Dock="Right" VerticalAlignment="Center"
+                          Content="{Binding QLogVerboseLabel}"
+                          ToolTip="{Binding QLogVerboseHint}"
+                          IsChecked="{Binding QLogVerboseState, Mode=TwoWay}" />
+            </DockPanel>
+            <Border BorderBrush="{DynamicResource PPigmentLine}"
+                    BorderThickness="1" CornerRadius="8" Margin="18,0,18,18">
+                <ListBox x:Name="PSLogFeedList" BorderThickness="0"
+                         FocusVisualStyle="{x:Null}"
+                         Background="{DynamicResource PPigmentSurface}"
+                         HorizontalContentAlignment="Stretch" Margin="6"
+                         ItemsSource="{Binding QLogRowList}"
+                         ItemTemplate="{StaticResource PSLogRowTemplate}"
+                         ItemContainerStyle="{StaticResource PSLogRowStyle}"
+                         VirtualizingPanel.IsVirtualizing="True"
+                         VirtualizingPanel.ScrollUnit="Pixel"
+                         VirtualizingPanel.VirtualizationMode="Recycling">
+                    <ListBox.Template>
+                        <ControlTemplate TargetType="ListBox">
+                            <Border Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}">
+                                <ScrollViewer Focusable="False"
+                                              Padding="{TemplateBinding Padding}"
+                                              CanContentScroll="True"
+                                              HorizontalScrollBarVisibility="Disabled"
+                                              VerticalScrollBarVisibility="Auto"
+                                              ScrollChanged="PSLogScrollHandle">
+                                    <ItemsPresenter SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                </ScrollViewer>
+                            </Border>
+                        </ControlTemplate>
+                    </ListBox.Template>
+                </ListBox>
+            </Border>
+        </DockPanel>
+        <ContentControl Content="{StaticResource PSCasementHeadlineBand}"
+                        Tag="{Binding QLogCloseAction}"
+                        VerticalAlignment="Top" />
+    </Grid>
+</Window>

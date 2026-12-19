@@ -1,0 +1,37 @@
+<UserControl x:Class="Cadroue.Veneer.PLadingRowView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:deportment="clr-namespace:Cadroue.Deportment;assembly=Cadroue.Deportment"
+             xmlns:veneer="clr-namespace:Cadroue.Veneer"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=deportment:QLadingRow}"
+             Focusable="False">
+
+    <Border x:Name="PLadingRowFrame" Padding="12,5,12,5" Cursor="Hand"
+            Background="Transparent"
+            BorderBrush="{DynamicResource PPigmentLine}" BorderThickness="0,0,0,1"
+            Tag="{Binding DataContext, RelativeSource={RelativeSource AncestorType=veneer:PLadingView}}"
+            PreviewMouseLeftButtonDown="PLadingPressHandle">
+        <StackPanel Orientation="Horizontal">
+            <Image Width="18" Height="18" Margin="0,0,4,0"
+                   Stretch="Uniform" VerticalAlignment="Center"
+                   Source="/Cadroue.Veneer;component/PAsset/PPanel/Video.png" />
+            <TextBlock Text="{Binding QLadingRowTitle}"
+                       FontFamily="{DynamicResource PToolFont}" FontSize="12"
+                       VerticalAlignment="Center" TextTrimming="CharacterEllipsis">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Foreground" Value="{DynamicResource PPigmentDarkInk}" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding QLadingRowSeal}" Value="True">
+                                <Setter Property="Foreground" Value="{DynamicResource PPigmentSecondaryBrush}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+        </StackPanel>
+    </Border>
+</UserControl>
